@@ -1,0 +1,61 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+.conda/
+
+# --- Secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+hf_token*
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- ML artifacts: weights, checkpoints, caches ---
+checkpoints/
+outputs/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+.cache/
+hf_cache/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+
+# --- Data (keep small samples under data/sample/) ---
+data/*
+!data/sample/
+*.parquet
+*.arrow
+
+# --- Logs ---
+*.log
+logs/
