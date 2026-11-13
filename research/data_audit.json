@@ -1,0 +1,413 @@
+{
+  "train": {
+    "calls": 3926,
+    "facts": 18475,
+    "facts_per_call": {
+      "min": 0,
+      "median": 5.0,
+      "p90": 7,
+      "max": 11
+    },
+    "turns_per_call": {
+      "min": 1,
+      "median": 18.0,
+      "p90": 42,
+      "max": 198
+    },
+    "characters_per_call": {
+      "min": 3,
+      "median": 2037.0,
+      "p90": 4383,
+      "max": 21973
+    },
+    "empty_fact_calls": 147,
+    "attribute_counts": {
+      "action": 3732,
+      "agreement": 5021,
+      "service_state": 4400,
+      "tariff": 1839,
+      "ticket_status": 3483
+    },
+    "off_catalog_by_attribute": {
+      "agreement": 3773,
+      "action": 3221,
+      "tariff": 755,
+      "service_state": 1555,
+      "ticket_status": 125
+    },
+    "off_catalog_examples": [
+      {
+        "call_id": "u101_00000:call0000",
+        "attribute": "agreement",
+        "value": "оператор перезвонит в четверг"
+      },
+      {
+        "call_id": "u101_00001:call0000",
+        "attribute": "action",
+        "value": "обновление прошивки роутера — не помогло"
+      },
+      {
+        "call_id": "u101_00001:call0000",
+        "attribute": "agreement",
+        "value": "заявка на диагностику оборудования, мастер приедет завтра к обеду"
+      },
+      {
+        "call_id": "u101_00001:call0000",
+        "attribute": "action",
+        "value": "двойное списание передано в расчётный отдел, лишнее вернут"
+      },
+      {
+        "call_id": "u101_00001:call0000",
+        "attribute": "tariff",
+        "value": "тариф «Гранд», верно в базе"
+      },
+      {
+        "call_id": "u101_00003:call0000",
+        "attribute": "action",
+        "value": "проверка платы за услугу — не помогло"
+      },
+      {
+        "call_id": "u101_00003:call0000",
+        "attribute": "tariff",
+        "value": "клиент на тарифе Сатурн-Макс"
+      },
+      {
+        "call_id": "u101_00005:call0000",
+        "attribute": "agreement",
+        "value": "мастер придёт через два дня, в первой половине дня"
+      },
+      {
+        "call_id": "u101_00005:call0000",
+        "attribute": "action",
+        "value": "клиент подтвердил визит мастера через два дня с утра для замены медиаконвертера"
+      },
+      {
+        "call_id": "u101_00005:call0000",
+        "attribute": "action",
+        "value": "предложение тарифа Турбо отложено до стабилизации интернета"
+      },
+      {
+        "call_id": "u101_00006:call0000",
+        "attribute": "action",
+        "value": "отключение других устройств от сети — не помогло"
+      },
+      {
+        "call_id": "u101_00006:call0000",
+        "attribute": "service_state",
+        "value": "помехи длятся 5 дней и не прошли"
+      }
+    ],
+    "polarity": {
+      "1": 18276,
+      "-1": 199
+    },
+    "speaker": {
+      "client": 9811,
+      "operator": 8664
+    },
+    "object_type": {
+      "client": 10427,
+      "service": 3469,
+      "ticket": 3049,
+      "device": 800,
+      "other": 730
+    },
+    "noise_levels": {
+      "0.25": 3926
+    },
+    "calls_with_series": 1131,
+    "invalid_source_turns": 0,
+    "non_null_spans": 6326,
+    "spans_with_invalid_bounds": 0,
+    "spans_with_quote": 6326,
+    "span_slice_equals_quote": 724,
+    "non_null_quotes": 10205,
+    "quotes_exact_whole_turn": 1,
+    "quotes_substring_of_source_turn": 2840,
+    "valid_from_same_day_as_call": 10295,
+    "valid_from_after_call_day": 1248,
+    "facts_with_valid_to": 3136,
+    "object_name_not_literal_in_any_turn": 6375
+  },
+  "val": {
+    "calls": 383,
+    "facts": 1845,
+    "facts_per_call": {
+      "min": 0,
+      "median": 5,
+      "p90": 7,
+      "max": 10
+    },
+    "turns_per_call": {
+      "min": 2,
+      "median": 17,
+      "p90": 48,
+      "max": 184
+    },
+    "characters_per_call": {
+      "min": 224,
+      "median": 1979,
+      "p90": 4785,
+      "max": 19845
+    },
+    "empty_fact_calls": 15,
+    "attribute_counts": {
+      "service_state": 453,
+      "action": 368,
+      "agreement": 478,
+      "tariff": 146,
+      "ticket_status": 400
+    },
+    "off_catalog_by_attribute": {
+      "action": 327,
+      "agreement": 359,
+      "service_state": 167,
+      "tariff": 69,
+      "ticket_status": 13
+    },
+    "off_catalog_examples": [
+      {
+        "call_id": "u2027_00005:call0000",
+        "attribute": "action",
+        "value": "проверка скорости по кабелю — не помогло"
+      },
+      {
+        "call_id": "u2027_00005:call0000",
+        "attribute": "agreement",
+        "value": "перед началом перенастройки оператор перезвонит клиентке"
+      },
+      {
+        "call_id": "u2027_00005:call0000",
+        "attribute": "service_state",
+        "value": "по кабелю сигнал в норме"
+      },
+      {
+        "call_id": "u2027_00006:call0000",
+        "attribute": "action",
+        "value": "проверка оплаты"
+      },
+      {
+        "call_id": "u2027_00006:call0000",
+        "attribute": "tariff",
+        "value": "тариф Орбита-Люкс"
+      },
+      {
+        "call_id": "u2027_00006:call0000",
+        "attribute": "action",
+        "value": "клиент оплатила вчера"
+      },
+      {
+        "call_id": "u2027_00006:call0000",
+        "attribute": "service_state",
+        "value": "мобильный интернет не работает"
+      },
+      {
+        "call_id": "u2027_00008:call0000",
+        "attribute": "action",
+        "value": "замена сплиттера выполнена мастером"
+      },
+      {
+        "call_id": "u2027_00008:call0000",
+        "attribute": "agreement",
+        "value": "клиент уведомлена о закрытии заявки, вопрос закрыт"
+      },
+      {
+        "call_id": "u2027_00008:call0000",
+        "attribute": "service_state",
+        "value": "новый сплиттер работает"
+      },
+      {
+        "call_id": "u2027_00009:call0000",
+        "attribute": "action",
+        "value": "протирка камеры объектива — не помогло"
+      },
+      {
+        "call_id": "u2027_00009:call0000",
+        "attribute": "tariff",
+        "value": "тариф Квант-X, скорость по линии до квартиры в норме"
+      }
+    ],
+    "polarity": {
+      "1": 1824,
+      "-1": 21
+    },
+    "speaker": {
+      "client": 958,
+      "operator": 887
+    },
+    "object_type": {
+      "device": 91,
+      "client": 977,
+      "service": 347,
+      "ticket": 349,
+      "other": 81
+    },
+    "noise_levels": {
+      "0.25": 383
+    },
+    "calls_with_series": 131,
+    "invalid_source_turns": 0,
+    "non_null_spans": 659,
+    "spans_with_invalid_bounds": 0,
+    "spans_with_quote": 659,
+    "span_slice_equals_quote": 74,
+    "non_null_quotes": 1039,
+    "quotes_exact_whole_turn": 0,
+    "quotes_substring_of_source_turn": 295,
+    "valid_from_same_day_as_call": 1037,
+    "valid_from_after_call_day": 119,
+    "facts_with_valid_to": 318,
+    "object_name_not_literal_in_any_turn": 626
+  },
+  "source_sha256": {
+    "case_metrics.py": "dffec9b8b20c5a8a101a33a27b1672f2b6195f00ab60f021a1c14b31eeeacabd",
+    "train.jsonl": "62cb4af045ab12dbc854d71532b3b796ef501f4a232359e98549863ae0476fcb",
+    "val.jsonl": "fb0dd73bba4b642ca18538751ce4a64d40a569aa7edd1a2a2b595af3c6b6ca83",
+    "baseline_pred.jsonl": "11a6685758b872c81b16bb5f3d6eac9667d91a92d40760d1153a0eacd7d02ab6",
+    "baseline_metrics.json": "cc6858b774f4fbd37e1e8fa4b7430af53cc6465e504dee8c0a80a1e71cb456b4"
+  },
+  "baseline_metrics_file": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 2097,
+    "fact_precision": 0.2074,
+    "fact_recall": 0.2358,
+    "temporal_recall": 0.4161,
+    "n_temporal": 435,
+    "state_accuracy": 0.3483,
+    "n_state": 623,
+    "grounding_turn": 0.6759,
+    "grounding_span": null,
+    "n_grounded": 435
+  },
+  "split_overlap": {
+    "call_ids": 0,
+    "account_ids": 0,
+    "identical_full_dialogues": 0
+  },
+  "recomputed_baseline": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 2097,
+    "fact_precision": 0.2189,
+    "fact_recall": 0.2488,
+    "temporal_recall": 0.4205,
+    "n_temporal": 459,
+    "state_accuracy": 0.3194,
+    "n_state": 623,
+    "grounding_turn": 0.6906,
+    "grounding_span": null,
+    "n_grounded": 459
+  },
+  "baseline_by_attribute": {
+    "service_state": {
+      "n_calls": 383,
+      "n_gold_facts": 453,
+      "n_pred_facts": 749,
+      "fact_precision": 0.0521,
+      "fact_recall": 0.0861,
+      "temporal_recall": 0.1795,
+      "n_temporal": 39,
+      "state_accuracy": 0.0485,
+      "n_state": 309,
+      "grounding_turn": 0.6923,
+      "grounding_span": null,
+      "n_grounded": 39
+    },
+    "tariff": {
+      "n_calls": 383,
+      "n_gold_facts": 146,
+      "n_pred_facts": 196,
+      "fact_precision": 0.3571,
+      "fact_recall": 0.4795,
+      "temporal_recall": 0.2429,
+      "n_temporal": 70,
+      "state_accuracy": 0.3491,
+      "n_state": 106,
+      "grounding_turn": 0.6571,
+      "grounding_span": null,
+      "n_grounded": 70
+    },
+    "action": {
+      "n_calls": 383,
+      "n_gold_facts": 368,
+      "n_pred_facts": 422,
+      "fact_precision": 0.0332,
+      "fact_recall": 0.038,
+      "temporal_recall": 0.5,
+      "n_temporal": 14,
+      "state_accuracy": null,
+      "n_state": 0,
+      "grounding_turn": 0.7143,
+      "grounding_span": null,
+      "n_grounded": 14
+    },
+    "agreement": {
+      "n_calls": 383,
+      "n_gold_facts": 478,
+      "n_pred_facts": 235,
+      "fact_precision": 0.0723,
+      "fact_recall": 0.0356,
+      "temporal_recall": 0.4706,
+      "n_temporal": 17,
+      "state_accuracy": null,
+      "n_state": 0,
+      "grounding_turn": 0.2353,
+      "grounding_span": null,
+      "n_grounded": 17
+    },
+    "ticket_status": {
+      "n_calls": 383,
+      "n_gold_facts": 400,
+      "n_pred_facts": 495,
+      "fact_precision": 0.6444,
+      "fact_recall": 0.7975,
+      "temporal_recall": 0.4828,
+      "n_temporal": 319,
+      "state_accuracy": 0.7067,
+      "n_state": 208,
+      "grounding_turn": 0.721,
+      "grounding_span": null,
+      "n_grounded": 319
+    }
+  },
+  "scorer_semantics_toy": {
+    "wrong_object_name": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 1
+    },
+    "one_of_two_facts_retrieved": {
+      "n_calls": 1,
+      "n_gold_facts": 2,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 0.5,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 1
+    }
+  },
+  "catalog_sizes": {
+    "services": 77,
+    "tariffs": 112,
+    "devices": 75,
+    "symptoms": 89,
+    "actions": 52,
+    "agreements": 13,
+    "statuses": 4
+  }
+}
