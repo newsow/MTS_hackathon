@@ -1,0 +1,9 @@
+# Install a CUDA-compatible torch wheel separately; see docs/TRAINING.md.
+torch==2.7.1
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+safetensors==0.5.3
+huggingface-hub==0.30.2
+numpy==2.2.5
+tqdm>=4.66

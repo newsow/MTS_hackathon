@@ -1,0 +1,9 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_lines",
+  "slots": {"0": 1, "1": 1},
+  "min_free_mib": 26000,
+  "jobs": [
+    {"name": "R4_lora_v3_lines_fast", "args": ["--data", "v3", "--method", "lora", "--format", "lines"]}
+  ]
+}
