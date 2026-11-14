@@ -60,3 +60,6 @@ data/*
 # --- Logs ---
 *.log
 logs/
+
+# local copies of server runs
+runs/
