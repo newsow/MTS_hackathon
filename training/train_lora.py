@@ -56,8 +56,13 @@ def predict(model, tokenizer, rows, calls, output, name, max_new_tokens, device)
         if [r["call_id"] for r in records] != expected[:len(records)]:
             raise ValueError(f"Unexpected IDs in {raw_path}")
         write_jsonl(raw_path, records)
+    from tqdm import tqdm
     model.eval()
     model.config.use_cache = True
+    parse_errors = sum(r["parse_error"] is not None for r in records)
+    limit_hits = sum(bool(r["hit_token_limit"]) for r in records)
+    bar = tqdm(total=len(rows), initial=len(records), desc=f"{name} generation", unit="call",
+               dynamic_ncols=True, mininterval=1, leave=name != "dev")
     with raw_path.open("a", encoding="utf-8") as journal, torch.inference_mode():
         for row in rows[len(records):]:
             ids = torch.tensor([prefix_ids(tokenizer, row["prompt"])], device=device)
@@ -93,8 +98,13 @@ def predict(model, tokenizer, rows, calls, output, name, max_new_tokens, device)
             journal.write(json.dumps(record, ensure_ascii=False) + "\n")
             journal.flush()
             records.append(record)
-            if len(records) % 25 == 0:
-                print(f"{name}: {len(records)}/{len(rows)}", flush=True)
+            parse_errors += parse_error is not None
+            limit_hits += bool(record["hit_token_limit"])
+            bar.set_postfix(sec=f"{elapsed:.1f}", in_tok=ids.shape[1], out_tok=len(tokens),
+                            facts=len(prediction["facts"]), parse_err=parse_errors,
+                            limit_hit=limit_hits, refresh=False)
+            bar.update(1)
+    bar.close()
     if [r["call_id"] for r in records] != expected:
         raise ValueError("Incomplete predictions")
     predictions = [r["prediction"] for r in records]
@@ -116,6 +126,10 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
         return .5 * (1 + math.cos(math.pi * (step - warmup) / max(1, total_steps - warmup)))
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, factor)
     global_step, best_score = 0, -math.inf
+    from tqdm import tqdm
+    # One bar over every call of every epoch; the postfix shows step, epoch, loss and lr.
+    bar = tqdm(total=len(examples) * args.epochs, desc="training", unit="call",
+               dynamic_ncols=True, mininterval=1)
     for epoch in range(args.epochs):
         order = list(range(len(examples)))
         random.Random(args.seed + epoch).shuffle(order)
@@ -134,6 +148,7 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
                 weighted = loss * example["weight"] / len(window)
                 weighted.backward()
                 total_loss += weighted.detach().item()
+                bar.update(1)
             grad_norm = torch.nn.utils.clip_grad_norm_(
                 [p for p in model.parameters() if p.requires_grad], 1.0, error_if_nonfinite=True)
             optimizer.step()
@@ -144,8 +159,11 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
                    "lr": scheduler.get_last_lr()[0]}
             with (out/"training_log.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(log) + "\n")
+            bar.set_postfix(step=f"{global_step}/{total_steps}", epoch=f"{log['epoch']:.2f}",
+                            loss=f"{total_loss:.4f}", lr=f"{log['lr']:.2e}",
+                            gnorm=f"{log['grad_norm']:.2f}", refresh=False)
             if global_step == 1 or global_step % 10 == 0:
-                print(json.dumps(log), flush=True)
+                tqdm.write(json.dumps(log))
             epoch_step = offset // args.effective_batch + 1
             if epoch_step in {math.ceil(per_epoch / 2), per_epoch}:
                 folder = out / f"dev_step_{global_step:06d}"
@@ -156,7 +174,7 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
                 write_json(folder/"dev_metrics.json", metrics)
                 official = metrics["official"]
                 quality = (official["temporal_recall"] or 0) + (official["state_accuracy"] or 0)
-                print(f"Dev step {global_step}: {metrics}", flush=True)
+                tqdm.write(f"Dev step {global_step}: {metrics}")
                 if quality > best_score:
                     best_score = quality
                     model.save_pretrained(out/"adapter_best", safe_serialization=True)
@@ -164,6 +182,7 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
                         "step": global_step, "score": quality,
                         "rule": "max temporal_recall + state_accuracy on common dev; earliest tie",
                         "metrics": metrics})
+    bar.close()
     model.save_pretrained(out/"adapter_last", safe_serialization=True)
 
 
@@ -218,7 +237,10 @@ def main(version):
         rows, dev, val = rows[:16], dev[:4], val[:4]
         gold_dev, gold_val = gold_dev[:4], gold_val[:4]
         args.epochs, args.effective_batch = 1, 16
-    encoded = {key: [encode(tokenizer, row) for row in data[key]] for key in ("v1", "v2", "dev", "val")}
+    from tqdm import tqdm
+    encoded = {key: [encode(tokenizer, row) for row in tqdm(
+        data[key], desc=f"tokenize {key}", unit="call", dynamic_ncols=True, mininterval=1)]
+        for key in ("v1", "v2", "dev", "val")}
     lengths = {key: {"max_total": max(len(r["input_ids"]) for r in values),
                      "max_target": max(len(r["input_ids"])-r["response_start"] for r in values)}
                for key, values in encoded.items()}
