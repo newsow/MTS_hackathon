@@ -6,16 +6,17 @@ import subprocess
 from pathlib import Path
 from .common import digest, read_json, rows, verify, write_json
 from .protocol import parse
+from .progress import progress
 
 
 def validate(root,hardware=True):
     root=Path(root);release=read_json(root/'release_manifest.json')
-    for rel,info in release['files'].items():
+    for rel,info in progress(release['files'].items(),desc='Verify release',unit='file'):
         p=root/rel
         if not p.is_file() or digest(p)!=info['sha256']:raise ValueError('Release file changed: '+rel)
     models=read_json(root/'models.json')
     for model in models.values():
-        for rel,info in model['files'].items():
+        for rel,info in progress(model['files'].items(),desc='Verify '+model['repo'],unit='file'):
             p=Path(model['path'])/rel
             if not p.is_file() or p.stat().st_size!=info['bytes'] or digest(p)!=info['sha256']:raise ValueError('Model changed: '+str(p))
     for rel,info in read_json(root/'initial_adapter_manifest.json')['files'].items():

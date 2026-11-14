@@ -1,8 +1,8 @@
 {
   "files": {
     "night/queue.py": {
-      "sha256": "05b02edf34da8c427d0b94873d257624df0396f9654cdacc71e38d78dce92ea2",
-      "bytes": 3949
+      "sha256": "cde7392eccc90b8f9763cdcaf05b82af3f170ad016c6d4875dd0dc5abb8784ab",
+      "bytes": 3956
     },
     "night/test_night.py": {
       "sha256": "5ea199db1c8f718f2c00a8d1540915ffc739d26d602c15bc3c2696a68a78fb8a",
@@ -13,12 +13,12 @@
       "bytes": 1948
     },
     "night/validate.py": {
-      "sha256": "195a53a7ba7808ce07a378679d2eb08d8a1a6ff2f2531ece9a807a23eb34d853",
-      "bytes": 3975
+      "sha256": "22299e989997d7f5b5ded9eeb606e09692066f845c4e31fcc851931b1c0fa3ae",
+      "bytes": 4101
     },
     "night/server.py": {
-      "sha256": "16804692efa1d57874d0dca25207488e0a694bab9276da37f7c2a0ed882704c6",
-      "bytes": 6737
+      "sha256": "367f4b1f54ce1e019823da1c864e07464599e66fe9514dfbf5031270ad13ceaf",
+      "bytes": 7052
     },
     "night/backup.py": {
       "sha256": "6779f5badf1010f2bb5ab968856f9fb0ed1eeda6166db13e1b2805e796c6b6a4",
@@ -27,6 +27,10 @@
     "night/build_release.py": {
       "sha256": "c32e202246e1e530f235bba8aca45b77a89e1b4f48c01c21a6a1803c20c501ad",
       "bytes": 855
+    },
+    "night/watch.py": {
+      "sha256": "61c0464eb02f91e8effed6e42f1021931d5374fcad48fdb85f42e7c33967a6f5",
+      "bytes": 1172
     },
     "night/preflight.py": {
       "sha256": "832c1f620fffeda73b2655c5eeadec4d7c1a4e0ee9a4103b76c6e746817a2720",
@@ -53,8 +57,12 @@
       "bytes": 2163
     },
     "night/prepare.py": {
-      "sha256": "54525e76450864b94994dce8deef4ceb15f46e0531424dcbad3f3bfad9c20fd2",
-      "bytes": 3034
+      "sha256": "095c9ed37669bb369deaf55d074bcd51ea83f932e1160a81c190d3cfab979fb8",
+      "bytes": 2975
+    },
+    "night/progress.py": {
+      "sha256": "ad3715ea1ca8221b32a29b600ea9de68be59f0d7aa782305eebc013636309c0a",
+      "bytes": 298
     },
     "night/test_ops.py": {
       "sha256": "d62a313b27aa156b01122a760063fc0c47fb0f5766253ae99618fe4adc4ed781",
@@ -65,8 +73,8 @@
       "bytes": 5666
     },
     "night/train.py": {
-      "sha256": "e136eb8e18daeb5664c984b2c53c64e4618a30f050d6d0d4657fb40537375796",
-      "bytes": 19662
+      "sha256": "243c00b3c033960b7cfd2263ac16a93f55cc99685499d78d6c4dd64ca4bdcbc6",
+      "bytes": 20672
     },
     "night/vendor/case_metrics_v2_1.py": {
       "sha256": "863f87737dd1108e772250967f43697fa2411b3394c190d192b7ff66666259c3",
@@ -125,8 +133,8 @@
       "bytes": 161533160
     },
     "jobs.json": {
-      "sha256": "d3aa1d43f6c4077783fbad60397b74b7d5872d057fb2b5f1e3a6a940a1280379",
-      "bytes": 6810
+      "sha256": "e9612c53d4d4f564208ec1cb5b1082930eeabe80ff901fd01f8ffeee6d564ecc",
+      "bytes": 6954
     },
     "models.json": {
       "sha256": "d0d87b0aa8d47f4eed7badf07edf34d48431e737c0d5ba45907aece7fae6f289",

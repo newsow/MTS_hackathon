@@ -11,6 +11,7 @@ from pathlib import Path
 from .common import digest, read_json, write_json, journal, rows, file_manifest, verify, sync_dir
 from .protocol import encode, prefix, parse, metrics
 from .official import selection
+from .progress import progress
 
 
 def rng_state():
@@ -84,6 +85,7 @@ def optimizer_for(model,cfg):
 
 def save_checkpoint(out,step,model,opt,scaler,cursor,cfg,signature,best):
     import torch
+    write_json(out/'progress.json',{'phase':'checkpoint','step':step})
     if shutil.disk_usage(out).free<12*1024**3:raise OSError('Checkpoint disk reserve <12GiB')
     target=out/f'checkpoint-{step:06d}'
     if target.exists():verify(target);return target
@@ -95,7 +97,7 @@ def save_checkpoint(out,step,model,opt,scaler,cursor,cfg,signature,best):
                 'step':step,'cursor':cursor,'best':best,'signature':signature,
                 'scheduler':{'kind':'external_cosine','step':step,'total':cfg['steps'],'warmup':cfg['warmup']}},temp/'resume.pt')
     write_json(temp/'config.json',cfg)
-    for p in temp.rglob('*'):
+    for p in progress(list(temp.rglob('*')),desc=f"{cfg['id']} save {step}",unit='file'):
         if p.is_file():
             with p.open('r+b') as f:os.fsync(f.fileno())
     write_json(temp/'manifest.json',{'step':step,'signature':signature,'files':file_manifest(temp)})
@@ -115,7 +117,8 @@ def evaluate(model,tok,data,cfg,out,step,label,device):
     # Unique attempt journal; a crash never destroys an earlier partial trace.
     trace=folder/f'traces-{time.time_ns()}.jsonl'
     try:
-        for start in range(0,len(data),cfg.get('gen_batch',4)):
+        for start in progress(range(0,len(data),cfg.get('gen_batch',4)),desc=f"{cfg['id']} {label} step {step}",unit='batch'):
+            write_json(out/'progress.json',{'phase':label,'step':step,'completed_calls':start,'total_calls':len(data)})
             batch=data[start:start+cfg.get('gen_batch',4)]
             ps=[prefix(tok,r) for r in batch];width=max(map(len,ps))
             if width+cfg['max_new_tokens']>model.config.max_position_embeddings:
@@ -146,6 +149,7 @@ def evaluate(model,tok,data,cfg,out,step,label,device):
                 journal(trace,record);records.append(record);texts.append(text)
             batch_tokens.append(produced)
         score=metrics(data,texts)
+        write_json(out/'progress.json',{'phase':label+'_scoring','step':step,'completed_calls':len(data),'total_calls':len(data)})
         if cfg.get('official_root'):
             from .official import score as official_score
             score['official_v2_1']=official_score(cfg['official_root'],label,data,texts,folder)
@@ -195,7 +199,7 @@ def run(cfg,root,device_name='cuda',stop_after=None):
     source=cfg['model_path'];tok=AutoTokenizer.from_pretrained(source,trust_remote_code=False)
     if tok.pad_token_id is None:tok.pad_token=tok.eos_token
     tok.save_pretrained(out/'tokenizer')
-    examples=[encode(tok,r,cfg['max_length']) for r in train]
+    examples=[encode(tok,r,cfg['max_length']) for r in progress(train,desc=f"{cfg['id']} tokenize",unit='call')]
     write_json(out/'data_audit.json',{'calls':len(train),'facts':sum(len(json.loads(r['target'])) for r in train),
         'max_tokens':max(len(e['input_ids']) for e in examples),'synthetic_calls':sum(r['call_id'].startswith('state_syn') for r in train),
         'input_manifest':signature['data'],'target_truncations':0,'dropped_examples':0})
@@ -233,6 +237,7 @@ def run(cfg,root,device_name='cuda',stop_after=None):
         folder=out/'evaluations'/f'dev-{step:06d}'
         score=read_json(folder/'metrics.json') if (folder/'complete.json').exists() else evaluate(model,tok,dev,cfg,out,step,'dev',device)
         if selection(score)>best['score']:best={'score':selection(score),'step':step};write_json(out/'best.json',best)
+    train_bar=progress(total=cfg['steps'],initial=step,desc=f"{cfg['id']} train",unit='update')
     while step<cfg['steps']:
         indices,next_cursor=sample_window(len(examples),cursor,cfg['batch'],cfg['seed'])
         factor=(step+1)/cfg['warmup'] if step<cfg['warmup'] else .5*(1+math.cos(math.pi*(step-cfg['warmup'])/max(1,cfg['steps']-cfg['warmup'])))
@@ -276,16 +281,20 @@ def run(cfg,root,device_name='cuda',stop_after=None):
              'actual_microbatch_limit':max_batch,'grad_scaler':scaler.get_scale(),
              'gpu_peak_bytes':torch.cuda.max_memory_allocated() if device.type=='cuda' else None}
         journal(out/'training.jsonl',log)
+        write_json(out/'progress.json',{'phase':'train','step':step,'total_steps':cfg['steps'],'loss':total_loss})
+        train_bar.set_postfix(loss=f'{total_loss:.4f}',lr=f"{opt.param_groups[0]['lr']:.2g}",refresh=False)
+        train_bar.update(1)
         write_json(out/'steps'/f'{step:06d}-{time.time_ns()}.json',log)
         write_json(out/'heartbeat.json',{'step':step,'time':time.time(),'elapsed':time.perf_counter()-started})
         if step%10==0 or step==1:print(json.dumps(log),flush=True)
         if step%cfg['save_every']==0 or step%cfg['eval_every']==0 or step==cfg['steps']:
             save_checkpoint(out,step,model,opt,scaler,cursor,cfg,signature,best)
-            if stop_after==step:return {'interrupted_for_test':step}
+            if stop_after==step:train_bar.close();return {'interrupted_for_test':step}
         if step%cfg['eval_every']==0 or step==cfg['steps']:
             score=evaluate(model,tok,dev,cfg,out,step,'dev',device)
             if selection(score)>best['score']:
                 best={'score':selection(score),'step':step};write_json(out/'best.json',best)
+    train_bar.close()
     if best['step'] is None:raise RuntimeError('No dev checkpoint selected')
     # Release optimizer and train model before reloading the selected snapshot.
     if 'loss' in locals():del loss
@@ -302,6 +311,7 @@ def run(cfg,root,device_name='cuda',stop_after=None):
     write_json(out/'final.json',{'best':best,'last_step':step,'model_directory':str(chosen/'model'),
         'base_model':source,'val_metrics':score,'backup_status':'PENDING_EXTERNAL_ACK'})
     write_json(out/'status.json',{'status':'COMPLETE','step':step,'finished':time.time(),'backup_status':'PENDING_EXTERNAL_ACK'})
+    write_json(out/'progress.json',{'phase':'COMPLETE','step':step,'total_steps':cfg['steps']})
     return score
 
 

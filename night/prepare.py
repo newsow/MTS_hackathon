@@ -36,7 +36,7 @@ def prepare(root):
         ('N08',dict(optimizer='loraplus'))]:
         jobs.append(dict(common,**{'id':ident},**changes))
     write_json(root/'jobs.json',{'jobs':jobs,'order':['N01','N02','N06','N07','N03','N04','N05','N08'],
-        'optional':['N05','N08'],'soft_deadline_utc':'2026-11-15T07:00:00+00:00','min_disk_gib':60})
+        'optional':[],'min_disk_gib':60})
     write_json(root/'inputs_manifest.json',{'files':file_manifest(root/'inputs')})
     write_json(root/'environment.json',{'python':platform.python_version(),'torch':torch.__version__,
         'transformers':transformers.__version__,'peft':peft.__version__,'cuda':torch.version.cuda})

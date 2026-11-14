@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from .backup_inventory import inventory
 from .common import digest, read_json, write_json, journal
+from .progress import progress
 
 
 def mirror_once(root,destination,reserve_gib=60):
@@ -20,7 +21,7 @@ def mirror_once(root,destination,reserve_gib=60):
     same_disk=root.stat().st_dev==destination.stat().st_dev
     files=inventory(root)
     receipt=read_json(destination/'receipt.json') if (destination/'receipt.json').exists() else {'files':{}}
-    for name,info in files.items():
+    for name,info in progress(files.items(),desc='Server mirror',unit='file'):
         target=destination/name
         if not target.resolve().is_relative_to(destination):raise ValueError('Unsafe mirror path')
         saved=receipt['files'].get(name)
@@ -29,9 +30,10 @@ def mirror_once(root,destination,reserve_gib=60):
         if temp.exists():temp.unlink()
         if shutil.disk_usage(destination).free<info['bytes']+reserve_gib*1024**3:raise OSError('Server mirror disk reserve reached')
         h=hashlib.sha256();size=0
-        with Path(info['source']).open('rb') as src,temp.open('wb') as dst:
-            for block in iter(lambda:src.read(4*1024**2),b''):
-                dst.write(block);h.update(block);size+=len(block)
+        with Path(info['source']).open('rb') as src,temp.open('wb') as dst,progress(total=info['bytes'],desc=target.name[:32],unit='B',unit_scale=True,leave=False) as bar:
+            # Copy the inventoried prefix: live tqdm logs may append during this transfer.
+            for block in iter(lambda:src.read(min(4*1024**2,max(0,info['bytes']-size))),b''):
+                dst.write(block);h.update(block);size+=len(block);bar.update(len(block))
             dst.flush();os.fsync(dst.fileno())
         if size!=info['bytes'] or h.hexdigest()!=info['sha256']:
             temp.unlink();continue  # A live log changed: retry in the next inventory.
