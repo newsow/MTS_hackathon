@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "purpose": "Portable evaluation reference; no SFT or temporary reports required",
+  "normalization": "Replace CRLF with LF only; actual byte SHA256 is also recorded per run",
+  "sha256_after_crlf_to_lf": {
+    "docs/data/val.jsonl": "fb0dd73bba4b642ca18538751ce4a64d40a569aa7edd1a2a2b595af3c6b6ca83",
+    "docs/data/case_metrics.py": "dffec9b8b20c5a8a101a33a27b1672f2b6195f00ab60f021a1c14b31eeeacabd",
+    "docs/data/baseline_pred.jsonl": "11a6685758b872c81b16bb5f3d6eac9667d91a92d40760d1153a0eacd7d02ab6",
+    "docs/data/baseline_metrics.json": "cc6858b774f4fbd37e1e8fa4b7430af53cc6465e504dee8c0a80a1e71cb456b4",
+    "src/data/common.py": "9745412529539de3c1b70742de1f56862c9e951d96a356bbfb1b12f443e3f227",
+    "src/rules/assemble.py": "0dfcda49050f429a71bf8d9e2f9cc6aa3b20aefbae8786f9d41b69188298d728",
+    "src/rules/dates.py": "a3587695ff74f5f5331d980ba5c954aa0acb84873c629cd07c7406c1bb61ab89",
+    "src/evaluation/analyze_errors.py": "4d370ecf0615e2beec278e1e1e1953112e7e0e9854f174eceaa24cb7ab42f397"
+  }
+}

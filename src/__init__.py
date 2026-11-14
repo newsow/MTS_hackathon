@@ -1,0 +1,1 @@
+"""CompactFactExtraction data preparation."""
