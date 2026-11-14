@@ -1,0 +1,14 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue",
+  "slots": {"0": 1, "1": 2},
+  "min_free_mib": 10000,
+  "jobs": [
+    {"name": "R3_lora_v2_fast", "gpu": "1", "args": ["--data", "v2", "--method", "lora"]},
+    {"name": "R7_lora_v2_fast_seed43", "gpu": "1", "args": ["--data", "v2", "--method", "lora", "--seed", "43"]},
+    {"name": "R5_full_v2_fast", "args": ["--data", "v2", "--method", "full"]},
+    {"name": "R6_full_v1_fast", "args": ["--data", "v1", "--method", "full"]},
+    {"name": "R8_lora_v2_fast_lr2e-4", "args": ["--data", "v2", "--method", "lora", "--lr", "2e-4"]},
+    {"name": "B0_base_fast", "args": ["--base-only", "--max-new-tokens", "600"]}
+  ]
+}
