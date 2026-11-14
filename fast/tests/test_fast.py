@@ -55,7 +55,7 @@ class MicrobatchEquivalence(unittest.TestCase):
     def grads(self, model):
         return {n: p.grad.detach().clone() for n, p in model.named_parameters() if p.grad is not None}
 
-    def check(self, lora):
+    def check(self, lora, checkpointing=False):
         examples = [example("a", 9, 4, 1.0, 1), example("b", 20, 7, 0.3, 2),
                     example("c", 5, 3, 1.0, 3), example("d", 14, 9, 0.3, 4),
                     example("e", 11, 2, 1.0, 5)]
@@ -69,6 +69,8 @@ class MicrobatchEquivalence(unittest.TestCase):
         reference = self.grads(model)
 
         model = tiny_model(lora)
+        if checkpointing:
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.train()
         for chunk in split_window(window, examples, 2):
             loss, _ = microbatch_loss(model, [examples[i] for i in chunk], len(window), 0, device, False)
@@ -84,6 +86,9 @@ class MicrobatchEquivalence(unittest.TestCase):
 
     def test_full(self):
         self.check(lora=False)
+
+    def test_lora_checkpointing(self):
+        self.check(lora=True, checkpointing=True)
 
     def test_window_unchanged(self):
         examples = [example(str(i), 3 + i % 5, 2, 1.0, i) for i in range(16)]
