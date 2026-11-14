@@ -91,7 +91,7 @@ def evaluate(model, tokenizer, rows, gold, calls, folder, name, args, device):
         model, tokenizer, rows, calls, folder, name, device=device,
         max_new_tokens=args.max_new_tokens, max_batch=args.gen_batch,
         token_budget=args.gen_token_budget, fp16=args.gen_precision == "fp16",
-        salvage_json=not args.no_salvage)
+        salvage_json=not args.no_salvage, min_new_tokens=args.gen_min_new_tokens)
     metrics = score(gold, predictions)
     metrics["generation"] = summarize(records)
     write_json(Path(folder) / f"{name}_metrics.json", metrics)
@@ -247,6 +247,8 @@ def main(argv=None):
                    help="Max batch * longest prompt, in tokens, per generation batch")
     p.add_argument("--gen-precision", choices=["fp32", "fp16"], default="fp16")
     p.add_argument("--max-new-tokens", type=int, default=1024)
+    p.add_argument("--gen-min-new-tokens", type=int, default=0,
+                   help="Speed tests only: force answers this long (a barely trained model answers '[]')")
     p.add_argument("--max-seq-length", type=int, default=16384)
     p.add_argument("--attention", choices=["sdpa", "eager"], default="sdpa")
     p.add_argument("--no-salvage", action="store_true", help="Emil's behaviour: broken JSON gives no facts")

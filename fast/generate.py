@@ -49,7 +49,7 @@ def _load_journal(raw_path, expected_ids):
 
 
 def generate(model, tokenizer, rows, calls, out_dir, name, *, device, max_new_tokens=1024,
-             max_batch=16, token_budget=40000, fp16=True, salvage_json=True):
+             max_batch=16, token_budget=40000, fp16=True, salvage_json=True, min_new_tokens=0):
     """Generate answers for rows, assemble official facts, return predictions in row order."""
     import torch
     from tqdm import tqdm
@@ -88,7 +88,8 @@ def generate(model, tokenizer, rows, calls, out_dir, name, *, device, max_new_to
             with torch.autocast("cuda", dtype=torch.float16, enabled=autocast):
                 output = model.generate(
                     input_ids=ids, attention_mask=mask, do_sample=False,
-                    max_new_tokens=max_new_tokens, eos_token_id=eos, pad_token_id=pad,
+                    max_new_tokens=max_new_tokens, min_new_tokens=min_new_tokens,
+                    eos_token_id=eos, pad_token_id=pad,
                     use_cache=True, num_beams=1, repetition_penalty=1.0)
             if device.type == "cuda":
                 torch.cuda.synchronize()
