@@ -1,0 +1,36 @@
+{
+  "files": {
+    "dev_v3.jsonl": {
+      "sha256": "82fdd00e2ef133e01eac81c6347d2d392188eae9616160695c21d2611611c2e7",
+      "bytes": 1190255
+    },
+    "official/catalog.json": {
+      "sha256": "8977c2eacfe48cdccc41357436486718f9baa322514c2503d8c2ff557a5b52b3",
+      "bytes": 17246
+    },
+    "official/gold_dev.jsonl": {
+      "sha256": "af8d425807cd716465f7b4189e015cae2a2fac5914f179477c4a2f55789f4bec",
+      "bytes": 1574750
+    },
+    "official/gold_val.jsonl": {
+      "sha256": "a2cd8a6e3583e0c0db8cc700bef0387775ad44d0639723781cea2543baf7019e",
+      "bytes": 3120151
+    },
+    "train_v3.jsonl": {
+      "sha256": "d85498a9304d3c3b4d8014bfdb8020bdcf3c920d27203956add1713a4c9f8ad3",
+      "bytes": 22168293
+    },
+    "train_v4.jsonl": {
+      "sha256": "b079e148b1e2c41076498bebec134c2829f266aa9ae7c234610d25ce527b70bd",
+      "bytes": 23542069
+    },
+    "V4_README.md": {
+      "sha256": "6ff5f9c71fc4f5ec1372bef190b5d81a077f231c3c9023715e8fc79379fa5f6c",
+      "bytes": 2955
+    },
+    "val_v3.jsonl": {
+      "sha256": "8d02bf8913632982dcbf069a759658bdb783fd85383281eb5b9c037c3bcdd2d2",
+      "bytes": 2348650
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "checked_utc": "2026-11-14T21:18:57.383178+00:00",
+  "input_sha256": {
+    "data_v3\\train_fit.jsonl": "d85498a9304d3c3b4d8014bfdb8020bdcf3c920d27203956add1713a4c9f8ad3",
+    "C:\\Users\\gigachaDick\\Downloads\\Telegram Desktop\\train_fit (2).jsonl": "b079e148b1e2c41076498bebec134c2829f266aa9ae7c234610d25ce527b70bd"
+  },
+  "v3": {
+    "calls": 3732,
+    "facts": 17565,
+    "weights": {
+      "1.0": 3350,
+      "0.3": 382
+    },
+    "attributes": {
+      "action": 3548,
+      "agreement": 4763,
+      "service_state": 4183,
+      "tariff": 1752,
+      "ticket_status": 3319
+    },
+    "polarities": {
+      "1": 17375,
+      "-1": 190
+    },
+    "empty_object_names": 694,
+    "duplicate_ids": 0,
+    "duplicate_prompts": 0,
+    "bad_turn_references": 0
+  },
+  "v4": {
+    "calls": 4048,
+    "facts": 20104,
+    "weights": {
+      "1.0": 3666,
+      "0.3": 382
+    },
+    "attributes": {
+      "action": 3548,
+      "agreement": 4763,
+      "service_state": 5025,
+      "tariff": 2604,
+      "ticket_status": 4164
+    },
+    "polarities": {
+      "1": 19914,
+      "-1": 190
+    },
+    "empty_object_names": 694,
+    "duplicate_ids": 0,
+    "duplicate_prompts": 0,
+    "bad_turn_references": 0
+  },
+  "synthetic": {
+    "calls": 316,
+    "facts": 2539,
+    "weights": {
+      "1.0": 316
+    },
+    "attributes": {
+      "tariff": 852,
+      "ticket_status": 845,
+      "service_state": 842
+    },
+    "polarities": {
+      "1": 2539
+    },
+    "empty_object_names": 0,
+    "duplicate_ids": 0,
+    "duplicate_prompts": 0,
+    "bad_turn_references": 0
+  },
+  "common_rows_changed": 0,
+  "removed_v3_ids": [],
+  "synthetic_call_fraction": 0.07806324110671936,
+  "synthetic_fact_fraction": 0.1262932749701552,
+  "synthetic_weight_mass_fraction": 0.08358461619848702,
+  "evaluation_sets": {
+    "train_dev": {
+      "rows": 194,
+      "sha256": "82fdd00e2ef133e01eac81c6347d2d392188eae9616160695c21d2611611c2e7",
+      "rows_different_from_legacy": 99,
+      "train_call_id_overlap": 0,
+      "train_account_overlap": 0,
+      "exact_prompt_overlap": 0
+    },
+    "val": {
+      "rows": 383,
+      "sha256": "8d02bf8913632982dcbf069a759658bdb783fd85383281eb5b9c037c3bcdd2d2",
+      "rows_different_from_legacy": 202,
+      "train_call_id_overlap": 0,
+      "train_account_overlap": 0,
+      "exact_prompt_overlap": 0
+    }
+  }
+}

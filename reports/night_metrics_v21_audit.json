@@ -1,0 +1,44 @@
+{
+  "original_sha256": "863f87737dd1108e772250967f43697fa2411b3394c190d192b7ff66666259c3",
+  "runtimefix_sha256": "170f0c667127bbd7f80563b8eb703ebf4e70845d23d36743c893e3a2b4b533fb",
+  "fixes": [
+    [
+      "out.update(call_date + timedelta(days=13), call_date + timedelta(days=14), call_date + timedelta(days=15))",
+      "out.update((call_date + timedelta(days=13), call_date + timedelta(days=14), call_date + timedelta(days=15)))"
+    ],
+    [
+      "out.update(call_date - timedelta(days=3), call_date - timedelta(days=4))",
+      "out.update((call_date - timedelta(days=3), call_date - timedelta(days=4)))"
+    ]
+  ],
+  "dev_self": {
+    "metrics_version": "2.1",
+    "n_calls": 194,
+    "n_gold_facts": 910,
+    "n_pred_facts": 910,
+    "fact_precision": 1.0,
+    "fact_recall": 1.0,
+    "temporal_recall": 1.0,
+    "n_temporal": 442,
+    "state_accuracy": 1.0,
+    "n_state": 293,
+    "grounding_turn": 1.0,
+    "grounding_span": 1.0,
+    "n_grounded": 910
+  },
+  "val_self": {
+    "metrics_version": "2.1",
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 1845,
+    "fact_precision": 1.0,
+    "fact_recall": 1.0,
+    "temporal_recall": 1.0,
+    "n_temporal": 899,
+    "state_accuracy": 1.0,
+    "n_state": 623,
+    "grounding_turn": 1.0,
+    "grounding_span": 1.0,
+    "n_grounded": 1845
+  }
+}
