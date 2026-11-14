@@ -29,6 +29,12 @@ try {
     Write-Host '4/4 Starting the complete queue in tmux; closing SSH will not stop it.'
     & ssh @sshArgs "cd $root && tmux new-session -d -s codex-night-queue '$remotePython -u -m night.queue --root $root >> queue.log 2>&1'"
     if ($LASTEXITCODE -ne 0) { throw 'Queue launch failed or tmux session already exists; inspect server before retrying.' }
-    & ssh @sshArgs "tmux has-session -t codex-night-queue && cat $root/queue_status.json"
+    $ready = $false
+    for ($attempt = 0; $attempt -lt 10; $attempt++) {
+        Start-Sleep -Seconds 2
+        & ssh @sshArgs "tmux has-session -t codex-night-queue && test -f $root/queue_status.json && cat $root/queue_status.json"
+        if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+    }
+    if (!$ready) { throw 'Queue has not confirmed startup. Read queue.log; do not blindly start another copy.' }
     Write-Host 'Launch requested. Check queue_status.json for actual job states; this is not completion.'
 } finally { Pop-Location }

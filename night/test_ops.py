@@ -32,7 +32,7 @@ class Operations(unittest.TestCase):
                         live-=1;self.returncode=1 if self.job=='N04' and counts[self.job]==1 else 0
                     return self.returncode
             fcntl=types.SimpleNamespace(flock=lambda *a:None,LOCK_EX=1,LOCK_NB=2)
-            with patch.dict('sys.modules',{'fcntl':fcntl}),patch('night.queue.subprocess.Popen',Process),patch('night.queue.subprocess.check_output',return_value='0, 0, 30, 0, 1000\n1, 0, 30, 0, 1000'),patch('night.queue.time.sleep',lambda _:None):main(root)
+            with patch.dict('sys.modules',{'fcntl':fcntl}),patch('night.queue.audit',return_value={'test':'mock'}),patch('night.queue.subprocess.Popen',Process),patch('night.queue.subprocess.check_output',return_value='0, 0, 30, 0, 1000\n1, 0, 30, 0, 1000'),patch('night.queue.time.sleep',lambda _:None):main(root)
             from .common import read_json
             status=read_json(root/'queue_status.json')
             self.assertEqual(peak,2);self.assertEqual(counts['N04'],2)

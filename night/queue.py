@@ -8,12 +8,14 @@ import sys
 import time
 from pathlib import Path
 from .common import read_json, write_json, journal
+from .audit_results import audit
 
 
 def main(root):
     import fcntl
     root=Path(root);lock=(root/'queue.lock').open('a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    audit(root)  # Never silently skip a COMPLETE run whose saved artifacts are incomplete.
     spec=read_json(root/'jobs.json');pending=list(spec['order']);active={};done={};durations=[];retries={}
     deadline=datetime.datetime.fromisoformat(spec['soft_deadline_utc']).timestamp()
     logs=root/'logs';logs.mkdir(exist_ok=True)
@@ -54,6 +56,7 @@ def main(root):
             journal(root/'queue_events.jsonl',{'event':'start','job':job,'gpu':gpu,'pid':proc.pid,'time':time.time()})
         write_json(root/'queue_status.json',{'time':time.time(),'pending':pending,'active':{g:x[0] for g,x in active.items()},'done':done})
         if pending or active:time.sleep(15)
+    write_json(root/'final_audit.json',audit(root))
 
 
 if __name__=='__main__':

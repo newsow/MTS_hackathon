@@ -12,6 +12,17 @@ from .common import digest, read_json, write_json, journal
 PY='/srv/mlteam/git/MTS_hachathon_fast/.venv/bin/python'
 
 
+def verify_receipt(local):
+    path=local/'receipt.json'
+    if not path.exists():return {'verified_files':0}
+    receipt=read_json(path)
+    for name,info in receipt['files'].items():
+        target=(local/name).resolve()
+        if not target.is_relative_to(local.resolve()) or not target.is_file() or digest(target)!=info['sha256']:
+            raise ValueError('Local backup integrity failed: '+name)
+    return {'verified_files':len(receipt['files'])}
+
+
 def once(root,local):
     if root!='/srv/mlteam/night_20261115_codex_01':raise ValueError('Unexpected remote root')
     command=f'cd {root} && {PY} -m night.backup_inventory --root {root}'
@@ -72,8 +83,9 @@ def once(root,local):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--local',required=True);p.add_argument('--once',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--local',required=True);p.add_argument('--once',action='store_true');p.add_argument('--verify-only',action='store_true');a=p.parse_args()
     local=Path(a.local).resolve();local.mkdir(parents=True,exist_ok=True)
+    if a.verify_only:print(json.dumps(verify_receipt(local)));return
     lock=(local/'backup.lock').open('a+b')
     if __import__('os').name=='nt':
         import msvcrt
@@ -81,6 +93,7 @@ def main():
     else:
         import fcntl
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if a.once:verify_receipt(local)
     while True:
         try:
             ack=once(a.root,local);print(json.dumps(ack),flush=True)
