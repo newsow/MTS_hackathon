@@ -40,9 +40,22 @@ source "$HOME/.local/bin/env"
 source .venv/bin/activate
 
 stage "2/8 Packages"
-uv pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
-uv pip install -r requirements-training.txt
-python -c "import torch; n = torch.cuda.device_count(); print(torch.__version__, torch.cuda.is_available(), n); assert torch.cuda.is_available() and n == 2, 'GPU check failed'"
+# torch 2.7.1 on PyPI is the CUDA 12.6 build (deps nvidia-*-cu12 12.6.x), the same as the
+# cu126 index, but every CUDA library comes from PyPI. The cu126 index sends
+# nvidia-cusparselt to pypi.nvidia.com, which timed out from this server on 14.11.
+export UV_HTTP_TIMEOUT=300
+retry() {
+    local n
+    for n in 1 2 3; do
+        "$@" && return 0
+        echo "Attempt $n failed: $*; retrying in 30 s"
+        sleep 30
+    done
+    return 1
+}
+retry uv pip install torch==2.7.1
+retry uv pip install -r requirements-training.txt
+python -c "import torch; n = torch.cuda.device_count(); print(torch.__version__, 'CUDA', torch.version.cuda, torch.cuda.is_available(), n); assert torch.cuda.is_available() and n == 2, 'GPU check failed'"
 
 stage "3/8 Data and oracle checks"
 python scripts/train_v1.py --preflight-only
