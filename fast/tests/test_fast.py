@@ -11,7 +11,8 @@ from transformers import Qwen3Config, Qwen3ForCausalLM
 
 from fast.generate import generate, make_batches
 from fast.salvage import salvage
-from fast.train import microbatch_loss, split_window
+import fast.train as fast_train
+from fast.train import backward_window, microbatch_loss, split_window
 from training.train_lora import response_loss
 
 
@@ -95,6 +96,52 @@ class MicrobatchEquivalence(unittest.TestCase):
         chunks = split_window(list(range(16)), examples, 4)
         self.assertEqual(sorted(i for c in chunks for i in c), list(range(16)))
         self.assertTrue(all(len(c) <= 4 for c in chunks))
+
+
+class TokenBudgetAndFallback(unittest.TestCase):
+    def test_budget(self):
+        examples = [example(str(i), 3 + (i * 7) % 40, 2, 1.0, i) for i in range(16)]
+        chunks = split_window(list(range(16)), examples, 16, 60)
+        self.assertEqual(sorted(i for c in chunks for i in c), list(range(16)))
+        for c in chunks:
+            longest = max(len(examples[i]["input_ids"]) for i in c)
+            self.assertTrue(len(c) == 1 or len(c) * longest <= 60)
+        self.assertGreater(max(len(c) for c in chunks), 1)  # short calls are packed together
+
+    def test_oom_fallback_gives_same_gradients(self):
+        examples = [example("a", 9, 4, 1.0, 1), example("b", 20, 7, 0.3, 2),
+                    example("c", 5, 3, 1.0, 3), example("d", 14, 9, 0.3, 4)]
+        window, device = list(range(4)), torch.device("cpu")
+        args = SimpleNamespace(microbatch=4, microbatch_tokens=0, checkpointing=False)
+        scaler = torch.amp.GradScaler("cuda", enabled=False)
+
+        def run(fail):
+            model = tiny_model(True)
+            model.train()
+            optimizer = torch.optim.SGD([p for p in model.parameters() if p.requires_grad], lr=0)
+            real = fast_train.microbatch_loss
+            def flaky(m, exs, *a):
+                loss, losses = real(m, exs, *a)
+                if fail and len(exs) > 1:
+                    loss.backward(retain_graph=True)  # leave partial gradients behind
+                    raise torch.cuda.OutOfMemoryError("simulated")
+                return loss, losses
+            fast_train.microbatch_loss = flaky
+            try:
+                loss, fell_back = backward_window(model, optimizer, window, examples, args, 0,
+                                                  device, False, scaler)
+            finally:
+                fast_train.microbatch_loss = real
+            grads = {n: p.grad.clone() for n, p in model.named_parameters() if p.grad is not None}
+            return loss, fell_back, grads
+
+        loss_ref, fb_ref, ref = run(False)
+        loss_fb, fb, got = run(True)
+        self.assertFalse(fb_ref)
+        self.assertTrue(fb)
+        self.assertAlmostEqual(loss_ref, loss_fb, places=5)
+        for name in ref:
+            torch.testing.assert_close(got[name], ref[name], rtol=1e-4, atol=1e-6, msg=name)
 
 
 class Batching(unittest.TestCase):

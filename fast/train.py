@@ -4,8 +4,11 @@ Same data checks, prompt, target format, weighted response-only loss, assembler 
 official metrics as training/train_lora.py. What changes is only how fast it runs:
   * fp16 mixed precision with a gradient scaler (--precision fp16)
   * no gradient checkpointing by default (--checkpointing turns it back on)
-  * micro-batches of several calls, left padded (--microbatch); every optimizer step
-    still sees the same 16 calls in the same order, with the same per-call loss
+  * micro-batches packed by a token budget, left padded (--microbatch-tokens, at most
+    --microbatch calls); every optimizer step still sees the same 16 calls in the same
+    order, with the same per-call loss
+  * a step that runs out of GPU memory is redone call by call with checkpointing
+    instead of crashing the run (counted as oom_fallback_steps)
   * batched fp16 generation for dev/val (--gen-batch, --gen-precision)
   * fewer dev evaluations (--evals-per-epoch) and an optional dev subset (--dev-limit)
   * broken JSON answers keep their complete facts (--no-salvage switches it off)
@@ -79,10 +82,56 @@ def microbatch_loss(model, examples, window_size, pad_id, device, autocast):
     return total, losses
 
 
-def split_window(window, examples, microbatch):
-    """Sort a step's calls by length and cut into micro-batches; the step's set is unchanged."""
+def split_window(window, examples, microbatch, token_budget=None):
+    """Sort a step's calls by length (longest first) and cut into micro-batches of at most
+    `microbatch` calls and, if given, at most `token_budget` padded tokens (calls * longest).
+    A call longer than the budget goes alone. The step's set of calls is unchanged."""
     ordered = sorted(window, key=lambda i: len(examples[i]["input_ids"]), reverse=True)
-    return [ordered[k:k + microbatch] for k in range(0, len(ordered), microbatch)]
+    chunks, current = [], []
+    for i in ordered:
+        longest = len(examples[current[0]]["input_ids"]) if current else 0
+        if current and (len(current) >= microbatch or
+                        (token_budget and (len(current) + 1) * longest > token_budget)):
+            chunks.append(current)
+            current = []
+        current.append(i)
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _accumulate(model, chunks, examples, window_size, pad_id, device, fp16, scaler):
+    step_loss = 0.0
+    for chunk in chunks:
+        loss, _ = microbatch_loss(model, [examples[i] for i in chunk], window_size, pad_id, device, fp16)
+        scaler.scale(loss).backward()
+        step_loss += loss.detach().item()
+    return step_loss
+
+
+def backward_window(model, optimizer, window, examples, args, pad_id, device, fp16, scaler):
+    """Accumulate the gradients of one optimizer step. Returns (weighted loss, fell_back).
+
+    On CUDA out of memory the partial gradients are dropped and the whole step is redone
+    one call at a time with gradient checkpointing, so the result is the same step."""
+    import torch
+    chunks = split_window(window, examples, args.microbatch, args.microbatch_tokens)
+    try:
+        return _accumulate(model, chunks, examples, len(window), pad_id, device, fp16, scaler), False
+    except torch.cuda.OutOfMemoryError:
+        pass  # retry outside the except block so the failed graph can be freed
+    optimizer.zero_grad(set_to_none=True)
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+    singles = [[i] for c in chunks for i in c]
+    toggle = not args.checkpointing
+    if toggle:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    try:
+        return _accumulate(model, singles, examples, len(window), pad_id, device, fp16, scaler), True
+    finally:
+        if toggle:
+            model.gradient_checkpointing_disable()
 
 
 def evaluate(model, tokenizer, rows, gold, calls, folder, name, args, device):
@@ -121,7 +170,7 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
     fp16 = args.precision == "fp16" and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=fp16)
     eval_points = {math.ceil(per_epoch * k / args.evals_per_epoch) for k in range(1, args.evals_per_epoch + 1)}
-    global_step, best, skipped = 0, -math.inf, 0
+    global_step, best, skipped, fallbacks = 0, -math.inf, 0, 0
     bar = tqdm(total=min(len(examples) * args.epochs, total_steps * args.effective_batch),
                desc="training", unit="call", dynamic_ncols=True, mininterval=1)
     started = time.perf_counter()
@@ -134,13 +183,10 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
             window = order[offset:offset + args.effective_batch]
             model.train()
             optimizer.zero_grad(set_to_none=True)
-            step_loss = 0.0
-            for chunk in split_window(window, examples, args.microbatch):
-                loss, _ = microbatch_loss(model, [examples[i] for i in chunk], len(window),
-                                          pad_id, device, fp16)
-                scaler.scale(loss).backward()
-                step_loss += loss.detach().item()
-                bar.update(len(chunk))
+            step_loss, fell_back = backward_window(model, optimizer, window, examples, args,
+                                                   pad_id, device, fp16, scaler)
+            fallbacks += fell_back
+            bar.update(len(window))
             scaler.unscale_(optimizer)
             grad_norm = torch.nn.utils.clip_grad_norm_(params, 1.0)
             finite = bool(torch.isfinite(grad_norm))
@@ -155,14 +201,16 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
                 raise FloatingPointError(f"{skipped}/{global_step} steps overflowed in fp16; use --precision fp32")
             log = {"step": global_step, "epoch": epoch + (offset + len(window)) / len(order),
                    "weighted_loss": step_loss, "grad_norm": float(grad_norm) if finite else None,
-                   "lr": scheduler.get_last_lr()[0], "skipped_steps": skipped,
+                   "lr": scheduler.get_last_lr()[0], "skipped_steps": skipped, "oom_fallback_steps": fallbacks,
                    "seconds": time.perf_counter() - started}
+            if device.type == "cuda":
+                log["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
             with (out / "training_log.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(log) + "\n")
             bar.set_postfix(step=f"{global_step}/{total_steps}", epoch=f"{log['epoch']:.2f}",
                             loss=f"{step_loss:.4f}", lr=f"{log['lr']:.2e}",
                             gnorm="inf" if not finite else f"{float(grad_norm):.2f}",
-                            skipped=skipped, refresh=False)
+                            skipped=skipped, oom=fallbacks, refresh=False)
             if global_step == 1 or global_step % 10 == 0:
                 tqdm.write(json.dumps(log))
             epoch_step = offset // args.effective_batch + 1
@@ -182,7 +230,8 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
     model.save_pretrained(out / "model_last", safe_serialization=True)
     if not (out / "model_best").exists():  # no dev evaluation happened
         model.save_pretrained(out / "model_best", safe_serialization=True)
-    return {"steps": global_step, "skipped_steps": skipped, "seconds": time.perf_counter() - started}
+    return {"steps": global_step, "skipped_steps": skipped, "oom_fallback_steps": fallbacks,
+            "seconds": time.perf_counter() - started}
 
 
 def load_model(args, device, trainable):
@@ -238,7 +287,9 @@ def main(argv=None):
     p.add_argument("--lora-dropout", type=float, default=.05)
     p.add_argument("--precision", choices=["fp32", "fp16"], default="fp16")
     p.add_argument("--checkpointing", action="store_true", help="Recompute activations to save memory")
-    p.add_argument("--microbatch", type=int, default=4)
+    p.add_argument("--microbatch", type=int, default=16, help="Max calls per micro-batch")
+    p.add_argument("--microbatch-tokens", type=int, default=10000,
+                   help="Max padded tokens (calls * longest) per micro-batch; 0 = no limit")
     p.add_argument("--evals-per-epoch", type=int, default=1)
     p.add_argument("--dev-limit", type=int, help="Evaluate on the first N dev calls only")
     p.add_argument("--no-dev-eval", action="store_true")
@@ -271,6 +322,7 @@ def main(argv=None):
     print(f"Data checks passed; oracle: {manifest['oracle']['official']}", flush=True)
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # varied batch shapes
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     import torch
     from tqdm import tqdm
@@ -322,7 +374,8 @@ def main(argv=None):
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     write_json(out / "parameters.json", {"total": n_params, "trainable": n_train})
     print(f"Parameters: total={n_params:,} trainable={n_train:,} method={args.method} "
-          f"precision={args.precision} microbatch={args.microbatch} checkpointing={args.checkpointing}",
+          f"precision={args.precision} microbatch={args.microbatch} microbatch_tokens={args.microbatch_tokens} "
+          f"checkpointing={args.checkpointing}",
           flush=True)
 
     resources = {}
