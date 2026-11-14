@@ -1,0 +1,68 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "files": {
+    "v1": {
+      "path": "data_dirty/train_fit.jsonl",
+      "sha256": "b48617b067fba637f49bec6cc8a6a12064883f4b8a6e602c9c318e95f3513e48",
+      "rows": 3732
+    },
+    "v2": {
+      "path": "data_cleaned/train_fit (2).jsonl",
+      "sha256": "c848cc7ce9d7c80cbcd7c782c87f4341064c497740669a1c53d8f304f4f11f4d",
+      "rows": 3732
+    },
+    "dev": {
+      "path": "data_dirty/train_dev.jsonl",
+      "sha256": "7f6df3f4223ce9d0626ee5d46238f2cd2d7e8379bfaaa9c2f3b07e982b8c3791",
+      "rows": 194
+    },
+    "dev_v2": {
+      "path": "data_cleaned/train_dev (2).jsonl",
+      "sha256": "7f6df3f4223ce9d0626ee5d46238f2cd2d7e8379bfaaa9c2f3b07e982b8c3791",
+      "rows": 194
+    },
+    "val": {
+      "path": "data_dirty/val.jsonl",
+      "sha256": "978e8c25352e5dce995ab01b8ea7732b2dd84a00e6bab600b8dde6cf881f4f69",
+      "rows": 383
+    },
+    "gold_train": {
+      "path": "docs/data/train.jsonl",
+      "sha256": "62cb4af045ab12dbc854d71532b3b796ef501f4a232359e98549863ae0476fcb",
+      "rows": 3926
+    },
+    "gold_val": {
+      "path": "docs/data/val.jsonl",
+      "sha256": "fb0dd73bba4b642ca18538751ce4a64d40a569aa7edd1a2a2b595af3c6b6ca83",
+      "rows": 383
+    }
+  },
+  "lengths": {
+    "v1": {
+      "max_total": 9854,
+      "max_target_with_eos": 515,
+      "over_4096": 99,
+      "over_16384": 0
+    },
+    "v2": {
+      "max_total": 9854,
+      "max_target_with_eos": 515,
+      "over_4096": 99,
+      "over_16384": 0
+    },
+    "dev": {
+      "max_total": 7373,
+      "max_target_with_eos": 533,
+      "over_4096": 8,
+      "over_16384": 0
+    },
+    "val": {
+      "max_total": 9208,
+      "max_target_with_eos": 486,
+      "over_4096": 12,
+      "over_16384": 0
+    }
+  },
+  "response_decode_verified": true
+}

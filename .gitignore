@@ -11,6 +11,7 @@ pip-wheel-metadata/
 
 # --- Virtual envs ---
 .venv/
+.venv-training-check/
 venv/
 env/
 .conda/

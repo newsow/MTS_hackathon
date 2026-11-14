@@ -1,0 +1,7 @@
+SFT готов: train_fit=3732, train_dev=194, val=383 звонков; seed=42, серии не пересекаются.
+Файлы: data/sft/{train_fit,train_dev,val}.jsonl; suspicious.jsonl содержит пометки фактов.
+Oracle P/R=1.0/1.0, grounding_turn=1.0, temporal_recall=0.9003 (потолок 0.900271).
+far: дата звонка минус 235 дней, мода train_fit; на val 184 далёкие даты не восстанавливаются.
+state_accuracy=0.8925; у исходного Gold против себя 0.8957: официальный оценщик не учитывает объект и зависит от порядка при равных датах.
+Gold и ASR не исправлялись. weight=0.3 у звонков с подозрительными источниками, иначе 1.0; тренер должен явно учитывать weight.
+Отчёт и воспроизведение: reports/data_checks.md; сборка: python src/data/prepare.py.

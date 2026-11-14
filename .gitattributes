@@ -1,0 +1,2 @@
+# Preserve dataset bytes and SHA-256 across Windows/Linux checkouts.
+*.jsonl -text
