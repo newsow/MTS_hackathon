@@ -218,5 +218,7 @@
     "N08"
   ],
   "soft_deadline_utc": "2026-11-15T07:00:00+00:00",
-  "min_disk_gib": 60
+  "min_disk_gib": 60,
+  "backup_mode": "server_mirror",
+  "mirror_destination": "/srv/mlteam/night_20261115_codex_01_mirror"
 }

@@ -13,6 +13,18 @@ from .official import convert
 
 
 class Operations(unittest.TestCase):
+    def test_server_mirror_copies_bytes_and_refuses_recursive_destination(self):
+        from .server import mirror_once
+        from .common import digest
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)/'source';root.mkdir();dest=Path(folder)/'mirror'
+            (root/'example.json').write_text('{"data":42}')
+            ack=mirror_once(root,dest,reserve_gib=0)
+            self.assertTrue(ack['complete_for_inventory']);self.assertFalse(ack['off_server'])
+            self.assertEqual(digest(root/'example.json'),digest(dest/'example.json'))
+            self.assertEqual(ack['mode'],'server_mirror')
+            with self.assertRaises(ValueError):mirror_once(root,root/'nested',reserve_gib=0)
+
     def test_queue_two_slots_and_one_retry_without_running_processes(self):
         from .queue import main
         with tempfile.TemporaryDirectory() as folder:

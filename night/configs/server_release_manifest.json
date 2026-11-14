@@ -1,8 +1,8 @@
 {
   "files": {
     "night/queue.py": {
-      "sha256": "d41de57b88c7afb16c2e289122806d1b161cf70d2f8d7fde8671c9f62142bb3f",
-      "bytes": 3842
+      "sha256": "05b02edf34da8c427d0b94873d257624df0396f9654cdacc71e38d78dce92ea2",
+      "bytes": 3949
     },
     "night/test_night.py": {
       "sha256": "5ea199db1c8f718f2c00a8d1540915ffc739d26d602c15bc3c2696a68a78fb8a",
@@ -15,6 +15,10 @@
     "night/validate.py": {
       "sha256": "195a53a7ba7808ce07a378679d2eb08d8a1a6ff2f2531ece9a807a23eb34d853",
       "bytes": 3975
+    },
+    "night/server.py": {
+      "sha256": "16804692efa1d57874d0dca25207488e0a694bab9276da37f7c2a0ed882704c6",
+      "bytes": 6737
     },
     "night/backup.py": {
       "sha256": "6779f5badf1010f2bb5ab968856f9fb0ed1eeda6166db13e1b2805e796c6b6a4",
@@ -45,16 +49,16 @@
       "bytes": 4043
     },
     "night/backup_inventory.py": {
-      "sha256": "ff4e4d1ab310947717213afc0a0d677de5cc5263dff552d6bb17df210e30348f",
-      "bytes": 2121
+      "sha256": "3fc2097876b8ca0164a00ef1bd7df3c4c45b1e8e46fc0301b3a19772894d6429",
+      "bytes": 2163
     },
     "night/prepare.py": {
       "sha256": "54525e76450864b94994dce8deef4ceb15f46e0531424dcbad3f3bfad9c20fd2",
       "bytes": 3034
     },
     "night/test_ops.py": {
-      "sha256": "2f742c4309fd17ed4c183d993f6f9dced09077800a57d7757ecf7b971ab61a22",
-      "bytes": 4568
+      "sha256": "d62a313b27aa156b01122a760063fc0c47fb0f5766253ae99618fe4adc4ed781",
+      "bytes": 5303
     },
     "night/protocol.py": {
       "sha256": "0993275466963c6a6527a1b47bbe45b3ed8ab44e8f6e7475b2060677550086bb",
@@ -73,8 +77,8 @@
       "bytes": 21971
     },
     "night/Start-Night.ps1": {
-      "sha256": "6a8bee50d8570004cbabd24d747f50e0ebebbdcea8a09e6b1e16a662d0eee551",
-      "bytes": 2842
+      "sha256": "47c43b187328a9acf3429f83deeb8ecba1c85960c14a86b46ef23e9c979eaf93",
+      "bytes": 721
     },
     "inputs/train_v4.jsonl": {
       "sha256": "b079e148b1e2c41076498bebec134c2829f266aa9ae7c234610d25ce527b70bd",
@@ -121,8 +125,8 @@
       "bytes": 161533160
     },
     "jobs.json": {
-      "sha256": "756a2c1a72938526dcab3ac6469ef9874c2a6d272a400a67f365a88a54f18f62",
-      "bytes": 6706
+      "sha256": "d3aa1d43f6c4077783fbad60397b74b7d5872d057fb2b5f1e3a6a940a1280379",
+      "bytes": 6810
     },
     "models.json": {
       "sha256": "d0d87b0aa8d47f4eed7badf07edf34d48431e737c0d5ba45907aece7fae6f289",

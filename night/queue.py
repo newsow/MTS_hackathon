@@ -41,7 +41,8 @@ def main(root):
         for gpu in (0,1):
             if gpu in active or not pending or not free.get(gpu):continue
             ackpath=root/'backup_ack.json'
-            if not ackpath.exists() or time.time()-read_json(ackpath).get('inventory_time',0)>1800:
+            ack=read_json(ackpath) if ackpath.exists() else {}
+            if time.time()-ack.get('inventory_time',0)>1800 or (spec.get('backup_mode')=='server_mirror' and ack.get('mode')!='server_mirror'):
                 write_json(root/'queue_blocked.json',{'reason':'backup_receipt_missing_or_older_than_30min','time':time.time()});continue
             if shutil.disk_usage(root).free<spec['min_disk_gib']*1024**3:
                 write_json(root/'queue_blocked.json',{'reason':'disk_reserve','time':time.time()});continue

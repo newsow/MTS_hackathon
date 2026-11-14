@@ -13,8 +13,8 @@ def inventory(root):
         files[name]={'source':str(p),**(info or {'bytes':p.stat().st_size,'sha256':digest(p)})}
     for p in root.rglob('*'):
         rel=p.relative_to(root)
-        if not p.is_file() or any(x.startswith('.') or x in ('hf','__pycache__','preflight') for x in rel.parts):continue
-        if p.name in ('backup_ack.json','queue.lock') or p.suffix in ('.tmp','.incoming','.gz'):continue
+        if not p.is_file() or any(x.startswith('.') or x in ('hf','__pycache__','preflight','work') for x in rel.parts):continue
+        if p.name in ('backup_ack.json','queue.lock','server.lock','server_status.json') or p.suffix in ('.tmp','.incoming','.gz'):continue
         if len(rel.parts)>2 and rel.parts[0]=='runs' and rel.parts[2].startswith('checkpoint-'):continue
         add(p,rel.as_posix())
     for run in (root/'runs').glob('*'):
