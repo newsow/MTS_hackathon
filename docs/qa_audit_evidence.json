@@ -1,0 +1,3414 @@
+{
+  "purpose": "Q&A audit; synthetic/oracle probes are not trained model results",
+  "sha256": {
+    "docs\\data\\baseline_metrics.json": "595f6b740d865e4326ab9f22bbacff8d05402ba1e62c6ee476b9a4107ee132d8",
+    "docs\\data\\baseline_pred.jsonl": "5e77ab38d2b96b9e31a3ed40487a2f5f592988108e9b34e8a172de3e87ca85f8",
+    "docs\\data\\case_metrics.py": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb",
+    "docs\\data\\catalog.json": "8977c2eacfe48cdccc41357436486718f9baa322514c2503d8c2ff557a5b52b3",
+    "docs\\data\\README.md": "5ef2bfd9ca975df00082ece70a4d14edc631f81253b9e9d832a5596cae9fca44",
+    "docs\\data\\schema.md": "8a864baaadbc4286a635f8454fee7de75bd90eae24bfc2d35a833daf597ae20e",
+    "docs\\data\\train.jsonl": "041dacaa1f6974b2c5b915eaa0f58eeafa537b0c6aa77d5282df533677029d6a",
+    "docs\\data\\val.jsonl": "a2cd8a6e3583e0c0db8cc700bef0387775ad44d0639723781cea2543baf7019e",
+    "docs\\Кейс_CompactFactExtraction.pdf": "1eb21cb72c1ea5ee97d42bca0aa086525979bd5f25fec4728362cc80c42aa553",
+    "docs\\Критерии оценивания МТС MWS CompactFactExtraction.pdf": "465a53ac3d3a0e10d6ea2178951256fb7ffd7ec7f36e50ef3058dfc8e9489528"
+  },
+  "baseline_provided": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 2097,
+    "fact_precision": 0.2074,
+    "fact_recall": 0.2358,
+    "temporal_recall": 0.4161,
+    "n_temporal": 435,
+    "state_accuracy": 0.3483,
+    "n_state": 623,
+    "grounding_turn": 0.6759,
+    "grounding_span": null,
+    "n_grounded": 435
+  },
+  "baseline_recomputed": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 2097,
+    "fact_precision": 0.2189,
+    "fact_recall": 0.2488,
+    "temporal_recall": 0.4205,
+    "n_temporal": 459,
+    "state_accuracy": 0.3194,
+    "n_state": 623,
+    "grounding_turn": 0.6906,
+    "grounding_span": null,
+    "n_grounded": 459
+  },
+  "baseline_delta_actual_minus_provided": {
+    "n_calls": 0,
+    "n_gold_facts": 0,
+    "n_pred_facts": 0,
+    "fact_precision": 0.0115,
+    "fact_recall": 0.013,
+    "temporal_recall": 0.0044,
+    "n_temporal": 24,
+    "state_accuracy": -0.0289,
+    "n_state": 0,
+    "grounding_turn": 0.0147,
+    "n_grounded": 24
+  },
+  "gold_self": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 1845,
+    "fact_precision": 1.0,
+    "fact_recall": 1.0,
+    "temporal_recall": 1.0,
+    "n_temporal": 1845,
+    "state_accuracy": 0.8957,
+    "n_state": 623,
+    "grounding_turn": 1.0,
+    "grounding_span": 1.0,
+    "n_grounded": 1845
+  },
+  "gold_reversed_fact_order": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 1845,
+    "fact_precision": 1.0,
+    "fact_recall": 1.0,
+    "temporal_recall": 1.0,
+    "n_temporal": 1845,
+    "state_accuracy": 0.87,
+    "n_state": 623,
+    "grounding_turn": 1.0,
+    "grounding_span": 1.0,
+    "n_grounded": 1845
+  },
+  "oracle_first_fact_only": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 368,
+    "fact_precision": 1.0,
+    "fact_recall": 0.1995,
+    "temporal_recall": 1.0,
+    "n_temporal": 368,
+    "state_accuracy": 0.1573,
+    "n_state": 623,
+    "grounding_turn": 1.0,
+    "grounding_span": 1.0,
+    "n_grounded": 368
+  },
+  "synthetic_probes": {
+    "unrelated_object": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 1
+    },
+    "wrong_polarity_state": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "temporal_recall": null,
+      "n_temporal": 0,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": null,
+      "grounding_span": null,
+      "n_grounded": 0
+    },
+    "ignored_fields": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 1
+    },
+    "correct_order_repeated_fact": {
+      "n_calls": 1,
+      "n_gold_facts": 2,
+      "n_pred_facts": 2,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 2,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 2
+    },
+    "reversed_order_repeated_fact": {
+      "n_calls": 1,
+      "n_gold_facts": 2,
+      "n_pred_facts": 2,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 0.0,
+      "n_temporal": 2,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 0.0,
+      "grounding_span": null,
+      "n_grounded": 2
+    },
+    "out_of_bounds_span_overlap": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": 1.0,
+      "n_grounded": 1
+    },
+    "null_span": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 1,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "temporal_recall": 1.0,
+      "n_temporal": 1,
+      "state_accuracy": 1.0,
+      "n_state": 1,
+      "grounding_turn": 1.0,
+      "grounding_span": null,
+      "n_grounded": 1
+    },
+    "empty_prediction": {
+      "n_calls": 1,
+      "n_gold_facts": 1,
+      "n_pred_facts": 0,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "temporal_recall": null,
+      "n_temporal": 0,
+      "state_accuracy": 0.0,
+      "n_state": 1,
+      "grounding_turn": null,
+      "grounding_span": null,
+      "n_grounded": 0
+    }
+  },
+  "train": {
+    "n_calls": 3926,
+    "duplicate_call_ids": 0,
+    "counts": {
+      "calls_in_series": 1131,
+      "facts": 18475,
+      "start_equals_call": 8068,
+      "quote_present": 10205,
+      "quote_not_substring": 7365,
+      "calls_multiple_objects_same_open_attribute": 544,
+      "calls_multiple_facts_same_open_attribute": 937,
+      "closed": 3136,
+      "quote_substring": 2840,
+      "span_present": 6326,
+      "span_and_quote_present": 6326,
+      "start_over_60_days_before_call": 1999,
+      "span_slice_equals_quote": 724,
+      "undocumented_object_type": 730,
+      "object_name_equals_id": 730,
+      "negative": 199,
+      "negative_nonclient_speaker": 25
+    },
+    "attributes": {
+      "action": 3732,
+      "agreement": 5021,
+      "service_state": 4400,
+      "tariff": 1839,
+      "ticket_status": 3483
+    },
+    "exact_catalog_values": {
+      "action": 512,
+      "agreement": 1251,
+      "service_state": 2849,
+      "tariff": 1084,
+      "ticket_status": 3358
+    },
+    "analytical_groups": {
+      "catalog_or_action_suffix": 10515,
+      "catalog_or_action_suffix_start_equals_call": 187,
+      "free": 7960,
+      "free_start_equals_call": 7881
+    },
+    "object_types": {
+      "client": 10427,
+      "service": 3469,
+      "ticket": 3049,
+      "device": 800,
+      "other": 730
+    },
+    "confirmed": {
+      "True": 18475
+    },
+    "action_speakers": {
+      "client": 2521,
+      "operator": 1211
+    },
+    "noise_levels": {
+      "0.25": 3926
+    },
+    "examples": {
+      "quote_not_substring": [
+        {
+          "call_id": "u101_00000:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-05-19T17:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00000:client",
+              "type": "client",
+              "name": "Елене Викторовне"
+            },
+            "attribute": "action",
+            "value": "замена батареек в пульте",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-19T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 7,
+              "span": null,
+              "quote": "я вчера, кстати, делала замену батареек в пульте"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 7,
+            "speaker": "client",
+            "text": "ой, я вчера, кстати, дофала замену в пульте, думала, в нём дело. нит, не помогло."
+          }
+        },
+        {
+          "call_id": "u101_00001:call0000",
+          "fact_index_0based": 2,
+          "started_at": "2026-02-02T15:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00001:client",
+              "type": "client",
+              "name": "Анастасия Валерьевна Прохорова"
+            },
+            "attribute": "action",
+            "value": "обновление прошивки роутера — не помогло",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-02-02T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 26,
+              "span": null,
+              "quote": "даже обновление прошивки роутера делала — не помогло, интернет так и отваливается"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 26,
+            "speaker": "client",
+            "text": "…ну и вот, короче, я уже всё перепробовала, эээ, дажи обновление прашивки раутера делала — не помогло, интернет и отваливается."
+          }
+        },
+        {
+          "call_id": "u101_00003:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-05-27T19:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00003:client",
+              "type": "client",
+              "name": "Елен Петровна"
+            },
+            "attribute": "action",
+            "value": "проверка платы за услугу — не помогло",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-05-27T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 7,
+              "span": null,
+              "quote": "И плату за услугу проверила"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 7,
+            "speaker": "operator",
+            "text": "хорошо елен питровна проверим оборудование найдите пожалуйста на устройстве индикатор питания и зачитайти мне что он показывает"
+          }
+        }
+      ],
+      "start_over_60_days_before_call": [
+        {
+          "call_id": "u101_00001:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-02-02T15:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00001:svc0",
+              "type": "service",
+              "name": "переходящая домофония"
+            },
+            "attribute": "service_state",
+            "value": "работает нормально",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2025-08-22T15:00:00",
+            "valid_to": "2026-01-28T00:00:00",
+            "source": {
+              "turn_idx": 2,
+              "span": [
+                59,
+                110
+              ],
+              "quote": "она работала нормально, ну то есть всё было хорошо"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 2,
+            "speaker": "client",
+            "text": "Да, Да, эээ, у миня вот домофония, это самое, переходящая, она работала нормально, ну то есть всё было хорошо, а как пудто пять дней назат что-то пошло не так."
+          }
+        },
+        {
+          "call_id": "u101_00006:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-01-24T18:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00006:svc0",
+              "type": "service",
+              "name": "рассрочка на смартфон"
+            },
+            "attribute": "service_state",
+            "value": "работает нормально",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2025-09-03T18:00:00",
+            "valid_to": "2026-01-19T00:00:00",
+            "source": {
+              "turn_idx": 1,
+              "span": null,
+              "quote": "работало всё нормально-нормально"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 1,
+            "speaker": "client",
+            "text": "Здравствуйте-здравствуйте. Это... Оля Викторовна я. Слушайте, у меня тут, эээ, расрочка на смартфон, и вот... в общем, работало нормально-нормально, а пять дней начались помехи на каналах. И до сих пор, кстати, не прошли."
+          }
+        },
+        {
+          "call_id": "u101_00007:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-04-17T16:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00007:client",
+              "type": "client",
+              "name": "Марь Сергевна"
+            },
+            "attribute": "tariff",
+            "value": "Вектор",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2025-04-21T16:00:00",
+            "valid_to": "2026-03-19T00:00:00",
+            "source": {
+              "turn_idx": 2,
+              "span": null,
+              "quote": "Вектор был, месяц назад сменила на Всё включено XL"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 2,
+            "speaker": "operator",
+            "text": "марь сергевна, поняла вас. уточню: жешяц назад вы перешли с тарифа вектор —"
+          }
+        }
+      ],
+      "undocumented_object_type": [
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 0,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:ticket0",
+              "type": "other",
+              "name": "u101_00020:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "принята",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-05-25T00:00:00",
+            "valid_to": "2026-05-27T00:00:00",
+            "source": {
+              "turn_idx": 4,
+              "span": [
+                61,
+                100
+              ],
+              "quote": "сначала она была со статусом «принята»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 4,
+            "speaker": "operator",
+            "text": "екунду, сейчас найду... так, вот она, заявка 4868. смотрите: сначала она была со статусом «принята», а вчера статус уже сменился на «в работе»."
+          }
+        },
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 1,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:ticket0",
+              "type": "other",
+              "name": "u101_00020:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "в работе",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-27T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 5,
+              "span": null,
+              "quote": "а вчера статус уже сменился на «в работе»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 5,
+            "speaker": "client",
+            "text": "«в работе» а толку-то? сижу без интернета и без уведомлений! мычя, между прочим, тариф расширенный, не бесплатный, между прочим!"
+          }
+        },
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 2,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:dev0",
+              "type": "other",
+              "name": "u101_00020:dev0"
+            },
+            "attribute": "service_state",
+            "value": "интернет не работает, роутер MikroTik нестабилен, зарядное устройство греется",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-28T20:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 1,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 1,
+            "speaker": "client",
+            "text": "наконец-то! я тут вашу музыку, эээ, мосут пятнадцать слушаю, ну! у меня всё не работает, всё! интернет падает, роутер этот ваш, mikrotik, вон моргает без остановки, и заряднои устройство от него греется — трогать страшно!"
+          }
+        }
+      ],
+      "object_name_equals_id": [
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 0,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:ticket0",
+              "type": "other",
+              "name": "u101_00020:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "принята",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-05-25T00:00:00",
+            "valid_to": "2026-05-27T00:00:00",
+            "source": {
+              "turn_idx": 4,
+              "span": [
+                61,
+                100
+              ],
+              "quote": "сначала она была со статусом «принята»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 4,
+            "speaker": "operator",
+            "text": "екунду, сейчас найду... так, вот она, заявка 4868. смотрите: сначала она была со статусом «принята», а вчера статус уже сменился на «в работе»."
+          }
+        },
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 1,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:ticket0",
+              "type": "other",
+              "name": "u101_00020:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "в работе",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-27T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 5,
+              "span": null,
+              "quote": "а вчера статус уже сменился на «в работе»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 5,
+            "speaker": "client",
+            "text": "«в работе» а толку-то? сижу без интернета и без уведомлений! мычя, между прочим, тариф расширенный, не бесплатный, между прочим!"
+          }
+        },
+        {
+          "call_id": "u101_00020:call0001",
+          "fact_index_0based": 2,
+          "started_at": "2026-05-28T20:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00020:dev0",
+              "type": "other",
+              "name": "u101_00020:dev0"
+            },
+            "attribute": "service_state",
+            "value": "интернет не работает, роутер MikroTik нестабилен, зарядное устройство греется",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-28T20:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 1,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 1,
+            "speaker": "client",
+            "text": "наконец-то! я тут вашу музыку, эээ, мосут пятнадцать слушаю, ну! у меня всё не работает, всё! интернет падает, роутер этот ваш, mikrotik, вон моргает без остановки, и заряднои устройство от него греется — трогать страшно!"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "call_id": "u101_00041:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-10-09T12:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00041:svc0",
+              "type": "service",
+              "name": "смс-уведомления о входящих"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-09-08T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 101,
+              "span": null,
+              "quote": "статус «больше не используется», отключены месяц назад"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 101,
+            "speaker": "client",
+            "text": "Да не приходят они некорректно, они мне ВООБЩЕ не нужны! Я ими месяц назад перестала пользоваться, вообще больше не —"
+          }
+        },
+        {
+          "call_id": "u101_00048:call0000",
+          "fact_index_0based": 4,
+          "started_at": "2026-03-15T08:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00048:svc2",
+              "type": "service",
+              "name": "умный дом"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-02-15T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 13,
+              "span": [
+                16,
+                82
+              ],
+              "quote": "Умный дом — месяц назад я от него отказалась, больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 13,
+            "speaker": "client",
+            "text": "да нет, что вы. умный дом — месяц назад я от него отказалась, больше не пальзуюсь. не в нём дело."
+          }
+        },
+        {
+          "call_id": "u101_00050:call0000",
+          "fact_index_0based": 2,
+          "started_at": "2026-03-13T17:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00050:svc1",
+              "type": "service",
+              "name": "камера в подъезде"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-02-10T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 9,
+              "span": [
+                62,
+                105
+              ],
+              "quote": "этой камерой в подъезде больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 9,
+            "speaker": "client",
+            "text": "Да нет, пульт тут ни при чём, приставка работает, я всё равно этой камерой в подъезде больше не пользуюсь — месяц назад уже отключилась от неё, вот просто увидела и хэчется, чтобы порядок был."
+          }
+        }
+      ],
+      "negative_nonclient_speaker": [
+        {
+          "call_id": "u101_00058:call0000",
+          "fact_index_0based": 2,
+          "started_at": "2026-09-14T13:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00058:svc2",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "operator",
+            "valid_from": "2026-08-06T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 8,
+              "span": null,
+              "quote": "Мобильный интернет — я его ещё в прошлом месяце отключила, больше не пользуюсь им вообще"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 8,
+            "speaker": "operator",
+            "text": "Понятно. А мобильный янтепнет вы для этаго не используете? Может, у вас через него всё работает и он глючит?"
+          }
+        },
+        {
+          "call_id": "u101_00083:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-07-20T19:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00083:svc1",
+              "type": "service",
+              "name": "поиск по запросам"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "operator",
+            "valid_from": "2026-06-22T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 9,
+              "span": [
+                31,
+                86
+              ],
+              "quote": "Я его месяц назад... больше не использую, скажем прямо"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 9,
+            "speaker": "operator",
+            "text": "** Да нет! В том-то и ужас-то. Я его месяц назад... больше не использую, скажем прямо. Не нужен он мне. А тут —"
+          }
+        },
+        {
+          "call_id": "u101_00194:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-03-04T11:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00194:svc1",
+              "type": "service",
+              "name": "интерактивное телевидение"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "operator",
+            "valid_from": "2026-02-08T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 23,
+              "span": null,
+              "quote": "Я им больше не пользуюсь, ещё в прошлом месяце перестала"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 23,
+            "speaker": "operator",
+            "text": "То есть вы им больше не пользуетесь с прошлого месяца —"
+          }
+        }
+      ]
+    }
+  },
+  "val": {
+    "n_calls": 383,
+    "duplicate_call_ids": 0,
+    "counts": {
+      "calls_in_series": 131,
+      "facts": 1845,
+      "start_equals_call": 799,
+      "quote_present": 1039,
+      "quote_not_substring": 744,
+      "span_present": 659,
+      "span_and_quote_present": 659,
+      "calls_multiple_objects_same_open_attribute": 65,
+      "calls_multiple_facts_same_open_attribute": 100,
+      "start_over_60_days_before_call": 184,
+      "closed": 318,
+      "quote_substring": 295,
+      "span_slice_equals_quote": 74,
+      "negative": 21,
+      "undocumented_object_type": 81,
+      "object_name_equals_id": 81,
+      "negative_nonclient_speaker": 2
+    },
+    "attributes": {
+      "service_state": 453,
+      "action": 368,
+      "agreement": 478,
+      "tariff": 146,
+      "ticket_status": 400
+    },
+    "exact_catalog_values": {
+      "service_state": 287,
+      "action": 42,
+      "agreement": 119,
+      "tariff": 77,
+      "ticket_status": 387
+    },
+    "analytical_groups": {
+      "catalog_or_action_suffix": 1055,
+      "catalog_or_action_suffix_start_equals_call": 20,
+      "free": 790,
+      "free_start_equals_call": 779
+    },
+    "object_types": {
+      "device": 91,
+      "client": 977,
+      "service": 347,
+      "ticket": 349,
+      "other": 81
+    },
+    "confirmed": {
+      "True": 1845
+    },
+    "action_speakers": {
+      "client": 241,
+      "operator": 127
+    },
+    "noise_levels": {
+      "0.25": 383
+    },
+    "examples": {
+      "quote_not_substring": [
+        {
+          "call_id": "u2027_00005:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-06-27T16:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00005:dev0",
+              "type": "device",
+              "name": "сплиттер"
+            },
+            "attribute": "service_state",
+            "value": "слабый сигнал вай-фай",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-06-26T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 1,
+              "span": [
+                162,
+                201
+              ],
+              "quote": "слабый сигнал вай-фай, прямо еле тянет"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 1,
+            "speaker": "client",
+            "text": "Здравствуйте-здравствуйте. Это Анячвосия Валерьевна. У меня вот, эээ, беда с интернетом... ну, точнее не с ивтупбетом даже, а со сплиттиром. Вчера ещё заметила — слабый сигнал вай-фэй, пряма еле тянет, чуть телефон не двырнула."
+          }
+        },
+        {
+          "call_id": "u2027_00005:call0000",
+          "fact_index_0based": 1,
+          "started_at": "2026-06-27T16:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00005:client",
+              "type": "client",
+              "name": "Анастасия Валерьевна Прохорова"
+            },
+            "attribute": "action",
+            "value": "проверка скорости по кабелю — не помогло",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-06-27T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 5,
+              "span": [
+                49,
+                91
+              ],
+              "quote": "скорость проверяла по кабелю — не помогло"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 5,
+            "speaker": "client",
+            "text": "Ну коночно крыбовала, я не вчера родилась. Ещё и скорость проверяла по капелю — не помогло. По кабелю-то вроде нормально, а иминно по вай-фаю — капец какой слабый."
+          }
+        },
+        {
+          "call_id": "u2027_00005:call0000",
+          "fact_index_0based": 2,
+          "started_at": "2026-06-27T16:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00005:client",
+              "type": "client",
+              "name": "Анастасия Валерьевна Прохорова"
+            },
+            "attribute": "agreement",
+            "value": "перенастройка приставки удалённо",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-06-30T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 10,
+              "span": null,
+              "quote": "Давайте я вам приставку перенастрою удалённо"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 10,
+            "speaker": "operator",
+            "text": "Отлично, тогда фиксирую: перенастройка приставки удалённо во вторник, перед началом мы вам перезвоним. Заявку оформила, номер придёт в сообщении."
+          }
+        }
+      ],
+      "start_over_60_days_before_call": [
+        {
+          "call_id": "u2027_00006:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-08-08T08:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00006:svc1",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "оплата не прошла",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-03T08:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 1,
+              "span": [
+                55,
+                111
+              ],
+              "quote": "Списали деньги за мобильный интернет, а оплата не прошла"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 1,
+            "speaker": "client",
+            "text": "Здравствуйте! Эээ, у меня тут биллинг скандал, короче! Списали щыньги за мобильный интернет, а оплата не прошла понимаете?! Деньги верните!"
+          }
+        },
+        {
+          "call_id": "u2027_00009:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-06-09T17:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00009:svc0",
+              "type": "service",
+              "name": "второй телевизор по договору"
+            },
+            "attribute": "service_state",
+            "value": "работает нормально",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2025-11-20T17:00:00",
+            "valid_to": "2026-06-06T00:00:00",
+            "source": {
+              "turn_idx": 7,
+              "span": null,
+              "quote": "ещё на прошлой неделе второй работал нормально, всё чётко было"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 7,
+            "speaker": "client",
+            "text": "Ну второй ну по договору! Первый-то пабютает представь И вообще ещё на кеделе лтозой работал нормально всё чётко было Я ж не просто так звоню!"
+          }
+        },
+        {
+          "call_id": "u2027_00013:call0000",
+          "fact_index_0based": 0,
+          "started_at": "2026-06-14T10:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00013:svc0",
+              "type": "service",
+              "name": "второй номер"
+            },
+            "attribute": "service_state",
+            "value": "работает нормально",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2025-06-15T10:00:00",
+            "valid_to": "2026-06-09T00:00:00",
+            "source": {
+              "turn_idx": 3,
+              "span": [
+                0,
+                58
+              ],
+              "quote": "Да, работало нормально, прямо до вторника всё было хорошо"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 3,
+            "speaker": "client",
+            "text": "Да, работало нормально, прямо до вторника всё было хорошо. Со вторника — и поехало. Я уж думала, сама с пяльтом намудрила, есала галову."
+          }
+        }
+      ],
+      "negative": [
+        {
+          "call_id": "u2027_00036:call0000",
+          "fact_index_0based": 4,
+          "started_at": "2026-08-21T15:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00036:svc0",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-07-23T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 10,
+              "span": [
+                11,
+                82
+              ],
+              "quote": "месяц назад как раз отключилась от него, он мне больше не нужен вообще"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 10,
+            "speaker": "client",
+            "text": "Да, верно, месяц назад как раз отключилась от него, он мне больше не щужен вообщи. Но счёт-то капает! За что я плачу, если ничего не работает и не испальзуется?"
+          }
+        },
+        {
+          "call_id": "u2027_00037:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-01-30T19:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00037:svc1",
+              "type": "service",
+              "name": "семейная подписка на облако"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2025-12-14T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 14,
+              "span": [
+                8,
+                78
+              ],
+              "quote": "я ей в прошлом месяце уже перестала пользоваться, больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 14,
+            "speaker": "client",
+            "text": "Да нет, я ей в прошлом месяце уже перестала пользоваться, больше не пользуюсь. А деньги почему-то капаю — вот это меня и бесит! Мало того что интернет протул, так ещё и деньги рынут за то, чем я не пользуюсь!"
+          }
+        },
+        {
+          "call_id": "u2027_00066:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-05-07T09:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00066:svc2",
+              "type": "service",
+              "name": "стационарный телефон"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-04-09T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 8,
+              "span": null,
+              "quote": "я им больше не пользуюсь! Больше не используется у меня этот телефон"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 8,
+            "speaker": "client",
+            "text": "Да всегда он, constant.. ну, постоянный! Ночью особенно И вообще смешно: я им не ралькуюсь! Больше не используется у меня этот телефан, мевяц назад само собой вышло, мобильный под рукой. в общем А он стоит и трещит, как будто где-то коротит"
+          }
+        }
+      ],
+      "undocumented_object_type": [
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 0,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:ticket0",
+              "type": "other",
+              "name": "u2027_00087:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "принята",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-06T00:00:00",
+            "valid_to": "2026-03-08T00:00:00",
+            "source": {
+              "turn_idx": 10,
+              "span": [
+                62,
+                93
+              ],
+              "quote": "вчера ещё статус был «принята»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 10,
+            "speaker": "operator",
+            "text": "Секунду… да, вот она, ваша заяфка 4626. Смотрите, что по ней: вчера ещё ститус был «принята», а сегодня он уже обновился — маявка ушла дальше по линии."
+          }
+        },
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 1,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:client",
+              "type": "other",
+              "name": "u2027_00087:client"
+            },
+            "attribute": "agreement",
+            "value": "выезд специалиста",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-15T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 43,
+              "span": null,
+              "quote": "Могу оформить выезд специалиста"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 43,
+            "speaker": "operator",
+            "text": "Понимаю. Могу предложить выезд специалиста в воскресенье, интервал по утрам, точное время придёт в смс Такой вариант подойдёт?"
+          }
+        },
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 2,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:client",
+              "type": "other",
+              "name": "u2027_00087:client"
+            },
+            "attribute": "tariff",
+            "value": "подключено интерактивное телевидение, тариф «Пульс+»",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-09T14:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 16,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 16,
+            "speaker": "operator",
+            "text": "Понимаю, спасибо, что уточнили. Вижу по договору: падключено интерактивное телевидение, тариф «Пульс+». Всё верно?"
+          }
+        }
+      ],
+      "object_name_equals_id": [
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 0,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:ticket0",
+              "type": "other",
+              "name": "u2027_00087:ticket0"
+            },
+            "attribute": "ticket_status",
+            "value": "принята",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-06T00:00:00",
+            "valid_to": "2026-03-08T00:00:00",
+            "source": {
+              "turn_idx": 10,
+              "span": [
+                62,
+                93
+              ],
+              "quote": "вчера ещё статус был «принята»"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 10,
+            "speaker": "operator",
+            "text": "Секунду… да, вот она, ваша заяфка 4626. Смотрите, что по ней: вчера ещё ститус был «принята», а сегодня он уже обновился — маявка ушла дальше по линии."
+          }
+        },
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 1,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:client",
+              "type": "other",
+              "name": "u2027_00087:client"
+            },
+            "attribute": "agreement",
+            "value": "выезд специалиста",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-15T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 43,
+              "span": null,
+              "quote": "Могу оформить выезд специалиста"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 43,
+            "speaker": "operator",
+            "text": "Понимаю. Могу предложить выезд специалиста в воскресенье, интервал по утрам, точное время придёт в смс Такой вариант подойдёт?"
+          }
+        },
+        {
+          "call_id": "u2027_00087:call0001",
+          "fact_index_0based": 2,
+          "started_at": "2026-03-09T14:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00087:client",
+              "type": "other",
+              "name": "u2027_00087:client"
+            },
+            "attribute": "tariff",
+            "value": "подключено интерактивное телевидение, тариф «Пульс+»",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-03-09T14:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 16,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 16,
+            "speaker": "operator",
+            "text": "Понимаю, спасибо, что уточнили. Вижу по договору: падключено интерактивное телевидение, тариф «Пульс+». Всё верно?"
+          }
+        }
+      ],
+      "negative_nonclient_speaker": [
+        {
+          "call_id": "u2027_00132:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-01-05T12:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00132:svc0",
+              "type": "service",
+              "name": "виртуальный номер"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "operator",
+            "valid_from": "2025-12-12T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 9,
+              "span": [
+                7,
+                69
+              ],
+              "quote": "я им вообще больше не пользуюсь, ещё в прошлом месяце перестала"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 9,
+            "speaker": "operator",
+            "text": "** Нет я им вообще больше не пользуюсь ещё в прошлом мисяце перестала У меня он вот на «Простом числится и я смутрю не работает и думаю: —"
+          }
+        },
+        {
+          "call_id": "u2027_00223:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-09-03T12:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00223:svc1",
+              "type": "service",
+              "name": "пауза при просмотре"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "operator",
+            "valid_from": "2026-08-15T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 32,
+              "span": null,
+              "quote": "пауза при просмотре» — я ею больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 32,
+            "speaker": "operator",
+            "text": "поняла вас пауза при прасмотре больше не используется это я отметила к зависаниям она отношения иметь не должна марь сергевна а роутер кабелю подключён или по wi-fi смотрите"
+          }
+        }
+      ]
+    }
+  },
+  "polarity_analysis": {
+    "train": {
+      "trigger_exact_gold_value": "больше не используется",
+      "contingency_table": [
+        {
+          "polarity": -1,
+          "value_equals_trigger": true,
+          "n": 199
+        },
+        {
+          "polarity": -1,
+          "value_equals_trigger": false,
+          "n": 0
+        },
+        {
+          "polarity": 1,
+          "value_equals_trigger": true,
+          "n": 0
+        },
+        {
+          "polarity": 1,
+          "value_equals_trigger": false,
+          "n": 18276
+        }
+      ],
+      "counts": {
+        "exact_rule_exceptions": 0,
+        "unexpected_polarity_values": 0,
+        "negative_facts": 199,
+        "phrase_in_source_turn_case_insensitive": 29,
+        "phrase_in_quote_case_insensitive": 40,
+        "phrase_in_dialogue_case_insensitive": 33
+      },
+      "negative_attributes": {
+        "service_state": 199
+      },
+      "positive_facts_with_word_ne": 2842,
+      "positive_ne_top_values": [
+        [
+          "оплата не прошла",
+          70
+        ],
+        [
+          "точка доступа не видна",
+          61
+        ],
+        [
+          "не подключается к сети",
+          57
+        ],
+        [
+          "не ловит вай-фай",
+          39
+        ],
+        [
+          "замена батареек в датчике — не помогло",
+          38
+        ],
+        [
+          "перезагрузка телефона — не помогло",
+          37
+        ],
+        [
+          "замена батареек в пульте — не помогло",
+          36
+        ],
+        [
+          "очистка кэша браузера — не помогло",
+          35
+        ],
+        [
+          "просмотр видеоинструкции на ютубе — не помогло",
+          35
+        ],
+        [
+          "заявка через приложение — не помогло",
+          34
+        ]
+      ],
+      "negative_without_literal_source_phrase_examples": [
+        {
+          "call_id": "u101_00041:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-10-09T12:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00041:svc0",
+              "type": "service",
+              "name": "смс-уведомления о входящих"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-09-08T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 101,
+              "span": null,
+              "quote": "статус «больше не используется», отключены месяц назад"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 101,
+            "speaker": "client",
+            "text": "Да не приходят они некорректно, они мне ВООБЩЕ не нужны! Я ими месяц назад перестала пользоваться, вообще больше не —"
+          }
+        },
+        {
+          "call_id": "u101_00048:call0000",
+          "fact_index_0based": 4,
+          "started_at": "2026-03-15T08:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00048:svc2",
+              "type": "service",
+              "name": "умный дом"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-02-15T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 13,
+              "span": [
+                16,
+                82
+              ],
+              "quote": "Умный дом — месяц назад я от него отказалась, больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 13,
+            "speaker": "client",
+            "text": "да нет, что вы. умный дом — месяц назад я от него отказалась, больше не пальзуюсь. не в нём дело."
+          }
+        },
+        {
+          "call_id": "u101_00050:call0000",
+          "fact_index_0based": 2,
+          "started_at": "2026-03-13T17:00:00",
+          "fact": {
+            "object": {
+              "id": "u101_00050:svc1",
+              "type": "service",
+              "name": "камера в подъезде"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-02-10T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 9,
+              "span": [
+                62,
+                105
+              ],
+              "quote": "этой камерой в подъезде больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 9,
+            "speaker": "client",
+            "text": "Да нет, пульт тут ни при чём, приставка работает, я всё равно этой камерой в подъезде больше не пользуюсь — месяц назад уже отключилась от неё, вот просто увидела и хэчется, чтобы порядок был."
+          }
+        }
+      ],
+      "scope": "Observed gold-label invariant, not a guarantee for hidden test or proof of generator implementation"
+    },
+    "val": {
+      "trigger_exact_gold_value": "больше не используется",
+      "contingency_table": [
+        {
+          "polarity": -1,
+          "value_equals_trigger": true,
+          "n": 21
+        },
+        {
+          "polarity": -1,
+          "value_equals_trigger": false,
+          "n": 0
+        },
+        {
+          "polarity": 1,
+          "value_equals_trigger": true,
+          "n": 0
+        },
+        {
+          "polarity": 1,
+          "value_equals_trigger": false,
+          "n": 1824
+        }
+      ],
+      "counts": {
+        "exact_rule_exceptions": 0,
+        "unexpected_polarity_values": 0,
+        "negative_facts": 21,
+        "phrase_in_source_turn_case_insensitive": 3,
+        "phrase_in_quote_case_insensitive": 2,
+        "phrase_in_dialogue_case_insensitive": 3
+      },
+      "negative_attributes": {
+        "service_state": 21
+      },
+      "positive_facts_with_word_ne": 291,
+      "positive_ne_top_values": [
+        [
+          "оплата не прошла",
+          8
+        ],
+        [
+          "не ловит вай-фай",
+          8
+        ],
+        [
+          "проверка трубки домофона — не помогло",
+          7
+        ],
+        [
+          "перемотка кабеля — не помогло",
+          6
+        ],
+        [
+          "ожидание вчерашнего обещанного звонка — не помогло",
+          6
+        ],
+        [
+          "точка доступа не видна",
+          6
+        ],
+        [
+          "просмотр видеоинструкции на ютубе — не помогло",
+          5
+        ],
+        [
+          "не подключается к сети",
+          5
+        ],
+        [
+          "каналы не подключились после оплаты",
+          4
+        ],
+        [
+          "перенос роутера к окну — не помогло",
+          4
+        ]
+      ],
+      "negative_without_literal_source_phrase_examples": [
+        {
+          "call_id": "u2027_00036:call0000",
+          "fact_index_0based": 4,
+          "started_at": "2026-08-21T15:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00036:svc0",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-07-23T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 10,
+              "span": [
+                11,
+                82
+              ],
+              "quote": "месяц назад как раз отключилась от него, он мне больше не нужен вообще"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 10,
+            "speaker": "client",
+            "text": "Да, верно, месяц назад как раз отключилась от него, он мне больше не щужен вообщи. Но счёт-то капает! За что я плачу, если ничего не работает и не испальзуется?"
+          }
+        },
+        {
+          "call_id": "u2027_00037:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-01-30T19:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00037:svc1",
+              "type": "service",
+              "name": "семейная подписка на облако"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2025-12-14T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 14,
+              "span": [
+                8,
+                78
+              ],
+              "quote": "я ей в прошлом месяце уже перестала пользоваться, больше не пользуюсь"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 14,
+            "speaker": "client",
+            "text": "Да нет, я ей в прошлом месяце уже перестала пользоваться, больше не пользуюсь. А деньги почему-то капаю — вот это меня и бесит! Мало того что интернет протул, так ещё и деньги рынут за то, чем я не пользуюсь!"
+          }
+        },
+        {
+          "call_id": "u2027_00073:call0000",
+          "fact_index_0based": 3,
+          "started_at": "2026-05-18T11:00:00",
+          "fact": {
+            "object": {
+              "id": "u2027_00073:svc2",
+              "type": "service",
+              "name": "мобильное приложение оператора"
+            },
+            "attribute": "service_state",
+            "value": "больше не используется",
+            "polarity": -1,
+            "speaker": "client",
+            "valid_from": "2026-04-25T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 8,
+              "span": [
+                0,
+                66
+              ],
+              "quote": "Нет-нет, я им больше не пользуюсь. Ещё в прошлом месяце перестала"
+            },
+            "confirmed": true
+          },
+          "source_turn": {
+            "idx": 8,
+            "speaker": "client",
+            "text": "Нет-нет, я им больше не пользуюсь. Ещё в прошлом месяце перестала, оно мне… ну не зашло, кароче."
+          }
+        }
+      ],
+      "scope": "Observed gold-label invariant, not a guarantee for hidden test or proof of generator implementation"
+    }
+  },
+  "relation_analysis": {
+    "train": {
+      "counts": {
+        "empty_gold_calls": 147,
+        "quote_absent_from_source_but_exact_elsewhere": 1131,
+        "multiple_open_positive_values_groups": 450,
+        "zero_duration_facts": 39,
+        "zero_duration_ticket_status": 39,
+        "multiple_open_positive_values_calls": 448,
+        "series_accounts": 526,
+        "declared_series_len_differs_from_observed": 0,
+        "series_first_index_not_zero": 113,
+        "series_with_interior_index_gap": 24,
+        "series_indices_not_zero_based_contiguous": 137
+      },
+      "multiple_open_groups_by_attribute": {
+        "service_state": 410,
+        "tariff": 31,
+        "ticket_status": 9
+      },
+      "examples": {
+        "quote_absent_from_source_but_exact_elsewhere": [
+          {
+            "line_1based": 3,
+            "call_id": "u101_00003:call0000",
+            "fact_index_0based": 1,
+            "started_at": "2026-05-27T19:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00003:client",
+                "type": "client",
+                "name": "Елен Петровна"
+              },
+              "attribute": "agreement",
+              "value": "переключение на резервный канал",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-06-01T00:00:00",
+              "valid_to": null,
+              "source": {
+                "turn_idx": 15,
+                "span": null,
+                "quote": "ладно, ну в понедельник так в понедельник, подходит"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 15,
+              "speaker": "operator",
+              "text": "Спасибо, Елен етровна. Фиксирую заявку на переключение на резервный канал, срок — в понедельник. Всего доброго"
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 14,
+                "speaker": "client",
+                "text": "ох... латно. ладно, ну в понедельник так в понедельник, подходит."
+              }
+            ]
+          },
+          {
+            "line_1based": 6,
+            "call_id": "u101_00006:call0002",
+            "fact_index_0based": 2,
+            "started_at": "2026-01-28T18:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00006:ticket0",
+                "type": "ticket",
+                "name": "заявка 5990"
+              },
+              "attribute": "ticket_status",
+              "value": "назначен выезд специалиста",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-01-28T00:00:00",
+              "valid_to": null,
+              "source": {
+                "turn_idx": 12,
+                "span": null,
+                "quote": "сегодня назначен выезд специалиста"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 12,
+              "speaker": "operator",
+              "text": "Фиксирую: 5990, выезд бпечиетиста — сегодня, мастер пазвэнит перед приездом. Если что-то —"
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 8,
+                "speaker": "operator",
+                "text": "Виновата, строчкой ошиблось, извините. Теперь вижу точно. По зеявке 5990 смотрю: статус у неё был — принята, он действовал до сегодняшнего дня, это этап оформления. А дальше статус уже сменился: сегодня назначен выезд специалиста."
+              }
+            ]
+          },
+          {
+            "line_1based": 7,
+            "call_id": "u101_00007:call0000",
+            "fact_index_0based": 1,
+            "started_at": "2026-04-17T16:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00007:client",
+                "type": "client",
+                "name": "Марь Сергевна"
+              },
+              "attribute": "tariff",
+              "value": "Всё включено XL",
+              "polarity": 1,
+              "speaker": "client",
+              "valid_from": "2026-03-19T00:00:00",
+              "valid_to": null,
+              "source": {
+                "turn_idx": 3,
+                "span": null,
+                "quote": "у меня и так XL за деньги ваши"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 3,
+              "speaker": "client",
+              "text": "Да, именно так. Вектор был, месяц нузад сменила на Всё включено XL. И вот со смены всё и поехало, я не знаю что за хрень."
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 9,
+                "speaker": "client",
+                "text": "не надо мне ничего оформлять я не знаю кякие пакеты у меня и так XL за деньги ваши… Сначала разберитесь почему связи нет а потом свои пакеты впаривайте!"
+              }
+            ]
+          }
+        ],
+        "multiple_open_positive_values_groups": [
+          {
+            "line_1based": 5,
+            "call_id": "u101_00006:call0000",
+            "object_id": "u101_00006:svc0",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 1,
+                "fact": {
+                  "object": {
+                    "id": "u101_00006:svc0",
+                    "type": "service",
+                    "name": "рассрочка на смартфон"
+                  },
+                  "attribute": "service_state",
+                  "value": "помехи на каналах",
+                  "polarity": 1,
+                  "speaker": "operator",
+                  "valid_from": "2026-01-19T00:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 2,
+                    "span": null,
+                    "quote": "пять дней назад начались помехи на каналах"
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 4,
+                "fact": {
+                  "object": {
+                    "id": "u101_00006:svc0",
+                    "type": "service",
+                    "name": "рассрочка на смартфон"
+                  },
+                  "attribute": "service_state",
+                  "value": "помехи длятся 5 дней и не прошли",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-01-24T18:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          },
+          {
+            "line_1based": 6,
+            "call_id": "u101_00006:call0002",
+            "object_id": "u101_00006:svc0",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 0,
+                "fact": {
+                  "object": {
+                    "id": "u101_00006:svc0",
+                    "type": "service",
+                    "name": "рассрочка на смартфон"
+                  },
+                  "attribute": "service_state",
+                  "value": "помехи на каналах",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-01-19T00:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": [
+                      167,
+                      191
+                    ],
+                    "quote": "помехи на каналах пошли"
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 3,
+                "fact": {
+                  "object": {
+                    "id": "u101_00006:svc0",
+                    "type": "service",
+                    "name": "рассрочка на смартфон"
+                  },
+                  "attribute": "service_state",
+                  "value": "рассрочка на смартфон оформлена на клиенте",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-01-28T18:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          },
+          {
+            "line_1based": 17,
+            "call_id": "u101_00017:call0000",
+            "object_id": "u101_00017:dev1",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 0,
+                "fact": {
+                  "object": {
+                    "id": "u101_00017:dev1",
+                    "type": "device",
+                    "name": "двухдиапазонный роутер"
+                  },
+                  "attribute": "service_state",
+                  "value": "постоянно просит пароль от вай-фай",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-03-12T00:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": [
+                      101,
+                      145
+                    ],
+                    "quote": "роутер — постоянно просит пароль от вай-фай"
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 3,
+                "fact": {
+                  "object": {
+                    "id": "u101_00017:dev1",
+                    "type": "device",
+                    "name": "двухдиапазонный роутер"
+                  },
+                  "attribute": "service_state",
+                  "value": "роутер двухдиапазонный, установлен недавно",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-03-15T18:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 5,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          }
+        ],
+        "zero_duration_facts": [
+          {
+            "line_1based": 140,
+            "call_id": "u101_00159:call0001",
+            "fact_index_0based": 0,
+            "started_at": "2026-06-25T17:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00159:ticket0",
+                "type": "ticket",
+                "name": "заявка 4623"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-06-24T00:00:00",
+              "valid_to": "2026-06-24T00:00:00",
+              "source": {
+                "turn_idx": 10,
+                "span": [
+                  59,
+                  105
+                ],
+                "quote": "до вчерашнего дня она была в статусе «принята»"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 10,
+              "speaker": "operator",
+              "text": "да-да вижу устранение неадпчасности по заяфке 4623 смотрю: до вчерашнего дня она была в стытосе «принята» а ещё вчера её перокели в статус «в работе»"
+            }
+          },
+          {
+            "line_1based": 329,
+            "call_id": "u101_00335:call0001",
+            "fact_index_0based": 1,
+            "started_at": "2026-07-04T13:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00335:ticket0",
+                "type": "other",
+                "name": "u101_00335:ticket0"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-07-03T00:00:00",
+              "valid_to": "2026-07-03T00:00:00",
+              "source": {
+                "turn_idx": 7,
+                "span": [
+                  36,
+                  78
+                ],
+                "quote": "До сегодняшнего дня числилась как принятая"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 7,
+              "speaker": "operator",
+              "text": "смотрю… ещё вчера она была в работе до сегодняшнего дня числилась как принятая но уже сменила статус  сейчас в работе специалисты занимаются"
+            }
+          },
+          {
+            "line_1based": 363,
+            "call_id": "u101_00361:call0001",
+            "fact_index_0based": 0,
+            "started_at": "2026-09-06T16:00:00",
+            "fact": {
+              "object": {
+                "id": "u101_00361:ticket0",
+                "type": "ticket",
+                "name": "заявка 5267"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-09-05T00:00:00",
+              "valid_to": "2026-09-05T00:00:00",
+              "source": {
+                "turn_idx": 6,
+                "span": null,
+                "quote": "Изначально она была в статусе «принята»"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 6,
+              "speaker": "operator",
+              "text": "так, поняла: keenetic start и кабель. смотрю заявку 5267.. изначально она пыла в статусе «пхыхята», это действовало до вчерашнего дня. а вчера статус сменился — сейчас заявк в работе."
+            }
+          }
+        ],
+        "series_indices_not_zero_based_contiguous": [
+          {
+            "account_id": "u101_00006",
+            "declared_lengths": [
+              2
+            ],
+            "observed_indices": [
+              0,
+              2
+            ],
+            "call_ids": [
+              "u101_00006:call0000",
+              "u101_00006:call0002"
+            ]
+          },
+          {
+            "account_id": "u101_00018",
+            "declared_lengths": [
+              2
+            ],
+            "observed_indices": [
+              0,
+              2
+            ],
+            "call_ids": [
+              "u101_00018:call0000",
+              "u101_00018:call0002"
+            ]
+          },
+          {
+            "account_id": "u101_00020",
+            "declared_lengths": [
+              2
+            ],
+            "observed_indices": [
+              1,
+              2
+            ],
+            "call_ids": [
+              "u101_00020:call0001",
+              "u101_00020:call0002"
+            ]
+          }
+        ]
+      },
+      "interpretation": "Noncontiguous indices do not prove omitted history; exact quotes in other turns do not rule out a valid paraphrase at the labeled source."
+    },
+    "val": {
+      "counts": {
+        "empty_gold_calls": 15,
+        "quote_absent_from_source_but_exact_elsewhere": 113,
+        "multiple_open_positive_values_groups": 48,
+        "zero_duration_facts": 6,
+        "zero_duration_ticket_status": 6,
+        "multiple_open_positive_values_calls": 48,
+        "series_accounts": 59,
+        "declared_series_len_differs_from_observed": 0,
+        "series_first_index_not_zero": 10,
+        "series_with_interior_index_gap": 3,
+        "series_indices_not_zero_based_contiguous": 13
+      },
+      "multiple_open_groups_by_attribute": {
+        "service_state": 45,
+        "ticket_status": 2,
+        "tariff": 1
+      },
+      "examples": {
+        "quote_absent_from_source_but_exact_elsewhere": [
+          {
+            "line_1based": 1,
+            "call_id": "u2027_00005:call0000",
+            "fact_index_0based": 2,
+            "started_at": "2026-06-27T16:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00005:client",
+                "type": "client",
+                "name": "Анастасия Валерьевна Прохорова"
+              },
+              "attribute": "agreement",
+              "value": "перенастройка приставки удалённо",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-06-30T00:00:00",
+              "valid_to": null,
+              "source": {
+                "turn_idx": 10,
+                "span": null,
+                "quote": "Давайте я вам приставку перенастрою удалённо"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 10,
+              "speaker": "operator",
+              "text": "Отлично, тогда фиксирую: перенастройка приставки удалённо во вторник, перед началом мы вам перезвоним. Заявку оформила, номер придёт в сообщении."
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 6,
+                "speaker": "operator",
+                "text": "Вот это как раз хорошая щовозть: по кабилю орядок, значит линия живая, дело, скорее всего, настройках. Давайте я вам приставку перенастрою удалённо — это быстрее всего, вам даже ничиго нажимать не придётся."
+              }
+            ]
+          },
+          {
+            "line_1based": 2,
+            "call_id": "u2027_00006:call0000",
+            "fact_index_0based": 1,
+            "started_at": "2026-08-08T08:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00006:client",
+                "type": "client",
+                "name": "Марин Сергеевна"
+              },
+              "attribute": "action",
+              "value": "проверка оплаты",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-08-08T00:00:00",
+              "valid_to": null,
+              "source": {
+                "turn_idx": 6,
+                "span": [
+                  158,
+                  192
+                ],
+                "quote": "оформляю заявку на проверку оплаты"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 6,
+              "speaker": "operator",
+              "text": "Мария Сергеевна, без идинтификации я мизэчески не могу аткрыть ваш договор — таковы правила безопасности. Но если не хотите называть фамилию, могу придложить оформить заявку на проверку оплаты — результат придёт вам по смс. Сагласны?"
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 10,
+                "speaker": "operator",
+                "text": "понял. значит, оформляю заявку на проверку оплаты. если платёж действительно прошёл у банка, но не дошёл до нас, деньги вернут на счёт. ответ — через два дня, в четверг, вам придёт смс с результатом. подходит?"
+              }
+            ]
+          },
+          {
+            "line_1based": 6,
+            "call_id": "u2027_00012:call0000",
+            "fact_index_0based": 0,
+            "started_at": "2026-01-21T19:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00012:ticket0",
+                "type": "ticket",
+                "name": "заявка 4055"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-01-18T00:00:00",
+              "valid_to": "2026-01-20T00:00:00",
+              "source": {
+                "turn_idx": 6,
+                "span": null,
+                "quote": "до вчера она ещё значилась как «принята»"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 6,
+              "speaker": "operator",
+              "text": "по начислинию сделают пересчёт, елена петровна, обещаю давести до результата. типерь по заявке: заявка 4055 у вас принята с воскресенья, она создана как раз по этому спорному начислению."
+            },
+            "exact_quote_turns": [
+              {
+                "idx": 8,
+                "speaker": "operator",
+                "text": "Сейчас уточню... Да, смотрите: до вчера она ещё значилась как «принята», а сейчас статус уже «в рабате». То есть по ней активно занимаются, она не потерялась."
+              }
+            ]
+          }
+        ],
+        "multiple_open_positive_values_groups": [
+          {
+            "line_1based": 1,
+            "call_id": "u2027_00005:call0000",
+            "object_id": "u2027_00005:dev0",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 0,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00005:dev0",
+                    "type": "device",
+                    "name": "сплиттер"
+                  },
+                  "attribute": "service_state",
+                  "value": "слабый сигнал вай-фай",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-06-26T00:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": [
+                      162,
+                      201
+                    ],
+                    "quote": "слабый сигнал вай-фай, прямо еле тянет"
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 4,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00005:dev0",
+                    "type": "device",
+                    "name": "сплиттер"
+                  },
+                  "attribute": "service_state",
+                  "value": "по кабелю сигнал в норме",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-06-27T16:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 5,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          },
+          {
+            "line_1based": 2,
+            "call_id": "u2027_00006:call0000",
+            "object_id": "u2027_00006:svc1",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 0,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00006:svc1",
+                    "type": "service",
+                    "name": "мобильный интернет"
+                  },
+                  "attribute": "service_state",
+                  "value": "оплата не прошла",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-05-03T08:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 1,
+                    "span": [
+                      55,
+                      111
+                    ],
+                    "quote": "Списали деньги за мобильный интернет, а оплата не прошла"
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 4,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00006:svc1",
+                    "type": "service",
+                    "name": "мобильный интернет"
+                  },
+                  "attribute": "service_state",
+                  "value": "мобильный интернет не работает",
+                  "polarity": 1,
+                  "speaker": "client",
+                  "valid_from": "2026-08-08T08:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 9,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          },
+          {
+            "line_1based": 14,
+            "call_id": "u2027_00018:call0000",
+            "object_id": "u2027_00018:svc0",
+            "attribute": "service_state",
+            "facts": [
+              {
+                "index_0based": 2,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00018:svc0",
+                    "type": "service",
+                    "name": "определитель номера"
+                  },
+                  "attribute": "service_state",
+                  "value": "определитель номера подключён и активен",
+                  "polarity": 1,
+                  "speaker": "operator",
+                  "valid_from": "2026-02-22T11:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 8,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              },
+              {
+                "index_0based": 3,
+                "fact": {
+                  "object": {
+                    "id": "u2027_00018:svc0",
+                    "type": "service",
+                    "name": "определитель номера"
+                  },
+                  "attribute": "service_state",
+                  "value": "видеорегистратор работает через онт-терминал, минуты на него не расходуются",
+                  "polarity": 1,
+                  "speaker": "operator",
+                  "valid_from": "2026-02-22T11:00:00",
+                  "valid_to": null,
+                  "source": {
+                    "turn_idx": 8,
+                    "span": null,
+                    "quote": null
+                  },
+                  "confirmed": true
+                }
+              }
+            ]
+          }
+        ],
+        "zero_duration_facts": [
+          {
+            "line_1based": 68,
+            "call_id": "u2027_00073:call0001",
+            "fact_index_0based": 0,
+            "started_at": "2026-05-19T11:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00073:ticket0",
+                "type": "ticket",
+                "name": "заявка 5182"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-05-18T00:00:00",
+              "valid_to": "2026-05-18T00:00:00",
+              "source": {
+                "turn_idx": 5,
+                "span": [
+                  21,
+                  63
+                ],
+                "quote": "раньше она у нас была в статусе «принята»"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 5,
+              "speaker": "operator",
+              "text": "Так, по заявке 5182: раньше она у нас была в статусе «принята», это уже неактуально, прошлое — ещё мчера её перевели, и сейчас она в работе."
+            }
+          },
+          {
+            "line_1based": 152,
+            "call_id": "u2027_00153:call0001",
+            "fact_index_0based": 0,
+            "started_at": "2026-05-29T09:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00153:ticket0",
+                "type": "ticket",
+                "name": "заявка 4579"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-05-28T00:00:00",
+              "valid_to": "2026-05-28T00:00:00",
+              "source": {
+                "turn_idx": 5,
+                "span": [
+                  39,
+                  84
+                ],
+                "quote": "какое-то время она была со статусом «принята»"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 5,
+              "speaker": "operator",
+              "text": "Вижу заявку 4579 нашла По лтамэсу так: какое-то вгемя она была со статусом «принята» но это уже прошлое состояние  ещё вчера её перевели в статус «в ребытю» То есть специалисты её уже взяли"
+            }
+          },
+          {
+            "line_1based": 171,
+            "call_id": "u2027_00168:call0001",
+            "fact_index_0based": 0,
+            "started_at": "2026-02-20T19:00:00",
+            "fact": {
+              "object": {
+                "id": "u2027_00168:ticket0",
+                "type": "other",
+                "name": "u2027_00168:ticket0"
+              },
+              "attribute": "ticket_status",
+              "value": "принята",
+              "polarity": 1,
+              "speaker": "operator",
+              "valid_from": "2026-02-19T00:00:00",
+              "valid_to": "2026-02-19T00:00:00",
+              "source": {
+                "turn_idx": 6,
+                "span": null,
+                "quote": "статус «принята» у неё уже закрылся — это было до вчерашнего дня"
+              },
+              "confirmed": true
+            },
+            "source_turn": {
+              "idx": 6,
+              "speaker": "operator",
+              "text": "Всё совпадает. Смотрите, что по заявке 5793: статус «принята» у неё уже закрылся — это было вчерашнего дня. А вчера её взяли в рабату."
+            }
+          }
+        ],
+        "series_indices_not_zero_based_contiguous": [
+          {
+            "account_id": "u2027_00020",
+            "declared_lengths": [
+              2
+            ],
+            "observed_indices": [
+              0,
+              2
+            ],
+            "call_ids": [
+              "u2027_00020:call0000",
+              "u2027_00020:call0002"
+            ]
+          },
+          {
+            "account_id": "u2027_00087",
+            "declared_lengths": [
+              1
+            ],
+            "observed_indices": [
+              1
+            ],
+            "call_ids": [
+              "u2027_00087:call0001"
+            ]
+          },
+          {
+            "account_id": "u2027_00138",
+            "declared_lengths": [
+              2
+            ],
+            "observed_indices": [
+              1,
+              2
+            ],
+            "call_ids": [
+              "u2027_00138:call0001",
+              "u2027_00138:call0002"
+            ]
+          }
+        ]
+      },
+      "interpretation": "Noncontiguous indices do not prove omitted history; exact quotes in other turns do not rule out a valid paraphrase at the labeled source."
+    }
+  },
+  "state_self_diagnostics": {
+    "counts": {
+      "total": 623,
+      "correct": 558,
+      "incorrect": 65,
+      "incorrect_with_different_object_id": 65,
+      "calls_with_incorrect_states": 59
+    },
+    "examples": [
+      {
+        "line_1based": 17,
+        "call_id": "u2027_00020:call0002",
+        "gold_state": {
+          "object": {
+            "id": "u2027_00020:svc1",
+            "type": "service",
+            "name": "цифровое телевидение"
+          },
+          "attribute": "service_state",
+          "value": "был заменён блок питания роутера",
+          "polarity": 1,
+          "speaker": "operator",
+          "valid_from": "2026-10-18T11:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 7,
+            "span": null,
+            "quote": null
+          },
+          "confirmed": true
+        },
+        "chosen_state": {
+          "object": {
+            "id": "u2027_00020:svc0",
+            "type": "service",
+            "name": "мобильное приложение оператора"
+          },
+          "attribute": "service_state",
+          "value": "клиент подтвердил, что телевидение работает, каналы показывают",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-10-18T11:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 10,
+            "span": null,
+            "quote": null
+          },
+          "confirmed": true
+        }
+      },
+      {
+        "line_1based": 21,
+        "call_id": "u2027_00026:call0000",
+        "gold_state": {
+          "object": {
+            "id": "u2027_00026:svc0",
+            "type": "service",
+            "name": "мобильное приложение оператора"
+          },
+          "attribute": "service_state",
+          "value": "каналы не подключились после оплаты",
+          "polarity": 1,
+          "speaker": "operator",
+          "valid_from": "2026-10-18T00:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 4,
+            "span": null,
+            "quote": "платила, каналы не подключились после оплаты"
+          },
+          "confirmed": true
+        },
+        "chosen_state": {
+          "object": {
+            "id": "u2027_00026:dev0",
+            "type": "device",
+            "name": "кабель до подъезда"
+          },
+          "attribute": "service_state",
+          "value": "оплата прошла, услуги автоматически не завелись",
+          "polarity": 1,
+          "speaker": "operator",
+          "valid_from": "2026-10-25T10:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 12,
+            "span": null,
+            "quote": null
+          },
+          "confirmed": true
+        }
+      },
+      {
+        "line_1based": 36,
+        "call_id": "u2027_00039:call0000",
+        "gold_state": {
+          "object": {
+            "id": "u2027_00039:svc0",
+            "type": "service",
+            "name": "расширенное облако"
+          },
+          "attribute": "service_state",
+          "value": "плохое качество на всех вызовах, утром и вечером",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-10-21T19:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 9,
+            "span": null,
+            "quote": null
+          },
+          "confirmed": true
+        },
+        "chosen_state": {
+          "object": {
+            "id": "u2027_00039:dev1",
+            "type": "device",
+            "name": "телевизор на кухне"
+          },
+          "attribute": "service_state",
+          "value": "клиента слышно хорошо, плохая слышимость только у собеседников",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-10-21T19:00:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 7,
+            "span": null,
+            "quote": null
+          },
+          "confirmed": true
+        }
+      }
+    ]
+  },
+  "baseline_call_ids_equal_val": true,
+  "train_val_call_id_overlap": [],
+  "catalog_sizes": {
+    "services": 77,
+    "tariffs": 112,
+    "devices": 75,
+    "symptoms": 89,
+    "actions": 52,
+    "agreements": 13,
+    "statuses": 4
+  },
+  "semantic_examples_for_manual_review": [
+    {
+      "val_line_1based": 2,
+      "call": {
+        "call_id": "u2027_00006:call0000",
+        "started_at": "2026-08-08T08:00:00",
+        "duration_sec": 214,
+        "series": null,
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "operator",
+            "text": "Добрый день! Компания «СвязьСервис» опиратор Илья Чем могу помочь"
+          },
+          {
+            "idx": 1,
+            "speaker": "client",
+            "text": "Здравствуйте! Эээ, у меня тут биллинг скандал, короче! Списали щыньги за мобильный интернет, а оплата не прошла понимаете?! Деньги верните!"
+          },
+          {
+            "idx": 2,
+            "speaker": "operator",
+            "text": "понимаю вас, мария сиргеевна. сейчас разберёмся. чтобы пасмотреть платежи, мне нужно…"
+          },
+          {
+            "idx": 3,
+            "speaker": "client",
+            "text": "Да что смотреть-то, сами смотрите! У меня тафиф Орбита-Люкс, я вчира платила! Вы у себя в системе видите всё!"
+          },
+          {
+            "idx": 4,
+            "speaker": "operator",
+            "text": "Хорошо, я понимаю ваше раздражение. Но по правилам мне нужно подтвердить, что я говорю именно с владельцем номера. Назовите, пожалуйста, фамилию и номер договора."
+          },
+          {
+            "idx": 5,
+            "speaker": "client",
+            "text": "Да вы издеваетесь?! Я вам фамилию свою что ли диктовать должна?! Сами смотрите, кто звонит! еньги мои верните, и фсё!"
+          },
+          {
+            "idx": 6,
+            "speaker": "operator",
+            "text": "Мария Сергеевна, без идинтификации я мизэчески не могу аткрыть ваш договор — таковы правила безопасности. Но если не хотите называть фамилию, могу придложить оформить заявку на проверку оплаты — результат придёт вам по смс. Сагласны?"
+          },
+          {
+            "idx": 7,
+            "speaker": "client",
+            "text": "Какая ещё заявка… Эээ, ладна. Хоть что-то сделайте. Делайте что хотите, но деньги верните."
+          },
+          {
+            "idx": 8,
+            "speaker": "operator",
+            "text": "Оформляю проверку оплаты по вашему договору. Уточню: мобильный интернет у вас не работает, патому что оплата не прошла — так?"
+          },
+          {
+            "idx": 9,
+            "speaker": "client",
+            "text": "Да! Именно так! Платила вчера, а интернет как отрубили, так и стоит! У меня старый телефон, там и платежи не видны талком!"
+          },
+          {
+            "idx": 10,
+            "speaker": "operator",
+            "text": "понял. значит, оформляю заявку на проверку оплаты. если платёж действительно прошёл у банка, но не дошёл до нас, деньги вернут на счёт. ответ — через два дня, в четверг, вам придёт смс с результатом. подходит?"
+          },
+          {
+            "idx": 11,
+            "speaker": "client",
+            "text": "Да, подходит. Только чтоб не тянули, а?"
+          },
+          {
+            "idx": 12,
+            "speaker": "operator",
+            "text": "Заяфка уже зарегистрирована, обещаю за сроками. Если через два дня ответа не будет — звонити, я нробреплю к разбору комментарий. Всого доброго, Мария Сергеевна!"
+          },
+          {
+            "idx": 13,
+            "speaker": "client",
+            "text": "Давайте-давайте, пока!"
+          }
+        ],
+        "facts": [
+          {
+            "object": {
+              "id": "u2027_00006:svc1",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "оплата не прошла",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-05-03T08:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 1,
+              "span": [
+                55,
+                111
+              ],
+              "quote": "Списали деньги за мобильный интернет, а оплата не прошла"
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00006:client",
+              "type": "client",
+              "name": "Марин Сергеевна"
+            },
+            "attribute": "action",
+            "value": "проверка оплаты",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-08-08T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 6,
+              "span": [
+                158,
+                192
+              ],
+              "quote": "оформляю заявку на проверку оплаты"
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00006:client",
+              "type": "client",
+              "name": "Марин Сергеевна"
+            },
+            "attribute": "tariff",
+            "value": "тариф Орбита-Люкс",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-08-08T08:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 3,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00006:client",
+              "type": "client",
+              "name": "Марин Сергеевна"
+            },
+            "attribute": "action",
+            "value": "клиент оплатила вчера",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-08-08T08:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 3,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00006:svc1",
+              "type": "service",
+              "name": "мобильный интернет"
+            },
+            "attribute": "service_state",
+            "value": "мобильный интернет не работает",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-08-08T08:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 9,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          }
+        ],
+        "noise_level": 0.25
+      }
+    },
+    {
+      "val_line_1based": 4,
+      "call": {
+        "call_id": "u2027_00009:call0000",
+        "started_at": "2026-06-09T17:00:00",
+        "duration_sec": 1444,
+        "series": null,
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "operator",
+            "text": "Здравствуйте! Вы позвонили в службу поддержки, меня зофут Оля Викторовна. Слушаю"
+          },
+          {
+            "idx": 1,
+            "speaker": "client",
+            "text": "Наконец-то! Я полчаса на этой вашей музыке висела! У меня эээ второй телевизор по договору глючит, понимаете?! Глючит!"
+          },
+          {
+            "idx": 2,
+            "speaker": "operator",
+            "text": "Мариновна, понимаю, сейчас разберёмся. Чтобы найти догецор, назовите, пожалуйста, фамилию и номер договора."
+          },
+          {
+            "idx": 3,
+            "speaker": "client",
+            "text": "фамилыи... марин андреевна я. номер... эээ сейчас, где он у меня... четыреста восемьдесят тва. блин, типа зачим вы такие длинные намера делаете, а?"
+          },
+          {
+            "idx": 4,
+            "speaker": "operator",
+            "text": "нашла вас марин андреевна расскажите что имено с телевизором  не включается сигнала нет"
+          },
+          {
+            "idx": 5,
+            "speaker": "client",
+            "text": "да включается он, включается! картинка есть! просто видео грузится рывками! включаешь канал — и оно шёргаезся, затыкаегся, капец, а не телевидение!"
+          },
+          {
+            "idx": 6,
+            "speaker": "operator",
+            "text": "То есть картинка есть, но видео идёт рывками. Это точно второй телевизор по договору, тот, что в другой комнате?"
+          },
+          {
+            "idx": 7,
+            "speaker": "client",
+            "text": "Ну второй ну по договору! Первый-то пабютает представь И вообще ещё на кеделе лтозой работал нормально всё чётко было Я ж не просто так звоню!"
+          },
+          {
+            "idx": 8,
+            "speaker": "operator",
+            "text": "хорошо значит до недавнего времени всё было в порядке а когда именно начались проблемы"
+          },
+          {
+            "idx": 9,
+            "speaker": "client",
+            "text": "да на прашлой неделе же и началось, под конец её! с того дня и живём с этими квадратиками. ты ж... эх. полторы недели нормального просмотра — и на тебе."
+          },
+          {
+            "idx": 10,
+            "speaker": "operator",
+            "text": "Поняла. А на других устройствах — телефон, планшет — видеа как воспроизводится?"
+          },
+          {
+            "idx": 11,
+            "speaker": "client",
+            "text": "На телефоне нормально. Я даже через мобильный интернет проверяла, на всякий случай — тоже нормально. Дуб даёт только второй телевизор."
+          },
+          {
+            "idx": 12,
+            "speaker": "operator",
+            "text": "Отлично, это важная пюшсвозка значит, проблема локальная. Скажите, телевизор падключён к интернету напрямую или через меш-модуль?"
+          },
+          {
+            "idx": 13,
+            "speaker": "client",
+            "text": "чего-чего? по-русски скифи! у меня там коробочка белая у тумбы стоит, мастер её ставил ещё тогда."
+          },
+          {
+            "idx": 14,
+            "speaker": "operator",
+            "text": "Так это, скэрее всего, и есть меш-модуль. Давайте его пирезогрузим: выключите из розетки секунд на тридцать и включите обратно."
+          },
+          {
+            "idx": 15,
+            "speaker": "client",
+            "text": "Я что, по вашей команде по квартире ползать должна?!.. Ладно, ладно, думла уже... Всё. Включила. Смотришь там?"
+          },
+          {
+            "idx": 16,
+            "speaker": "operator",
+            "text": "Смотрю теперь канал который обычно смотрите Как видео полегче"
+          },
+          {
+            "idx": 17,
+            "speaker": "client",
+            "text": "Ой вроде живее эээ пошло а нет! Опять! Опять рывками! Всё хватит я под это не буду танцевать!"
+          },
+          {
+            "idx": 18,
+            "speaker": "operator",
+            "text": "Да, вижу, что перезагрузка не помогла. Марин Андриевна, у вас тариф Квант-X, по линии до квартиры скорость приходит в норме. Значит, узкое место на участке до самого телевизора."
+          },
+          {
+            "idx": 19,
+            "speaker": "client",
+            "text": "И что, я тунерь так и должна?! Я плачу за Квант-X не для того, чтобы типа слайдшоу смотрет по вечерам!"
+          },
+          {
+            "idx": 20,
+            "speaker": "operator",
+            "text": "Нет канечно При таком раскладе нужин осмотр на мисте Ближайшее окн выезда мастера  в читверг то есть через два дня"
+          },
+          {
+            "idx": 21,
+            "speaker": "client",
+            "text": "В четверг! Да ты чего! Мне ещё два дня эти квадратики смотреть! Мне севозня —"
+          },
+          {
+            "idx": 22,
+            "speaker": "operator",
+            "text": "Понимаю вас, но раньше четверга мастера поставить, к сожалению, не хосучутся. Он приедет, проверит меш-модуль и сам телевизор, при необходимости заменит блок."
+          },
+          {
+            "idx": 23,
+            "speaker": "client",
+            "text": "и что, я вес день его дома ждать должна? у меня, между прочим, не только телевизор в жизни!"
+          },
+          {
+            "idx": 24,
+            "speaker": "operator",
+            "text": "Мы поставим интервал с двенадцати до чютэрнадцати, чтобы не сидеть весь день. Падтверждение придёт в смс. Такай интервал подходит?"
+          },
+          {
+            "idx": 25,
+            "speaker": "client",
+            "text": "с двенадцати до двух... ну ладно. падходит. только пусть не забудет, а то я вам тогда это самое устрою, вот честно!"
+          },
+          {
+            "idx": 26,
+            "speaker": "operator",
+            "text": "Не забудит, я всё зафиксировала: втарой телевизор по договору, видео грузится рывками, выезд мастера в четверг, интервал с двенадцати до четырнадцати."
+          },
+          {
+            "idx": 27,
+            "speaker": "client",
+            "text": "И чур мне ничега не навязывать! Ни статичиский ваш IP, IP, ни подписки ваши, денег жрыть обожаете!"
+          },
+          {
+            "idx": 28,
+            "speaker": "operator",
+            "text": "Никаких дытилнитильных подключать не буду это плановый выезд по вашей проблеме Ещё что-нибудь подсказать"
+          },
+          {
+            "idx": 29,
+            "speaker": "client",
+            "text": "Нет Работайте там Пога"
+          },
+          {
+            "idx": 30,
+            "speaker": "operator",
+            "text": "спасибо за обращение, марин андреевна. вцого доброго, харошего дня!"
+          },
+          {
+            "idx": 31,
+            "speaker": "operator",
+            "text": "Марин Андреевна, так, я вас слышу, давайте по порядку. Киптинка с камеры у вас именно мутная идёт, затянутая, или уже полосы, рябь?"
+          },
+          {
+            "idx": 32,
+            "speaker": "client",
+            "text": "Да какая разница! Мутная, всё в мыле каком-то, как в тумане! Я с утра тут сижу, с вами говорю, а толку — ноль!"
+          },
+          {
+            "idx": 33,
+            "speaker": "operator",
+            "text": "Понимаю А сам объектив вы смотрели Бывает плёнка или пыль садится"
+          },
+          {
+            "idx": 34,
+            "speaker": "client",
+            "text": "да смотрела я, смоккэла! протирка камеры объектива — не помогло, жчыра всё протёрла ликпяфиброй, как в ватей инструкции написано, чёрт возьми! ноль эмоций!"
+          },
+          {
+            "idx": 35,
+            "speaker": "operator",
+            "text": "Хорошо значит линза чистая это мы исключили отлично"
+          },
+          {
+            "idx": 36,
+            "speaker": "client",
+            "text": "наконец-то дошло! я вам тут русский язык что ли ещё пребядывать должна?"
+          },
+          {
+            "idx": 37,
+            "speaker": "operator",
+            "text": "ет-нет, идём дальше. Камера к сети как подключина, по вай-фаю?"
+          },
+          {
+            "idx": 38,
+            "speaker": "client",
+            "text": "А? Чего? Громче говорите, у вас связь как в бочке!"
+          },
+          {
+            "idx": 39,
+            "speaker": "operator",
+            "text": "Камира по вай-фаю работает или проводом к точке?"
+          },
+          {
+            "idx": 40,
+            "speaker": "client",
+            "text": "а, вай-фай... ну по вай-фаю ну конечно. коробочка эта у меня в коридоре, а камера во дваре, у калитки."
+          },
+          {
+            "idx": 41,
+            "speaker": "operator",
+            "text": "Вот, это уже проясняет. До калитки сикнал доходит совсем слабый, паэтому картинка и размывается в такую муть."
+          },
+          {
+            "idx": 42,
+            "speaker": "client",
+            "text": "Так почините! Вы же поддержка или где? Да вы ж... блин, я, между прочим, не за «картинка сыплется» плаху!"
+          },
+          {
+            "idx": 43,
+            "speaker": "operator",
+            "text": "Марин Андреевна, я не оправдываюсь, я к решению веду. Чтобы сигнал во двор дотянуть, есть меш-модуль, он ставится..."
+          },
+          {
+            "idx": 44,
+            "speaker": "client",
+            "text": "Стоп-стоп-стоп! Опять началось! Сейчас чего-нибудь платно впарите Каждый раз так!"
+          },
+          {
+            "idx": 45,
+            "speaker": "operator",
+            "text": "ничеко платного я не предлагаю. по вашему тарифу квант-x меш-модуль ставится без доплаты, это усиление сигнала вашей же сити."
+          },
+          {
+            "idx": 46,
+            "speaker": "client",
+            "text": "Без доплаты, говоришь?.. А чего раньше-то молчали? Я с этой хренью с прошлой недели сижу, между прочим!"
+          },
+          {
+            "idx": 47,
+            "speaker": "operator",
+            "text": "раньше не было повода — мы талько сейчас лоралибовали причину. итак: люнза чистая, дело в сигнале у калитки. ставим меш-модуль?"
+          },
+          {
+            "idx": 48,
+            "speaker": "client",
+            "text": "А он чё из себя представляет? Опять провода тянуть будете, весь двор изрыть?"
+          },
+          {
+            "idx": 49,
+            "speaker": "operator",
+            "text": "нет, ничего тянуть не нумно. мадуль примерна с чашку размером, просто в розетку под козырёк, дальше он сам сеть расширяет."
+          },
+          {
+            "idx": 50,
+            "speaker": "client",
+            "text": "В розетку у калитки, говорите? У миня на веранде рядом позетка есть... Ну, допустим. А когда это будет, интересно?"
+          },
+          {
+            "idx": 51,
+            "speaker": "operator",
+            "text": "Могу поставить на четверг, это через два дня. С десяти до часу, мастер пязвянит минут за тридцат до приезда. Подходит?"
+          },
+          {
+            "idx": 52,
+            "speaker": "client",
+            "text": "Чего? Так долго? Мне сегодня надо, сегодня!"
+          },
+          {
+            "idx": 53,
+            "speaker": "operator",
+            "text": "сегодн слота к сожалению нет в четверг  ближайшее по фашему адрису"
+          },
+          {
+            "idx": 54,
+            "speaker": "client",
+            "text": "Знаете что Отключайте мне всё возьму мэбекьный интернет и вообще без вас обойдусь!"
+          },
+          {
+            "idx": 55,
+            "speaker": "operator",
+            "text": "Давайте не рубить с плеча — в четверг мастер поставит мадуль и проверит картинку при вас. Если что, откатить всегда успеете."
+          },
+          {
+            "idx": 56,
+            "speaker": "client",
+            "text": "уф... ладно. в чыхвюрг, с десяти до часу, меня это устраивает. только пусть не пропадает, а то был тут уже отин умник — не приехал!"
+          },
+          {
+            "idx": 57,
+            "speaker": "operator",
+            "text": "фюжхорую: четверг, с десяти до часу, мастер звонит заранее, меш-модуль, без ноплаты по кфант-x. заявку оформила, всё записала."
+          },
+          {
+            "idx": 58,
+            "speaker": "client",
+            "text": "Запегола она... Смотрите мне! Чтоб картинка как зеркало стала, а то я вам устрою... ну, короче."
+          },
+          {
+            "idx": 59,
+            "speaker": "operator",
+            "text": "Если после установки картинка не сданет чётче — вернёмся к диагностике уже по самой камере, история перед лазами: протирка объектива исключена, причина была в сигнале."
+          },
+          {
+            "idx": 60,
+            "speaker": "client",
+            "text": "Ну-ну, пасмотрим. Всё давайте, пока."
+          }
+        ],
+        "facts": [
+          {
+            "object": {
+              "id": "u2027_00009:svc0",
+              "type": "service",
+              "name": "второй телевизор по договору"
+            },
+            "attribute": "service_state",
+            "value": "работает нормально",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2025-11-20T17:00:00",
+            "valid_to": "2026-06-06T00:00:00",
+            "source": {
+              "turn_idx": 7,
+              "span": null,
+              "quote": "ещё на прошлой неделе второй работал нормально, всё чётко было"
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00009:client",
+              "type": "client",
+              "name": "Марин Андреевна"
+            },
+            "attribute": "action",
+            "value": "протирка камеры объектива — не помогло",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-06-09T00:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 34,
+              "span": [
+                25,
+                64
+              ],
+              "quote": "Протирка камеры объектива — не помогло"
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00009:client",
+              "type": "client",
+              "name": "Марин Андреевна"
+            },
+            "attribute": "tariff",
+            "value": "тариф Квант-X, скорость по линии до квартиры в норме",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-06-09T17:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 18,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00009:client",
+              "type": "client",
+              "name": "Марин Андреевна"
+            },
+            "attribute": "agreement",
+            "value": "выезд мастера в четверг, интервал с двенадцати до четырнадцати, подтверждение в СМС",
+            "polarity": 1,
+            "speaker": "client",
+            "valid_from": "2026-06-09T17:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 25,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          },
+          {
+            "object": {
+              "id": "u2027_00009:client",
+              "type": "client",
+              "name": "Марин Андреевна"
+            },
+            "attribute": "agreement",
+            "value": "никаких дополнительных услуг (статический IP, подписки) не подключать",
+            "polarity": 1,
+            "speaker": "operator",
+            "valid_from": "2026-06-09T17:00:00",
+            "valid_to": null,
+            "source": {
+              "turn_idx": 28,
+              "span": null,
+              "quote": null
+            },
+            "confirmed": true
+          }
+        ],
+        "noise_level": 0.25
+      }
+    }
+  ]
+}
