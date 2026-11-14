@@ -1,0 +1,10 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue",
+  "slots": {"1": 1, "0": 1},
+  "min_free_mib": 10000,
+  "jobs": [
+    {"name": "R2f_lora_v2_fast", "args": ["--data", "v2", "--method", "lora"]},
+    {"name": "R1f_lora_v1_fast", "args": ["--data", "v1", "--method", "lora"]}
+  ]
+}
