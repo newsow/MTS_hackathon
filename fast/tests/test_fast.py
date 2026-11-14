@@ -144,6 +144,14 @@ class TokenBudgetAndFallback(unittest.TestCase):
             torch.testing.assert_close(got[name], ref[name], rtol=1e-4, atol=1e-6, msg=name)
 
 
+class DataV3(unittest.TestCase):
+    def test_empty_names_become_placeholder(self):
+        from fast.data_v3 import fix_target
+        fixed = json.loads(fix_target('[{"t":1,"o":"ticket","on":"","a":"ticket_status","v":"x","p":1,"from":"now","to":null},'
+                                      '{"t":2,"o":"client","on":"Анна","a":"tariff","v":"y","p":1,"from":"far","to":null}]'))
+        self.assertEqual([f["on"] for f in fixed], ["-", "Анна"])
+
+
 class Batching(unittest.TestCase):
     def test_token_budget(self):
         batches = make_batches([100, 90, 80, 10, 10, 10], max_batch=4, token_budget=200)

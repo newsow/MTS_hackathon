@@ -273,7 +273,8 @@ def load_model(args, device, trainable):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Fast LoRA / full fine-tuning on Emil's SFT data")
-    p.add_argument("--data", choices=["v1", "v2"], default="v2")
+    p.add_argument("--data", choices=["v1", "v2", "v3"], default="v2",
+                   help="v3 = data_v3/train_fit.jsonl (re-grounded turns); dev/val stay the same")
     p.add_argument("--method", choices=["lora", "full"], default="lora")
     p.add_argument("--gpu", default="0", help="Physical index or UUID, set before importing torch")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
@@ -319,6 +320,9 @@ def main(argv=None):
         p.error("Sizes must be positive")
 
     data, manifest, _ = preflight()
+    if args.data == "v3":
+        from fast.data_v3 import load_v3
+        load_v3(ROOT, data, manifest)
     print(f"Data checks passed; oracle: {manifest['oracle']['official']}", flush=True)
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")

@@ -60,6 +60,7 @@
 
 | ID | Модель | Метод | Данные | Формат | Режим | Сравнить с | Вопрос |
 |---|---|---|---|---|---|---|---|
+| R3f | Qwen3-0.6B | LoRA | v3 | JSON | FAST | R2f | помогла ли новая разметка (реплики исправлены, `data_v3/README.md`); запуск: `python -u -m fast.queue fast/jobs_v3.json` |
 | R1f | Qwen3-0.6B | LoRA | v1 | JSON | FAST | R1 | то же для v1; R2f против R1f — помогла ли очистка данных в режиме FAST |
 | R2f | Qwen3-0.6B | LoRA | v2 | JSON | FAST | R2 | не испортил ли режим FAST качество |
 | R4 | Qwen3-0.6B | LoRA | v2 | LINES | FAST | R2f | строки лучше или хуже JSON |
