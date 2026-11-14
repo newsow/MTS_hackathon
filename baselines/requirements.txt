@@ -1,0 +1,10 @@
+# Install the appropriate torch wheel separately; see README.
+torch==2.7.1
+transformers==4.57.1
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+numpy==2.5.4
+peft==0.17.1
+accelerate==1.10.1
+safetensors==0.6.2
+psutil==7.1.0

@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-11-14T07:07:01.452305+00:00",
+  "unit_tests": {
+    "run": 10,
+    "failures": 0,
+    "errors": 0,
+    "output": "test_bad_lines_keep_valid_prefix_but_report_error (test_core.CoreTests.test_bad_lines_keep_valid_prefix_but_report_error) ... ok\ntest_completion_only_mask_and_eos (test_core.CoreTests.test_completion_only_mask_and_eos) ... ok\ntest_dates_preserve_time_and_null (test_core.CoreTests.test_dates_preserve_time_and_null) ... ok\ntest_exact_metric_wrong_object_and_temporal_recall_denominator (test_core.CoreTests.test_exact_metric_wrong_object_and_temporal_recall_denominator) ... ok\ntest_input_allowlist_no_gold_leak (test_core.CoreTests.test_input_allowlist_no_gold_leak) ... ok\ntest_invalid_source_not_repaired (test_core.CoreTests.test_invalid_source_not_repaired) ... ok\ntest_overlapping_windows_dedup_preserves_multiplicity (test_core.CoreTests.test_overlapping_windows_dedup_preserves_multiplicity) ... ok\ntest_roundtrip_unicode_escaping_dates_and_identity (test_core.CoreTests.test_roundtrip_unicode_escaping_dates_and_identity) ... ok\ntest_split_account_disjoint_and_order_stable (test_core.CoreTests.test_split_account_disjoint_and_order_stable) ... ok\ntest_window_coverage_indices_and_no_gold (test_core.CoreTests.test_window_coverage_indices_and_no_gold) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.018s\n\nOK\n"
+  },
+  "same_source_as_ml_smoke": true,
+  "saved_merged_cli_generations_match_in_memory_merge": true,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "psutil": "7.1.0"
+    },
+    "code_sha256": {
+      "__init__.py": "ed6f772498434ff87d2ab2e8c3b9957d86136d598a8825520c58b8575e10092e",
+      "check.py": "818a812d2ceb7825b289fcc285e2610e0a77f6646ae5f58748ae25fea2189ced",
+      "codec.py": "64c96fe3f465d2bd02495b1eb881a5367ee5b423d980d84b9e33801e13c5f5c2",
+      "common.py": "9e98f29348ef49bcf9d8c82a15a219cece2900f74e6ac466e7d4b11eea407938",
+      "evaluate.py": "6b5ecad2876c25f9c8f43e6603f99fc85dd8904906b3aa8940c0c50af0002473",
+      "inference.py": "e91e47788d46ffec2843c44f7e420060021e26fbc63ed06d0a73fc7c9c10e6f5",
+      "merge.py": "712f2f18984322d5fc698715f0d96f2deea847970959b5890168e0535dea6dec",
+      "modeling.py": "7c61fba0312697e357cbc15926019456aec2dfbd37e2c9bc8b2ff20f082e75e2",
+      "predict.py": "7309190276994a9498898c4bb4cd0a19065714cd4715818215cb6233058328ad",
+      "prepare.py": "e2f37a4333cfdf0451058c9a5bd1e9aaf0cca13b47dadd43d8afd85a525ec4f4",
+      "prompts.py": "a7cfb7778445568396148bcaa0ec6dc3df7e48c43021228be10151ca8a35edab",
+      "smoke.py": "3569170f5d9182f68ab6fb90ddce1415fd76cec687ddcfa8a1053e36eb4b6319",
+      "token_audit.py": "2b5d75dca1b108c950e63a643a606889bddc1270b001ae7e826ebe724ee89900",
+      "train.py": "7a2e9e629df90e11f8cddb9604bb485d4c37ba371056ebe1a5f9065478c3aa8f"
+    },
+    "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb"
+  },
+  "input_sha256": {
+    "docs\\data\\train.jsonl": "041dacaa1f6974b2c5b915eaa0f58eeafa537b0c6aa77d5282df533677029d6a",
+    "docs\\data\\val.jsonl": "a2cd8a6e3583e0c0db8cc700bef0387775ad44d0639723781cea2543baf7019e",
+    "docs\\data\\baseline_pred.jsonl": "5e77ab38d2b96b9e31a3ed40487a2f5f592988108e9b34e8a172de3e87ca85f8",
+    "docs\\data\\baseline_metrics.json": "595f6b740d865e4326ab9f22bbacff8d05402ba1e62c6ee476b9a4107ee132d8"
+  },
+  "config_sha256": {
+    "baselines\\B0\\config.json": "d245949d9123ec3772d1069b88129b6c7ff7cf277c0c75ca3c56ebac142eceec",
+    "baselines\\B1\\config.json": "9f4b6cf32c74027c308b9ee408ea66019a098c473ecc55ece9e53cd2e22a9f4c",
+    "baselines\\B2\\config.json": "c84b07a59fc1af8ad4ba6f481459fdd63ee08a656538857d023ed0d34605b8cc"
+  }
+}

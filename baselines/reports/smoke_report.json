@@ -1,0 +1,319 @@
+{
+  "kind": "random_tiny_Qwen3_pipeline_smoke_NOT_model_quality",
+  "parameters": 34864,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "psutil": "7.1.0"
+    },
+    "code_sha256": {
+      "__init__.py": "ed6f772498434ff87d2ab2e8c3b9957d86136d598a8825520c58b8575e10092e",
+      "check.py": "818a812d2ceb7825b289fcc285e2610e0a77f6646ae5f58748ae25fea2189ced",
+      "codec.py": "64c96fe3f465d2bd02495b1eb881a5367ee5b423d980d84b9e33801e13c5f5c2",
+      "common.py": "9e98f29348ef49bcf9d8c82a15a219cece2900f74e6ac466e7d4b11eea407938",
+      "evaluate.py": "6b5ecad2876c25f9c8f43e6603f99fc85dd8904906b3aa8940c0c50af0002473",
+      "inference.py": "e91e47788d46ffec2843c44f7e420060021e26fbc63ed06d0a73fc7c9c10e6f5",
+      "merge.py": "712f2f18984322d5fc698715f0d96f2deea847970959b5890168e0535dea6dec",
+      "modeling.py": "7c61fba0312697e357cbc15926019456aec2dfbd37e2c9bc8b2ff20f082e75e2",
+      "predict.py": "7309190276994a9498898c4bb4cd0a19065714cd4715818215cb6233058328ad",
+      "prepare.py": "e2f37a4333cfdf0451058c9a5bd1e9aaf0cca13b47dadd43d8afd85a525ec4f4",
+      "prompts.py": "a7cfb7778445568396148bcaa0ec6dc3df7e48c43021228be10151ca8a35edab",
+      "smoke.py": "3569170f5d9182f68ab6fb90ddce1415fd76cec687ddcfa8a1053e36eb4b6319",
+      "token_audit.py": "2b5d75dca1b108c950e63a643a606889bddc1270b001ae7e826ebe724ee89900",
+      "train.py": "7a2e9e629df90e11f8cddb9604bb485d4c37ba371056ebe1a5f9065478c3aa8f"
+    },
+    "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb"
+  },
+  "runs": {
+    "B0": {
+      "calls": 2,
+      "partial": true,
+      "batch_size": 1,
+      "load_seconds": 0.07383920007850975,
+      "warmup_calls_excluded": 1,
+      "inference_seconds": 0.1303172999760136,
+      "latency_mean_seconds": 0.06475760001922026,
+      "latency_p50_seconds": 0.06475760001922026,
+      "latency_p95_seconds": 0.06487433001748286,
+      "calls_per_hour": 55249.763472119535,
+      "generated_tokens_per_second_end_to_end": 122.77725216026563,
+      "transcript_seconds_per_wall_second": 460.41469560099614,
+      "process_peak_rss_bytes_sampled": 360321024,
+      "cuda_peak_allocated_bytes": null,
+      "cuda_peak_reserved_bytes": null,
+      "windows": 2,
+      "calls_with_parser_issues": 2,
+      "windows_hitting_token_limit": 2,
+      "model": {
+        "checkpoint": "baselines\\artifacts\\smoke-final\\tiny-base",
+        "base": "baselines\\artifacts\\smoke-final\\tiny-base",
+        "requested_revision": null,
+        "resolved_revision": null,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "adapter_loaded": false,
+        "parameters": 34864,
+        "trainable_parameters": 34864,
+        "hardware": "CPU"
+      }
+    },
+    "B1": {
+      "train": {
+        "baseline": "B1",
+        "method": "lora",
+        "training_seconds_this_invocation_including_dev": 0.6203483999706805,
+        "resumed_from": "baselines\\artifacts\\smoke-final\\B1\\checkpoint-1",
+        "trainer_metrics": {
+          "train_runtime": 0.1861,
+          "train_samples_per_second": 10.746,
+          "train_steps_per_second": 10.746,
+          "total_flos": 58290624.0,
+          "train_loss": 3.3408360481262207,
+          "epoch": 1.0
+        },
+        "best_checkpoint": "baselines\\artifacts\\smoke-final\\B1\\checkpoint-1",
+        "best_metric": 0.0,
+        "selection_metric": "diagnostic_exact.temporal_f1",
+        "eval_save_steps": 1,
+        "effective_batch_size": 1,
+        "parameters": 36912,
+        "trainable_parameters": 2048,
+        "log_history": [
+          {
+            "epoch": 0.5,
+            "grad_norm": 0.11844539642333984,
+            "learning_rate": 0.0001,
+            "loss": 6.6819,
+            "step": 1
+          },
+          {
+            "epoch": 0.5,
+            "eval_fact_f1_derived_from_rounded_pr": 0.0,
+            "eval_fact_precision": 0.0,
+            "eval_fact_recall": 0.0,
+            "eval_n_calls": 1,
+            "eval_n_gold_facts": 1,
+            "eval_n_grounded": 0,
+            "eval_n_pred_facts": 0,
+            "eval_n_state": 1,
+            "eval_n_temporal": 0,
+            "eval_runtime": 0.10563409992028028,
+            "eval_selection_score": 0.0,
+            "eval_state_accuracy": 0.0,
+            "step": 1
+          },
+          {
+            "loss": 6.6817,
+            "grad_norm": 0.11552704870700836,
+            "learning_rate": 5e-05,
+            "epoch": 1.0,
+            "step": 2
+          },
+          {
+            "eval_selection_score": 0.0,
+            "eval_runtime": 0.04181399999652058,
+            "eval_n_calls": 1,
+            "eval_n_gold_facts": 1,
+            "eval_n_pred_facts": 0,
+            "eval_fact_precision": 0.0,
+            "eval_fact_recall": 0.0,
+            "eval_n_temporal": 0,
+            "eval_state_accuracy": 0.0,
+            "eval_n_state": 1,
+            "eval_n_grounded": 0,
+            "eval_fact_f1_derived_from_rounded_pr": 0.0,
+            "epoch": 1.0,
+            "step": 2
+          },
+          {
+            "train_runtime": 0.1861,
+            "train_samples_per_second": 10.746,
+            "train_steps_per_second": 10.746,
+            "total_flos": 58290624.0,
+            "train_loss": 3.3408360481262207,
+            "epoch": 1.0,
+            "step": 2
+          }
+        ],
+        "final": "baselines\\artifacts\\smoke-final\\B1\\final",
+        "base_model": {
+          "checkpoint": "baselines\\artifacts\\smoke-final\\tiny-base",
+          "base": "baselines\\artifacts\\smoke-final\\tiny-base",
+          "requested_revision": null,
+          "resolved_revision": null,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "adapter_loaded": false,
+          "parameters": 34864,
+          "trainable_parameters": 34864,
+          "hardware": "CPU"
+        }
+      },
+      "predict": {
+        "calls": 2,
+        "partial": true,
+        "batch_size": 1,
+        "load_seconds": 0.051891200011596084,
+        "warmup_calls_excluded": 0,
+        "inference_seconds": 0.07291920005809516,
+        "latency_mean_seconds": 0.03640504996292293,
+        "latency_p50_seconds": 0.03640504996292293,
+        "latency_p95_seconds": 0.038195464923046527,
+        "calls_per_hour": 98739.42657439628,
+        "generated_tokens_per_second_end_to_end": 219.42094794310285,
+        "transcript_seconds_per_wall_second": 822.8285547866357,
+        "process_peak_rss_bytes_sampled": 330301440,
+        "cuda_peak_allocated_bytes": null,
+        "cuda_peak_reserved_bytes": null,
+        "windows": 2,
+        "calls_with_parser_issues": 2,
+        "windows_hitting_token_limit": 2,
+        "model": {
+          "checkpoint": "baselines\\artifacts\\smoke-final\\B1\\final",
+          "base": "baselines\\artifacts\\smoke-final\\tiny-base",
+          "requested_revision": null,
+          "resolved_revision": null,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "adapter_loaded": true,
+          "parameters": 34864,
+          "trainable_parameters": 0,
+          "hardware": "CPU"
+        }
+      }
+    },
+    "B2": {
+      "train": {
+        "baseline": "B2",
+        "method": "full",
+        "training_seconds_this_invocation_including_dev": 0.7557494000066072,
+        "resumed_from": null,
+        "trainer_metrics": {
+          "train_runtime": 0.4435,
+          "train_samples_per_second": 6.764,
+          "train_steps_per_second": 6.764,
+          "total_flos": 71695008.0,
+          "train_loss": 6.68082316716512,
+          "epoch": 1.5
+        },
+        "best_checkpoint": "baselines\\artifacts\\smoke-final\\B2\\checkpoint-2",
+        "best_metric": 0.0,
+        "selection_metric": "diagnostic_exact.temporal_f1",
+        "eval_save_steps": 2,
+        "effective_batch_size": 1,
+        "parameters": 34864,
+        "trainable_parameters": 34864,
+        "log_history": [
+          {
+            "loss": 6.6813,
+            "grad_norm": 1.6265645027160645,
+            "learning_rate": 1.5000000000000002e-05,
+            "epoch": 1.0,
+            "step": 2
+          },
+          {
+            "eval_selection_score": 0.0,
+            "eval_runtime": 0.039233499905094504,
+            "eval_n_calls": 1,
+            "eval_n_gold_facts": 1,
+            "eval_n_pred_facts": 0,
+            "eval_fact_precision": 0.0,
+            "eval_fact_recall": 0.0,
+            "eval_n_temporal": 0,
+            "eval_state_accuracy": 0.0,
+            "eval_n_state": 1,
+            "eval_n_grounded": 0,
+            "eval_fact_f1_derived_from_rounded_pr": 0.0,
+            "epoch": 1.0,
+            "step": 2
+          },
+          {
+            "eval_selection_score": 0.0,
+            "eval_runtime": 0.048131799907423556,
+            "eval_n_calls": 1,
+            "eval_n_gold_facts": 1,
+            "eval_n_pred_facts": 0,
+            "eval_fact_precision": 0.0,
+            "eval_fact_recall": 0.0,
+            "eval_n_temporal": 0,
+            "eval_state_accuracy": 0.0,
+            "eval_n_state": 1,
+            "eval_n_grounded": 0,
+            "eval_fact_f1_derived_from_rounded_pr": 0.0,
+            "epoch": 1.5,
+            "step": 3
+          },
+          {
+            "train_runtime": 0.4435,
+            "train_samples_per_second": 6.764,
+            "train_steps_per_second": 6.764,
+            "total_flos": 71695008.0,
+            "train_loss": 6.68082316716512,
+            "epoch": 1.5,
+            "step": 3
+          }
+        ],
+        "final": "baselines\\artifacts\\smoke-final\\B2\\final",
+        "base_model": {
+          "checkpoint": "baselines\\artifacts\\smoke-final\\tiny-base",
+          "base": "baselines\\artifacts\\smoke-final\\tiny-base",
+          "requested_revision": null,
+          "resolved_revision": null,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "adapter_loaded": false,
+          "parameters": 34864,
+          "trainable_parameters": 34864,
+          "hardware": "CPU"
+        }
+      },
+      "predict": {
+        "calls": 2,
+        "partial": true,
+        "batch_size": 1,
+        "load_seconds": 0.04455350001808256,
+        "warmup_calls_excluded": 0,
+        "inference_seconds": 0.10147779993712902,
+        "latency_mean_seconds": 0.050668900017626584,
+        "latency_p50_seconds": 0.050668900017626584,
+        "latency_p95_seconds": 0.05375374003779143,
+        "calls_per_hour": 70951.47908666515,
+        "generated_tokens_per_second_end_to_end": 157.66995352592255,
+        "transcript_seconds_per_wall_second": 591.2623257222097,
+        "process_peak_rss_bytes_sampled": 340488192,
+        "cuda_peak_allocated_bytes": null,
+        "cuda_peak_reserved_bytes": null,
+        "windows": 2,
+        "calls_with_parser_issues": 2,
+        "windows_hitting_token_limit": 2,
+        "model": {
+          "checkpoint": "baselines\\artifacts\\smoke-final\\B2\\final",
+          "base": "baselines\\artifacts\\smoke-final\\B2\\final",
+          "requested_revision": null,
+          "resolved_revision": null,
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "adapter_loaded": false,
+          "parameters": 34864,
+          "trainable_parameters": 34864,
+          "hardware": "CPU"
+        }
+      }
+    }
+  },
+  "assertions": [
+    "collator preserves EOS and masks padding",
+    "B1 LoRA updated; base unchanged; merge logits equivalent within tolerance",
+    "B1 resumed optimizer, scheduler and RNG state after simulated interruption at checkpoint-1",
+    "B2 final step evaluated and saved even outside the regular save interval; tied output weights preserved",
+    "B2 all parameters trainable; full checkpoint weights changed",
+    "B0/B1/B2 inference; generation evaluation; checkpoint selection and save/reload completed"
+  ]
+}

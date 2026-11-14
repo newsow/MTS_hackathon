@@ -1,0 +1,6 @@
+{
+  "baseline": "B0", "method": "none", "model_name": "Qwen/Qwen3-0.6B", "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "prompt_mode": "fewshot", "seed": 42, "dtype": "float32", "attention": "sdpa",
+  "max_length": 4096, "max_new_tokens": 768, "overlap_turns": 2,
+  "warmup_calls": 3, "cpu_threads": 4, "merge_adapter_for_inference": true
+}

@@ -1,0 +1,247 @@
+{
+  "kind": "codec_roundtrip_not_model_quality",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "psutil": "7.1.0"
+    },
+    "code_sha256": {
+      "__init__.py": "ed6f772498434ff87d2ab2e8c3b9957d86136d598a8825520c58b8575e10092e",
+      "check.py": "818a812d2ceb7825b289fcc285e2610e0a77f6646ae5f58748ae25fea2189ced",
+      "codec.py": "64c96fe3f465d2bd02495b1eb881a5367ee5b423d980d84b9e33801e13c5f5c2",
+      "common.py": "9e98f29348ef49bcf9d8c82a15a219cece2900f74e6ac466e7d4b11eea407938",
+      "evaluate.py": "6b5ecad2876c25f9c8f43e6603f99fc85dd8904906b3aa8940c0c50af0002473",
+      "inference.py": "e91e47788d46ffec2843c44f7e420060021e26fbc63ed06d0a73fc7c9c10e6f5",
+      "modeling.py": "c16f5838123a47bd030c7f3c3b18ddea7477e7122903582ec76a7be517619f91",
+      "predict.py": "7309190276994a9498898c4bb4cd0a19065714cd4715818215cb6233058328ad",
+      "prepare.py": "e2f37a4333cfdf0451058c9a5bd1e9aaf0cca13b47dadd43d8afd85a525ec4f4",
+      "prompts.py": "a7cfb7778445568396148bcaa0ec6dc3df7e48c43021228be10151ca8a35edab"
+    },
+    "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb"
+  },
+  "splits": {
+    "C:\\Users\\gigachaDick\\MTS_hachathon\\docs\\data\\train.jsonl": {
+      "calls": 3926,
+      "facts": 18475,
+      "failures": [],
+      "median_compact_characters": 413.0,
+      "median_original_facts_characters": 1576.0,
+      "roundtrip_metrics": {
+        "official": {
+          "n_calls": 3926,
+          "n_gold_facts": 18475,
+          "n_pred_facts": 18475,
+          "fact_precision": 1.0,
+          "fact_recall": 1.0,
+          "temporal_recall": 1.0,
+          "n_temporal": 18475,
+          "state_accuracy": 0.915,
+          "n_state": 6061,
+          "grounding_turn": 1.0,
+          "grounding_span": null,
+          "n_grounded": 18475,
+          "fact_f1_derived_from_rounded_pr": 1.0
+        },
+        "diagnostic_exact": {
+          "fact_precision": 1.0,
+          "fact_recall": 1.0,
+          "fact_f1": 1.0,
+          "temporal_precision": 1.0,
+          "temporal_recall": 1.0,
+          "temporal_f1": 1.0,
+          "grounded_precision": 1.0,
+          "grounded_recall": 1.0,
+          "grounded_f1": 1.0
+        },
+        "by_attribute": {
+          "service_state": {
+            "n_calls": 3926,
+            "n_gold_facts": 4400,
+            "n_pred_facts": 4400,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 4400,
+            "state_accuracy": 0.8419,
+            "n_state": 2961,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 4400
+          },
+          "tariff": {
+            "n_calls": 3926,
+            "n_gold_facts": 1839,
+            "n_pred_facts": 1839,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 1839,
+            "state_accuracy": 1.0,
+            "n_state": 1284,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 1839
+          },
+          "ticket_status": {
+            "n_calls": 3926,
+            "n_gold_facts": 3483,
+            "n_pred_facts": 3483,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 3483,
+            "state_accuracy": 0.9741,
+            "n_state": 1816,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 3483
+          },
+          "action": {
+            "n_calls": 3926,
+            "n_gold_facts": 3732,
+            "n_pred_facts": 3732,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 3732,
+            "state_accuracy": null,
+            "n_state": 0,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 3732
+          },
+          "agreement": {
+            "n_calls": 3926,
+            "n_gold_facts": 5021,
+            "n_pred_facts": 5021,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 5021,
+            "state_accuracy": null,
+            "n_state": 0,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 5021
+          }
+        },
+        "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb"
+      }
+    },
+    "C:\\Users\\gigachaDick\\MTS_hachathon\\docs\\data\\val.jsonl": {
+      "calls": 383,
+      "facts": 1845,
+      "failures": [],
+      "median_compact_characters": 421,
+      "median_original_facts_characters": 1604,
+      "roundtrip_metrics": {
+        "official": {
+          "n_calls": 383,
+          "n_gold_facts": 1845,
+          "n_pred_facts": 1845,
+          "fact_precision": 1.0,
+          "fact_recall": 1.0,
+          "temporal_recall": 1.0,
+          "n_temporal": 1845,
+          "state_accuracy": 0.8957,
+          "n_state": 623,
+          "grounding_turn": 1.0,
+          "grounding_span": null,
+          "n_grounded": 1845,
+          "fact_f1_derived_from_rounded_pr": 1.0
+        },
+        "diagnostic_exact": {
+          "fact_precision": 1.0,
+          "fact_recall": 1.0,
+          "fact_f1": 1.0,
+          "temporal_precision": 1.0,
+          "temporal_recall": 1.0,
+          "temporal_f1": 1.0,
+          "grounded_precision": 1.0,
+          "grounded_recall": 1.0,
+          "grounded_f1": 1.0
+        },
+        "by_attribute": {
+          "service_state": {
+            "n_calls": 383,
+            "n_gold_facts": 453,
+            "n_pred_facts": 453,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 453,
+            "state_accuracy": 0.8123,
+            "n_state": 309,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 453
+          },
+          "tariff": {
+            "n_calls": 383,
+            "n_gold_facts": 146,
+            "n_pred_facts": 146,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 146,
+            "state_accuracy": 1.0,
+            "n_state": 106,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 146
+          },
+          "ticket_status": {
+            "n_calls": 383,
+            "n_gold_facts": 400,
+            "n_pred_facts": 400,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 400,
+            "state_accuracy": 0.9663,
+            "n_state": 208,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 400
+          },
+          "action": {
+            "n_calls": 383,
+            "n_gold_facts": 368,
+            "n_pred_facts": 368,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 368,
+            "state_accuracy": null,
+            "n_state": 0,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 368
+          },
+          "agreement": {
+            "n_calls": 383,
+            "n_gold_facts": 478,
+            "n_pred_facts": 478,
+            "fact_precision": 1.0,
+            "fact_recall": 1.0,
+            "temporal_recall": 1.0,
+            "n_temporal": 478,
+            "state_accuracy": null,
+            "n_state": 0,
+            "grounding_turn": 1.0,
+            "grounding_span": null,
+            "n_grounded": 478
+          }
+        },
+        "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb"
+      }
+    }
+  }
+}

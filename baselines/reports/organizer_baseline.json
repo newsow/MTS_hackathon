@@ -1,0 +1,110 @@
+{
+  "official": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 2097,
+    "fact_precision": 0.2189,
+    "fact_recall": 0.2488,
+    "temporal_recall": 0.4205,
+    "n_temporal": 459,
+    "state_accuracy": 0.3194,
+    "n_state": 623,
+    "grounding_turn": 0.6906,
+    "grounding_span": null,
+    "n_grounded": 459,
+    "fact_f1_derived_from_rounded_pr": 0.23289424844986104
+  },
+  "diagnostic_exact": {
+    "fact_precision": 0.10681926561754888,
+    "fact_recall": 0.12140921409214092,
+    "fact_f1": 0.11364789446981229,
+    "temporal_precision": 0.039103481163567,
+    "temporal_recall": 0.044444444444444446,
+    "temporal_f1": 0.04160324708269914,
+    "grounded_precision": 0.02479732951835956,
+    "grounded_recall": 0.028184281842818428,
+    "grounded_f1": 0.026382546930492135
+  },
+  "by_attribute": {
+    "service_state": {
+      "n_calls": 383,
+      "n_gold_facts": 453,
+      "n_pred_facts": 749,
+      "fact_precision": 0.0521,
+      "fact_recall": 0.0861,
+      "temporal_recall": 0.1795,
+      "n_temporal": 39,
+      "state_accuracy": 0.0485,
+      "n_state": 309,
+      "grounding_turn": 0.6923,
+      "grounding_span": null,
+      "n_grounded": 39
+    },
+    "tariff": {
+      "n_calls": 383,
+      "n_gold_facts": 146,
+      "n_pred_facts": 196,
+      "fact_precision": 0.3571,
+      "fact_recall": 0.4795,
+      "temporal_recall": 0.2429,
+      "n_temporal": 70,
+      "state_accuracy": 0.3491,
+      "n_state": 106,
+      "grounding_turn": 0.6571,
+      "grounding_span": null,
+      "n_grounded": 70
+    },
+    "ticket_status": {
+      "n_calls": 383,
+      "n_gold_facts": 400,
+      "n_pred_facts": 495,
+      "fact_precision": 0.6444,
+      "fact_recall": 0.7975,
+      "temporal_recall": 0.4828,
+      "n_temporal": 319,
+      "state_accuracy": 0.7067,
+      "n_state": 208,
+      "grounding_turn": 0.721,
+      "grounding_span": null,
+      "n_grounded": 319
+    },
+    "action": {
+      "n_calls": 383,
+      "n_gold_facts": 368,
+      "n_pred_facts": 422,
+      "fact_precision": 0.0332,
+      "fact_recall": 0.038,
+      "temporal_recall": 0.5,
+      "n_temporal": 14,
+      "state_accuracy": null,
+      "n_state": 0,
+      "grounding_turn": 0.7143,
+      "grounding_span": null,
+      "n_grounded": 14
+    },
+    "agreement": {
+      "n_calls": 383,
+      "n_gold_facts": 478,
+      "n_pred_facts": 235,
+      "fact_precision": 0.0723,
+      "fact_recall": 0.0356,
+      "temporal_recall": 0.4706,
+      "n_temporal": 17,
+      "state_accuracy": null,
+      "n_state": 0,
+      "grounding_turn": 0.2353,
+      "grounding_span": null,
+      "n_grounded": 17
+    }
+  },
+  "official_evaluator_sha256": "9a71a9bbe720bb235d3f190bf9d92f070a26edebab3df1214daba031af1a7afb",
+  "coverage": {
+    "scored_calls": 383,
+    "source_gold_calls": 383,
+    "partial": false
+  },
+  "files": {
+    "gold_sha256": "a2cd8a6e3583e0c0db8cc700bef0387775ad44d0639723781cea2543baf7019e",
+    "pred_sha256": "5e77ab38d2b96b9e31a3ed40487a2f5f592988108e9b34e8a172de3e87ca85f8"
+  }
+}
