@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs/data"))
 import case_metrics as M  # noqa: E402
+if hasattr(M, "load_catalog"):
+    M.load_catalog(str(ROOT / "docs/data/val.jsonl"))
 
 
 def load(path):

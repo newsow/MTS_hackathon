@@ -21,6 +21,8 @@ SYSTEM = (
 SPEC = importlib.util.spec_from_file_location("case_metrics", ROOT / "docs/data/case_metrics.py")
 METRICS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(METRICS)
+if hasattr(METRICS, "load_catalog"):  # v2.1 snaps values to the catalog next to the gold file
+    METRICS.load_catalog(str(ROOT / "docs/data/val.jsonl"))
 
 
 def read_jsonl(path):
@@ -110,8 +112,12 @@ def preflight(root=ROOT):
                 raise ValueError(f"Prompt lost source text: {row['call_id']}")
     oracle = [assemble(without_gold(gv[r["call_id"]]), r["target"]) for r in data["val"]]
     oracle_metrics = score(data["gold_val"], oracle)
-    expected = {"fact_precision": 1.0, "fact_recall": 1.0, "temporal_recall": .9003,
-                "state_accuracy": .8925, "grounding_turn": 1.0}
+    if getattr(METRICS, "VERSION", "1") == "2.1":  # v2.1: object-aware state, recoverable-date temporal
+        expected = {"fact_precision": 1.0, "fact_recall": 1.0, "temporal_recall": .861,
+                    "state_accuracy": 1.0, "grounding_turn": 1.0}
+    else:
+        expected = {"fact_precision": 1.0, "fact_recall": 1.0, "temporal_recall": .9003,
+                    "state_accuracy": .8925, "grounding_turn": 1.0}
     if any(oracle_metrics["official"][k] != v for k, v in expected.items()):
         raise ValueError(f"Oracle changed: {oracle_metrics}")
     manifest = {"files": {k: {"path": v, "sha256": hashlib.sha256((root/v).read_bytes()).hexdigest(),
