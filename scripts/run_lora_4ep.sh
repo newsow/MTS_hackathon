@@ -58,8 +58,7 @@ python -m unittest discover -s fast/tests -t . 2>&1 | tail -3
 
 say "GPUs (the job takes the first one with >= 30 GB free; GPU 1 is checked first)"
 nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv
-free_list=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F', ' '$2 >= 30000 {print $1}' | tr '
-' ' ')
+free_list=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F', ' '$2 >= 30000 {print $1}' | tr '\n' ' ')
 if [ -n "$free_list" ]; then echo "free now: GPU $free_list-> the job starts within 30 s"; else echo "no GPU is free now -> the job waits in the queue and starts when one frees up"; fi
 tmux has-session -t "$SESSION" 2>/dev/null && fail "tmux session $SESSION already exists (tmux attach -t $SESSION)"
 
