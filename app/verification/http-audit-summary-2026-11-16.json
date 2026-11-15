@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-11-15T21:37:51.908849+00:00",
+  "platform": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44",
+  "protocol": "8 training-fit calls over real localhost HTTP; warmup excluded; sequential CPU inference; not held-out quality",
+  "backend": {
+    "ready": true,
+    "backend": "transformers",
+    "device": "cpu",
+    "parameters": 596049920,
+    "dtype": "float32",
+    "response_format": "json",
+    "hybrid": true,
+    "error": null
+  },
+  "hybrid_quality": {
+    "n_calls": 8,
+    "n_gold_facts": 40,
+    "n_pred_facts": 40,
+    "fact_precision": 0.55,
+    "fact_recall": 0.55,
+    "temporal_recall": 0.6818,
+    "n_temporal": 22,
+    "state_accuracy": 0.2857,
+    "n_state": 14,
+    "grounding_turn": 0.6818,
+    "grounding_span": 1.0,
+    "n_grounded": 22
+  },
+  "model_only_quality": {
+    "n_calls": 8,
+    "n_gold_facts": 40,
+    "n_pred_facts": 39,
+    "fact_precision": 0.5641,
+    "fact_recall": 0.55,
+    "temporal_recall": 0.6818,
+    "n_temporal": 22,
+    "state_accuracy": 0.3571,
+    "n_state": 14,
+    "grounding_turn": 0.6818,
+    "grounding_span": null,
+    "n_grounded": 22
+  },
+  "latency_wall_seconds": {
+    "mean": 86.46573208637483,
+    "median": 54.18225589550002,
+    "p95_interpolated": 235.93897552424943,
+    "min": 39.8097637840001,
+    "max": 325.77193380399876
+  },
+  "serial_calls_per_hour_estimate": 41.63499126340346,
+  "input_tokens": [
+    826,
+    858,
+    984,
+    1013,
+    1100,
+    1251,
+    5209,
+    1317
+  ],
+  "output_tokens": [
+    196,
+    243,
+    320,
+    284,
+    206,
+    207,
+    292,
+    226
+  ],
+  "batch_wall_seconds": 87.88370499500161,
+  "checks": 135,
+  "failed_checks": [],
+  "checker_fix": "Tuple/list comparisons were rechecked at the JSON boundary using saved HTTP responses; no inference result was modified."
+}

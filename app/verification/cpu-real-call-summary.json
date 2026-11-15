@@ -1,0 +1,28 @@
+{
+  "platform": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44",
+  "load_seconds": 10.412457077999989,
+  "rss_after_inference_bytes": 3094925312,
+  "health": {
+    "ready": true,
+    "backend": "transformers",
+    "device": "cpu",
+    "parameters": 596049920,
+    "dtype": "float32",
+    "response_format": "json",
+    "hybrid": true,
+    "error": null
+  },
+  "meta": {
+    "model_facts": 4,
+    "rule_facts": 0,
+    "warnings": [],
+    "backend": "transformers",
+    "seconds": 40.961999,
+    "input_tokens": 880,
+    "output_tokens": 228
+  },
+  "note": "One call, no warmup; not a representative latency benchmark.",
+  "call_id": "u2027_00005:call0000",
+  "facts": 4,
+  "threads": 4
+}

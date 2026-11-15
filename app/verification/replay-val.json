@@ -1,0 +1,52 @@
+{
+  "model": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 1721,
+    "fact_precision": 0.5061,
+    "fact_recall": 0.4721,
+    "temporal_recall": 0.5189,
+    "n_temporal": 871,
+    "state_accuracy": 0.4398,
+    "n_state": 623,
+    "grounding_turn": 0.7715,
+    "grounding_span": null,
+    "n_grounded": 871
+  },
+  "rules": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 183,
+    "fact_precision": 0.7541,
+    "fact_recall": 0.0748,
+    "temporal_recall": 0.3913,
+    "n_temporal": 138,
+    "state_accuracy": 0.1605,
+    "n_state": 623,
+    "grounding_turn": 0.6957,
+    "grounding_span": 0.9877,
+    "n_grounded": 138
+  },
+  "hybrid": {
+    "n_calls": 383,
+    "n_gold_facts": 1845,
+    "n_pred_facts": 1815,
+    "fact_precision": 0.4887,
+    "fact_recall": 0.4808,
+    "temporal_recall": 0.5186,
+    "n_temporal": 887,
+    "state_accuracy": 0.4575,
+    "n_state": 623,
+    "grounding_turn": 0.77,
+    "grounding_span": 0.9724,
+    "n_grounded": 887
+  },
+  "protocol": {
+    "calls": 383,
+    "gold": "docs/data/val.jsonl",
+    "raw": "research/dpo_tabpo/inputs/R3f_lora_v3_fast/val_raw_predictions.jsonl",
+    "metrics": "docs/data/case_metrics.py",
+    "regenerated": false,
+    "note": "Replay measures postprocessing only, not CPU model equivalence or latency."
+  }
+}

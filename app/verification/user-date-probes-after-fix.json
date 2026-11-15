@@ -1,0 +1,422 @@
+[
+  {
+    "input": {
+      "call_id": "date:2026-11-13:False",
+      "started_at": "2026-11-13T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ]
+    },
+    "expected_day": "2026-11-12",
+    "passed": true,
+    "wall_seconds": 1.4418676299992512,
+    "prediction": {
+      "call_id": "date:2026-11-13:False",
+      "started_at": "2026-11-13T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2026-11-13:False:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-11-12T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              0,
+              31
+            ],
+            "quote": "Вчера перестал работать роутер."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 1,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.429538,
+      "input_tokens": 239,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  },
+  {
+    "input": {
+      "call_id": "date:2026-11-13:True",
+      "started_at": "2026-11-13T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ]
+    },
+    "expected_day": "2026-11-12",
+    "passed": true,
+    "wall_seconds": 1.2936146660013037,
+    "prediction": {
+      "call_id": "date:2026-11-13:True",
+      "started_at": "2026-11-13T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2026-11-13:True:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-11-12T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              31,
+              61
+            ],
+            "quote": " Роутер полностью не работает."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 2,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.288678,
+      "input_tokens": 246,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  },
+  {
+    "input": {
+      "call_id": "date:2026-12-01:False",
+      "started_at": "2026-12-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ]
+    },
+    "expected_day": "2026-11-30",
+    "passed": true,
+    "wall_seconds": 1.1555979719996685,
+    "prediction": {
+      "call_id": "date:2026-12-01:False",
+      "started_at": "2026-12-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2026-12-01:False:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-11-30T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              0,
+              31
+            ],
+            "quote": "Вчера перестал работать роутер."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 1,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.149323,
+      "input_tokens": 240,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  },
+  {
+    "input": {
+      "call_id": "date:2026-12-01:True",
+      "started_at": "2026-12-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ]
+    },
+    "expected_day": "2026-11-30",
+    "passed": true,
+    "wall_seconds": 1.2152970610004559,
+    "prediction": {
+      "call_id": "date:2026-12-01:True",
+      "started_at": "2026-12-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2026-12-01:True:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2026-11-30T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              31,
+              61
+            ],
+            "quote": " Роутер полностью не работает."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 2,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.209379,
+      "input_tokens": 247,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  },
+  {
+    "input": {
+      "call_id": "date:2028-03-01:False",
+      "started_at": "2028-03-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ]
+    },
+    "expected_day": "2028-02-29",
+    "passed": true,
+    "wall_seconds": 1.1724230210002133,
+    "prediction": {
+      "call_id": "date:2028-03-01:False",
+      "started_at": "2028-03-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2028-03-01:False:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2028-02-29T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              0,
+              31
+            ],
+            "quote": "Вчера перестал работать роутер."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 1,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.166628,
+      "input_tokens": 239,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  },
+  {
+    "input": {
+      "call_id": "date:2028-03-01:True",
+      "started_at": "2028-03-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ]
+    },
+    "expected_day": "2028-02-29",
+    "passed": true,
+    "wall_seconds": 1.2926842429988028,
+    "prediction": {
+      "call_id": "date:2028-03-01:True",
+      "started_at": "2028-03-01T12:00:00+03:00",
+      "turns": [
+        {
+          "idx": 0,
+          "speaker": "operator",
+          "text": "Здравствуйте, что случилось?"
+        },
+        {
+          "idx": 1,
+          "speaker": "client",
+          "text": "Вчера перестал работать роутер. Роутер полностью не работает."
+        }
+      ],
+      "facts": [
+        {
+          "object": {
+            "id": "date:2028-03-01:True:pred:1e845ee963342385",
+            "type": "device",
+            "name": "роутер"
+          },
+          "attribute": "service_state",
+          "value": "полностью не работает",
+          "polarity": 1,
+          "speaker": "client",
+          "valid_from": "2028-02-29T00:00:00+03:00",
+          "valid_to": null,
+          "source": {
+            "turn_idx": 1,
+            "span": [
+              31,
+              61
+            ],
+            "quote": " Роутер полностью не работает."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "model_facts": 0,
+      "rule_facts": 2,
+      "warnings": [],
+      "backend": "transformers",
+      "seconds": 1.286789,
+      "input_tokens": 246,
+      "output_tokens": 2,
+      "raw_model_output": "[]"
+    }
+  }
+]

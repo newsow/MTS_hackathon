@@ -1,0 +1,59 @@
+{
+  "platform": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44",
+  "load_seconds": 13.60761900600005,
+  "rss_after_inference_bytes": 2997747712,
+  "health": {
+    "ready": true,
+    "backend": "transformers",
+    "device": "cpu",
+    "parameters": 596049920,
+    "dtype": "float32",
+    "response_format": "json",
+    "hybrid": true,
+    "error": null
+  },
+  "meta": {
+    "model_facts": 0,
+    "rule_facts": 1,
+    "warnings": [],
+    "backend": "transformers",
+    "seconds": 1.257722,
+    "input_tokens": 224,
+    "output_tokens": 2
+  },
+  "prediction": {
+    "call_id": "cpu-smoke:1",
+    "started_at": "2026-11-15T12:00:00",
+    "turns": [
+      {
+        "idx": 0,
+        "speaker": "client",
+        "text": "У меня домашний интернет со вчера не работает."
+      }
+    ],
+    "facts": [
+      {
+        "object": {
+          "id": "cpu-smoke:1:pred:69bb76eed3996146",
+          "type": "service",
+          "name": "домашний интернет"
+        },
+        "attribute": "service_state",
+        "value": "полностью не работает",
+        "polarity": 1,
+        "speaker": "client",
+        "valid_from": "2026-11-14T00:00:00",
+        "valid_to": null,
+        "source": {
+          "turn_idx": 0,
+          "span": [
+            0,
+            46
+          ],
+          "quote": "У меня домашний интернет со вчера не работает."
+        }
+      }
+    ]
+  },
+  "note": "One synthetic call, no warmup; not a representative latency benchmark."
+}
