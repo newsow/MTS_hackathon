@@ -28,7 +28,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training.data import (MODEL, REVISION, ROOT, SYSTEM, encode, index, preflight, score,
+from fast.data import encode, system_for
+from training.data import (MODEL, REVISION, ROOT, index, preflight, score,
                            without_gold, write_json, write_jsonl)
 
 KEY_METRICS = ("fact_precision", "fact_recall", "temporal_recall", "state_accuracy",
@@ -140,7 +141,7 @@ def evaluate(model, tokenizer, rows, gold, calls, folder, name, args, device):
         model, tokenizer, rows, calls, folder, name, device=device,
         max_new_tokens=args.max_new_tokens, max_batch=args.gen_batch,
         token_budget=args.gen_token_budget, fp16=args.gen_precision == "fp16",
-        salvage_json=not args.no_salvage, min_new_tokens=args.gen_min_new_tokens)
+        salvage_json=not args.no_salvage, min_new_tokens=args.gen_min_new_tokens, fmt=args.format)
     metrics = score(gold, predictions)
     metrics["generation"] = summarize(records)
     write_json(Path(folder) / f"{name}_metrics.json", metrics)
@@ -160,21 +161,27 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
     params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=.01, foreach=False)
     per_epoch = math.ceil(len(examples) / args.effective_batch)
-    total_steps = per_epoch * args.epochs if args.max_steps is None else args.max_steps
-    warmup = max(1, math.ceil(.05 * per_epoch * args.epochs))
+    if args.steps:  # fixed optimizer budget, as in the night baselines (N01/N06: 300 steps, warmup 15)
+        total_steps = sched_steps = args.steps
+        n_epochs = math.ceil(args.steps / per_epoch)
+        warmup = args.warmup_steps if args.warmup_steps is not None else max(1, math.ceil(.05 * args.steps))
+    else:
+        total_steps = per_epoch * args.epochs if args.max_steps is None else args.max_steps
+        sched_steps, n_epochs = per_epoch * args.epochs, args.epochs
+        warmup = max(1, math.ceil(.05 * sched_steps))
     def factor(step):
         if step < warmup:
             return (step + 1) / warmup
-        return .5 * (1 + math.cos(math.pi * (step - warmup) / max(1, per_epoch * args.epochs - warmup)))
+        return .5 * (1 + math.cos(math.pi * min(1.0, (step - warmup) / max(1, sched_steps - warmup))))
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, factor)
     fp16 = args.precision == "fp16" and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=fp16)
     eval_points = {math.ceil(per_epoch * k / args.evals_per_epoch) for k in range(1, args.evals_per_epoch + 1)}
     global_step, best, skipped, fallbacks = 0, -math.inf, 0, 0
-    bar = tqdm(total=min(len(examples) * args.epochs, total_steps * args.effective_batch),
+    bar = tqdm(total=min(len(examples) * n_epochs, total_steps * args.effective_batch),
                desc="training", unit="call", dynamic_ncols=True, mininterval=1)
     started = time.perf_counter()
-    for epoch in range(args.epochs):
+    for epoch in range(n_epochs):
         order = list(range(len(examples)))
         random.Random(args.seed + epoch).shuffle(order)  # identical to Emil's order
         for offset in range(0, len(order), args.effective_batch):
@@ -202,7 +209,10 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
             log = {"step": global_step, "epoch": epoch + (offset + len(window)) / len(order),
                    "weighted_loss": step_loss, "grad_norm": float(grad_norm) if finite else None,
                    "lr": scheduler.get_last_lr()[0], "skipped_steps": skipped, "oom_fallback_steps": fallbacks,
-                   "seconds": time.perf_counter() - started}
+                   "seconds": time.perf_counter() - started,
+                   "batch_ids": [examples[i]["call_id"] for i in window],
+                   "tokens": sum(len(examples[i]["input_ids"]) for i in window),
+                   "answer_tokens": sum(len(examples[i]["input_ids"]) - examples[i]["response_start"] for i in window)}
             if device.type == "cuda":
                 log["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
             with (out / "training_log.jsonl").open("a", encoding="utf-8") as stream:
@@ -214,10 +224,13 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
             if global_step == 1 or global_step % 10 == 0:
                 tqdm.write(json.dumps(log))
             epoch_step = offset // args.effective_batch + 1
-            if epoch_step in eval_points and not args.no_dev_eval:
+            due = global_step in args.eval_steps if args.eval_steps else epoch_step in eval_points
+            if due and not args.no_dev_eval:
                 folder = out / f"dev_step_{global_step:06d}"
                 metrics = evaluate(model, tokenizer, dev_rows, gold_dev, calls, folder, "dev", args, device)
                 tqdm.write(metric_line(f"dev step {global_step} (epoch {log['epoch']:.2f})", metrics))
+                if args.save_eval_checkpoints:
+                    model.save_pretrained(folder / "model", safe_serialization=True)
                 quality = quality_of(metrics)
                 if quality > best:
                     best = quality
@@ -257,7 +270,9 @@ def load_model(args, device, trainable):
         return base.to(device)
     if args.eval_only:
         return PeftModel.from_pretrained(base, args.eval_only).to(device)
-    if args.method == "lora":
+    if args.method == "lora" and args.init_adapter:
+        model = PeftModel.from_pretrained(base, args.init_adapter, is_trainable=True)
+    elif args.method == "lora":
         model = get_peft_model(base, LoraConfig(
             task_type="CAUSAL_LM", r=args.lora_r, lora_alpha=args.lora_alpha,
             lora_dropout=args.lora_dropout, bias="none",
@@ -273,9 +288,16 @@ def load_model(args, device, trainable):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Fast LoRA / full fine-tuning on Emil's SFT data")
-    p.add_argument("--data", choices=["v1", "v2", "v3"], default="v2",
-                   help="v3 = data_v3/train_fit.jsonl (re-grounded turns); dev/val stay the same")
+    p.add_argument("--data", choices=["v1", "v2", "v3", "v4"], default="v2",
+                   help="v3 = data_v3/train_fit.jsonl; v4 = data_v4 + OFFICIAL v2.1 gold (fast/data_official.py)")
     p.add_argument("--method", choices=["lora", "full"], default="lora")
+    p.add_argument("--format", choices=["json", "lines"], default="json")
+    p.add_argument("--init-adapter", help="LoRA only: continue training this saved adapter")
+    p.add_argument("--steps", type=int, help="Fixed optimizer-step budget; cosine schedule ends at it")
+    p.add_argument("--warmup-steps", type=int, help="Warmup steps with --steps (default 5%%)")
+    p.add_argument("--eval-steps", type=lambda s: {int(x) for x in s.split(",") if x},
+                   help="Dev evaluation at these global steps, e.g. 150,300 (replaces --evals-per-epoch)")
+    p.add_argument("--save-eval-checkpoints", action="store_true", help="Also save the model at every dev evaluation")
     p.add_argument("--gpu", default="0", help="Physical index or UUID, set before importing torch")
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--output", type=Path, required=True)
@@ -313,16 +335,29 @@ def main(argv=None):
     p.add_argument("--revision", default=REVISION)
     p.add_argument("--model-path", help="Local model directory instead of the hub id (tests)")
     args = p.parse_args(argv)
+    if args.base_only and args.format == "lines":
+        p.error("B0 uses JSON; the untrained model has not learned the lines format")
+    if args.init_adapter and args.method != "lora":
+        p.error("--init-adapter needs --method lora")
     if args.lr is None:
         args.lr = 1e-4 if args.method == "lora" else 2e-5
     if min(args.epochs, args.effective_batch, args.microbatch, args.evals_per_epoch,
            args.gen_batch, args.max_new_tokens) < 1:
         p.error("Sizes must be positive")
 
-    data, manifest, _ = preflight()
+    if args.data == "v4":
+        from fast.data_official import load_official
+        data, manifest = load_official(ROOT)
+    else:
+        data, manifest, _ = preflight()
     if args.data == "v3":
         from fast.data_v3 import load_v3
         load_v3(ROOT, data, manifest)
+    if args.format == "lines":
+        from fast.lines import to_lines
+        for row in data[args.data]:
+            row["target"] = to_lines(row["target"])
+    system = system_for(args.format)
     print(f"Data checks passed; oracle: {manifest['oracle']['official']}", flush=True)
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -358,16 +393,22 @@ def main(argv=None):
     calls = {r["call_id"]: without_gold(r) for r in data["gold_train"] + data["gold_val"]}
     training = not (args.base_only or args.eval_only)
 
-    config = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}
-    config.update({"system_prompt": SYSTEM, "data_files": manifest["files"],
+    config = {k: (str(v) if isinstance(v, Path) else sorted(v) if isinstance(v, set) else v)
+              for k, v in vars(args).items()}
+    config.update(_provenance(device))
+    config.update({"system_prompt": system, "data_files": manifest["files"],
                    "packages": {d: importlib.metadata.version(d) for d in
                                 ("torch", "transformers", "peft") if _has(d)}})
     write_json(out / "run_config.json", config)
 
     examples = []
     if training:
-        examples = [encode(tokenizer, r) for r in tqdm(rows, desc="tokenize train", unit="call",
-                                                         dynamic_ncols=True, mininterval=1)]
+        examples = [encode(tokenizer, r, system) for r in tqdm(rows, desc="tokenize train", unit="call",
+                                                                 dynamic_ncols=True, mininterval=1)]
+        if examples:
+            sample = tokenizer.decode(examples[0]["input_ids"], skip_special_tokens=False)
+            print("Encoded training example (including EOS):\n" + sample, flush=True)
+            (out / "encoded_example.txt").write_text(sample, encoding="utf-8")
         too_long = [e["call_id"] for e in examples if len(e["input_ids"]) > args.max_seq_length]
         if too_long:
             raise ValueError(f"No truncation allowed; raise --max-seq-length. IDs: {too_long[:10]}")
@@ -412,6 +453,29 @@ def main(argv=None):
     print(metric_line("VAL", val_metrics), flush=True)
     print(f"Generation: {json.dumps(val_metrics['generation'], ensure_ascii=False)}", flush=True)
     print(f"Saved to {out}", flush=True)
+
+
+def _provenance(device):
+    """Where and from which code this run came: git commit, dirty flag, host, GPU."""
+    import platform
+    import subprocess
+    info = {"host": platform.node(), "python": platform.python_version(), "device": str(device)}
+    try:
+        info["git_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                            text=True, timeout=20).stdout.strip()
+        info["git_branch"] = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT,
+                                            capture_output=True, text=True, timeout=20).stdout.strip()
+        info["git_dirty"] = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                                                capture_output=True, text=True, timeout=20).stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        info["git_commit"] = None
+    try:
+        import torch
+        if device.type == "cuda":
+            info["gpu"] = torch.cuda.get_device_name()
+    except Exception:  # noqa: BLE001 - provenance must never stop a run
+        pass
+    return info
 
 
 def _has(dist):

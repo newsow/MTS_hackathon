@@ -9,8 +9,10 @@ import time
 from pathlib import Path
 
 from fast.salvage import salvage
+from fast.data import prefix_ids, system_for
+from fast.lines import from_lines
 from src.rules.assemble import assemble
-from training.data import prefix_ids, write_jsonl
+from training.data import write_jsonl
 
 
 def make_batches(lengths, max_batch, token_budget):
@@ -49,18 +51,23 @@ def _load_journal(raw_path, expected_ids):
 
 
 def generate(model, tokenizer, rows, calls, out_dir, name, *, device, max_new_tokens=1024,
-             max_batch=16, token_budget=40000, fp16=True, salvage_json=True, min_new_tokens=0):
+             max_batch=16, token_budget=40000, fp16=True, salvage_json=True, min_new_tokens=0,
+             fmt="json"):
     """Generate answers for rows, assemble official facts, return predictions in row order."""
     import torch
     from tqdm import tqdm
+
+    system = system_for(fmt)
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     raw_path = out_dir / f"{name}_raw_predictions.jsonl"
     order = [row["call_id"] for row in rows]
     done = _load_journal(raw_path, order)
+    if any(record.get("format", "json") != fmt for record in done.values()):
+        raise ValueError("Prediction journal uses another response format; use a new output folder")
     todo = [row for row in rows if row["call_id"] not in done]
-    prefixes = [prefix_ids(tokenizer, row["prompt"]) for row in todo]
+    prefixes = [prefix_ids(tokenizer, row["prompt"], system) for row in todo]
     batches = make_batches([len(p) for p in prefixes], max_batch, token_budget)
 
     eos = tokenizer.eos_token_id
@@ -102,12 +109,18 @@ def generate(model, tokenizer, rows, calls, out_dir, name, *, device, max_new_to
                 hit_limit = eos not in tokens and len(tokens) >= max_new_tokens
                 text = tokenizer.decode(tokens, skip_special_tokens=True).strip()
                 parse_error = None
-                try:
-                    if not isinstance(json.loads(text), list):
-                        raise ValueError("Expected a JSON array")
-                except (ValueError, TypeError) as exc:
-                    parse_error = str(exc)
-                fixed, status = salvage(text) if salvage_json else (text, "off")
+                bad = 0
+                if fmt == "lines":
+                    fixed, bad = from_lines(text, drop_last=hit_limit)
+                    parse_error = f"{bad} bad lines" if bad else None
+                    status = "lines"
+                else:
+                    try:
+                        if not isinstance(json.loads(text), list):
+                            raise ValueError("Expected a JSON array")
+                    except (ValueError, TypeError) as exc:
+                        parse_error = str(exc)
+                    fixed, status = salvage(text) if salvage_json else (text, "off")
                 prediction = assemble(calls[row["call_id"]], fixed)
                 try:
                     n_parsed = len(json.loads(fixed))
@@ -118,7 +131,8 @@ def generate(model, tokenizer, rows, calls, out_dir, name, *, device, max_new_to
                           "generation_seconds": elapsed / len(batch), "batch_size": len(batch),
                           "batch_seconds": elapsed, "parse_error": parse_error,
                           "salvage": status, "discarded_facts": max(0, n_parsed - len(prediction["facts"])),
-                          "hit_token_limit": hit_limit, "prediction": prediction}
+                          "hit_token_limit": hit_limit, "prediction": prediction,
+                          "format": fmt, "bad_lines": bad}
                 journal.write(json.dumps(record, ensure_ascii=False) + "\n")
                 done[row["call_id"]] = record
                 parse_errors += parse_error is not None
