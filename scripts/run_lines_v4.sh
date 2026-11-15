@@ -55,7 +55,8 @@ tmux new-session -d -s "$SESSION" -c "$ROOT" \
 echo "Started tmux session '$SESSION'."
 cat <<EOF
 
-Watch (Ctrl+C in these only closes the view):
+Live view of everything (read-only):  bash scripts/watch_lines_v4.sh
+Or single commands (Ctrl+C in these only closes the view):
   cat $LOGS/queue_status.json
   tail -f $LOGS/N06L_full_lines_v4.log
   tail -f $LOGS/N01L_lora_R4init_lines_v4.log

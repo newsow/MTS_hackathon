@@ -77,6 +77,16 @@ cd /srv/mlteam/git/MTS_hachathon_lines_v4 && bash scripts/run_lines_v4.sh
 
 ## 5. Как следить
 
+**Всё на одном экране** (только чтение, отдельная tmux-сессия `watch_lines_v4`):
+
+```bash
+cd /srv/mlteam/git/MTS_hachathon_lines_v4 && bash scripts/watch_lines_v4.sh
+```
+
+Четыре панели: лог N01L, лог N06L, метрики и состояние очереди (раз в 30 с), видеокарты (раз в 5 с). Ctrl+C в панели закрывает только её; выйти, оставив экран, — `Ctrl+B`, затем `D`; вернуться — та же команда.
+
+Отдельные команды:
+
 ```bash
 cat /srv/mlteam/logs/queue_lines_v4/queue_status.json
 ```
