@@ -11,7 +11,8 @@
 #   bash scripts/run_v5_cont.sh            both jobs
 #   bash scripts/run_v5_cont.sh ft         only FT_converter_V4_3ep_plusV5
 #   bash scripts/run_v5_cont.sh lora       only LoRA_converter_V4_3ep_plusV5
-# Needs the V5 training file at data_v5/train_fit.jsonl in this folder (same row format as data_v4).
+# V5 = V5 Cleaned (data_v5/train_fit.jsonl in the repo, 4 237 rows = 3 732 official (30 with corrected answers)
+# + 316 state synthetic + 189 ASR-noisy copies; see data_v5/SOURCE_README.md).
 # tmux session "v5_cont", logs in /srv/mlteam/logs/queue_v5_cont/. The 3ep runs are only read.
 set -euo pipefail
 
@@ -39,8 +40,10 @@ echo "branch: $(git rev-parse --abbrev-ref HEAD)  commit: $(git rev-parse --shor
 grep -q '"v5"' fast/train.py || fail "fast/train.py has no --data v5: run git pull first"
 
 say "V5 data"
-[ -s data_v5/train_fit.jsonl ] || fail "data_v5/train_fit.jsonl not found: put the V5 training file there (same row format as data_v4/train_fit.jsonl)"
-echo "rows $(wc -l < data_v5/train_fit.jsonl)  sha256 $(sha256sum data_v5/train_fit.jsonl | cut -c1-16)…"
+V5_SHA="b07f94a8ae9e1cdee98d28ed078c644d6a06d42ecae522b7595399e86afe15df"  # V5 Cleaned, data_v5/SOURCE_README.md
+[ -s data_v5/train_fit.jsonl ] || fail "data_v5/train_fit.jsonl not found: run git pull (it is in the repo)"
+echo "$V5_SHA  data_v5/train_fit.jsonl" | sha256sum -c --quiet || fail "data_v5/train_fit.jsonl checksum mismatch (expected V5 Cleaned b07f94a8…)"
+echo "V5 Cleaned: $(wc -l < data_v5/train_fit.jsonl) rows, sha256 b07f94a8… OK"
 # shellcheck disable=SC1091
 source .venv/bin/activate
 python - <<'EOF' || fail "V5 failed the checks above (nothing was started)"
