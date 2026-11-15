@@ -260,6 +260,8 @@ def load_model(args, device, trainable):
     from peft import LoraConfig, PeftModel, get_peft_model
     source = args.model_path or args.model
     revision = None if args.model_path else args.revision
+    if args.init_model and not args.eval_only:  # continue full fine-tuning from saved full weights
+        source, revision = args.init_model, None
     fp16_base = args.precision == "fp16" and device.type == "cuda"
     if args.method == "lora":
         # Frozen base can live in fp16; the adapter stays fp32 (PEFT autocast_adapter_dtype).
@@ -300,6 +302,8 @@ def main(argv=None):
     p.add_argument("--method", choices=["lora", "full"], default="lora")
     p.add_argument("--format", choices=["json", "lines"], default="json")
     p.add_argument("--init-adapter", help="LoRA only: continue training this saved adapter")
+    p.add_argument("--init-model", help="Full only: continue training these saved full weights "
+                                        "(e.g. model_best of a finished --method full run)")
     p.add_argument("--steps", type=int, help="Fixed optimizer-step budget; cosine schedule ends at it")
     p.add_argument("--warmup-steps", type=int, help="Warmup steps with --steps (default 5%%)")
     p.add_argument("--eval-steps", type=lambda s: {int(x) for x in s.split(",") if x},
@@ -346,6 +350,10 @@ def main(argv=None):
         p.error("B0 uses JSON; the untrained model has not learned the lines format")
     if args.init_adapter and args.method != "lora":
         p.error("--init-adapter needs --method lora")
+    if args.init_model and args.method != "full":
+        p.error("--init-model needs --method full")
+    if args.init_model and not (Path(args.init_model) / "model.safetensors").exists() and             not list(Path(args.init_model).glob("model-*.safetensors")):
+        p.error(f"--init-model: no model.safetensors in {args.init_model}")
     if args.lr is None:
         args.lr = 1e-4 if args.method == "lora" else 2e-5
     if min(args.epochs, args.effective_batch, args.microbatch, args.evals_per_epoch,

@@ -1,0 +1,9 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_ft_4ep",
+  "slots": {"1": 1},
+  "min_free_mib": 26000,
+  "jobs": [
+    {"name": "FT_converter_V4_4ep", "gpu": "1", "args": ["--data", "v4", "--format", "lines", "--method", "full", "--init-model", "/srv/mlteam/artifacts/FT_converter_V4_3ep/model_best", "--lr", "1e-5", "--steps", "253", "--warmup-steps", "13", "--eval-steps", "127,253", "--seed", "45", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]}
+  ]
+}
