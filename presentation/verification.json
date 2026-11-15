@@ -1,0 +1,77 @@
+{
+  "slides": 13,
+  "speech_seconds": 420,
+  "timing_seconds": [
+    10,
+    20,
+    25,
+    25,
+    50,
+    25,
+    30,
+    30,
+    50,
+    40,
+    40,
+    60,
+    15
+  ],
+  "speech_word_count": 823,
+  "language_pilot_budget": {
+    "gpu_hours": 38,
+    "vm_hour_rub": 298.1064,
+    "compute_rub": 11328.0432,
+    "expert_rub": 8000,
+    "engineering_rub": 16000,
+    "total_rub": 35328.0432,
+    "display_rub": 36000
+  },
+  "nightly_series_leader": "N02",
+  "selected_model": {
+    "base_model": "Qwen/Qwen3-0.6B",
+    "method": "full",
+    "dataset": "V4",
+    "epochs": 3,
+    "metrics": {
+      "fact_precision": 0.6342,
+      "fact_recall": 0.6033,
+      "fact_f1": 0.6183,
+      "temporal_recall": 0.5201,
+      "state_accuracy": 0.5907,
+      "grounding_turn": 0.8194
+    },
+    "source": "data/final_model_report.json; сообщение команды 16.11.2026",
+    "checkpoint": "FT_converter_V4_3ep",
+    "response_format": "lines",
+    "steps": 759
+  },
+  "partial_training_decision": {
+    "label": "Partial: 3 эпохи V4 → 1 эпоха V5",
+    "schedule": "3_epochs_v4_then_1_epoch_v5",
+    "performance_status": "excluded_after_comparison",
+    "decision": "Выбрано Full FT V4 3 эпохи; +1 V4 и +1 V5 не включены",
+    "v4_focus": "Переходы состояний",
+    "v5_focus": "Шумная речь",
+    "metrics_source": null
+  },
+  "metrics_source": "data/metrics_comparison.csv",
+  "metrics_protocol": "Gold 2.1; 383 calls; per supplied report",
+  "final_metrics_source": "data/final_model_report.json; team message, not locally rescored",
+  "layout_text_boxes": 181,
+  "overflow": [],
+  "out_of_bounds": [],
+  "notes_embedded": true,
+  "pdf_method": "Vector rendering of the same PowerPoint objects; Liberation Sans as Arial-compatible font",
+  "powerpoint_native_render_verified": false,
+  "files": {
+    "MTS_hackathon_editable.pptx": "2ebe9f9dba1c1e0f50fad05c92de682ac52005d2884b8c8cc59dcaa3165639a4",
+    "metrics_comparison.csv": "8ac7a89aa5eba83584d70a7e21ea281b0ce2eaf32cf29d56a63ecc7c148b65d9",
+    "final_model_report.json": "1205c647ebe29b90e481d037c8968b1e142c53de6c512064cd4eb5b79b26009b",
+    "deck_config.json": "2b3eb09ddc5769206d95306bfb9aa2e3c599e1f509feabfecadbbe75cd9c3163",
+    "speaker_notes.md": "10fe984a150600e93f5c90b3a7e1b2db777920197d1ca28963325cae15b84b23",
+    "defense_slides.py": "c803f07adbf45afe851badc7f5a5da47c90db7709b2f13acccd5509ed228a194",
+    "language_pilot_budget.json": "e2777af0a5809c5f9a663b6af32745c9bf243df79134a8defc11978e2dfa777f",
+    "CompactFactExtraction_Умственно_усталые.pptx": "42fa807f34cb03ce1fe90110ff9de28bb060b002aac52f428e1ef3baa92115d4",
+    "CompactFactExtraction_Умственно_усталые.pdf": "4355236054d07381f48d6c3ac368daa54daff787ecf1617f2a9b5abac11995df"
+  }
+}

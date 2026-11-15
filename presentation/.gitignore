@@ -1,0 +1,28 @@
+# Local experiment inputs and historical copies; keep only presentation materials.
+/models/
+/source_extracts/
+/archive_before_*/
+/assets/
+
+# Do not publish archives, model weights, checkpoints or Python caches.
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.h5
+*.pkl
+*.pickle
+__pycache__/
+*.py[cod]

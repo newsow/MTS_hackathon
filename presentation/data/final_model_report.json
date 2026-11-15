@@ -1,0 +1,79 @@
+{
+  "experiment_id": "FT_converter_V4_3ep",
+  "model": "Qwen/Qwen3-0.6B",
+  "training_method": "full",
+  "response_format": "lines",
+  "dataset": "V4",
+  "n_train": 4048,
+  "epochs": 3,
+  "steps": 759,
+  "optimizer": "AdamW",
+  "learning_rate": 2e-05,
+  "scheduler": "cosine",
+  "selection": "max temporal+state on dev; epoch 3",
+  "train_seconds": 5280,
+  "train_peak_gpu_gb": 30.5,
+  "hardware": "V100",
+  "val_calls": 383,
+  "metrics_version": "2.1",
+  "metrics": {
+    "fact_precision": 0.6342,
+    "fact_recall": 0.6033,
+    "fact_f1": 0.6183,
+    "temporal_recall": 0.5201,
+    "state_accuracy": 0.5907,
+    "grounding_turn": 0.8194
+  },
+  "generation": {
+    "seconds_per_call": 1.55,
+    "mode": "batch_time_divided_by_calls",
+    "max_batch": 16,
+    "output_tokens_mean": 151,
+    "parse_errors": 0,
+    "truncations": 0
+  },
+  "dev_by_epoch": {
+    "epoch": [
+      1,
+      2,
+      3
+    ],
+    "state_accuracy": [
+      0.4915,
+      0.5768,
+      0.5973
+    ],
+    "fact_f1": [
+      0.5447,
+      0.6064,
+      0.6188
+    ]
+  },
+  "bootstrap": {
+    "resampling_unit": "account",
+    "n_samples": 2000,
+    "confidence": 0.95,
+    "state_vs_glm_reported_delta_pp": 5.66,
+    "state_vs_glm_ci_pp": [
+      1.04,
+      10.14
+    ],
+    "temporal_vs_glm_reported_delta_pp": 4.96,
+    "temporal_vs_glm_ci_pp": [
+      -0.42,
+      10.14
+    ],
+    "grounding_vs_glm_reported_delta_pp": 3.59,
+    "grounding_vs_glm_ci_pp": [
+      0.63,
+      6.4
+    ],
+    "fact_f1_vs_n02_reported_delta_pp": 2.58,
+    "fact_f1_vs_n02_ci_pp": [
+      0.97,
+      4.13
+    ]
+  },
+  "source": "Сообщение команды: FT_converter_V4_3ep — лучшая модель на 15.11; получено 16.11.2026",
+  "verification_scope": "Числа перенесены из сообщения команды; архив финального прогона локально не предоставлен и не пересчитан. Бутстреп-дельты сохранены как сообщены; небольшое отличие от разности округлённых метрик не исправлялось."
+}

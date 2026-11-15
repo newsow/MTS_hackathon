@@ -1,0 +1,118 @@
+{
+  "team": "Умственно усталые",
+  "case": "CompactFactExtraction",
+  "date_label": "13–16 ноября 2026",
+  "candidate_id": "N02",
+  "candidate_status": "Лучший подтверждённый результат ночной серии",
+  "final_training_status": "Выбрано полное дообучение на V4 за 3 эпохи",
+  "final_model": {
+    "base_model": "Qwen/Qwen3-0.6B",
+    "method": "full",
+    "dataset": "V4",
+    "epochs": 3,
+    "metrics": {
+      "fact_precision": 0.6342,
+      "fact_recall": 0.6033,
+      "fact_f1": 0.6183,
+      "temporal_recall": 0.5201,
+      "state_accuracy": 0.5907,
+      "grounding_turn": 0.8194
+    },
+    "source": "data/final_model_report.json; сообщение команды 16.11.2026",
+    "checkpoint": "FT_converter_V4_3ep",
+    "response_format": "lines",
+    "steps": 759
+  },
+  "architecture_status": "FastAPI + Docker-конфигурация · реализованный пайплайн извлечения",
+  "members": [
+    {
+      "name": "Надежда\nВоскан",
+      "role": "DS",
+      "work": "Подготовка данных\nПроверка разметки\nОценка моделей",
+      "initials": "НВ",
+      "photo": "images/Nadya.jpg",
+      "photo_crop_px": [
+        110,
+        20,
+        440
+      ]
+    },
+    {
+      "name": "Даниил\nЖечев",
+      "role": "Капитан · MLOps",
+      "work": "Обучение на сервере\nОрганизация команды\nВыбор итоговой модели",
+      "initials": "ДЖ",
+      "photo": "images/Daniil_2.jpg",
+      "photo_crop_px": [
+        570,
+        150,
+        1420
+      ]
+    },
+    {
+      "name": "Эмиль\nМарданов",
+      "role": "ML Engineer",
+      "work": "Эксперименты\nна Kaggle\nУскорение инференса\nПовышение качества\nметрик",
+      "initials": "ЭМ",
+      "photo": "images/Emil_2.jpg",
+      "photo_crop_px": [
+        50,
+        0,
+        1990
+      ]
+    },
+    {
+      "name": "Егор\nШкиль",
+      "role": "ML Engineer",
+      "work": "Эксперименты\nна Kaggle\nНаписание API\nдля модели",
+      "initials": "ЕШ",
+      "photo": "images/Egor_2\\.jpg",
+      "photo_crop_px": [
+        85,
+        250,
+        340
+      ]
+    }
+  ],
+  "data_versions": [
+    [
+      "V1",
+      "3 732",
+      "Короткий JSON; разделили звонки по клиентам;\nснизили вес спорной разметки",
+      "Без утечек между выборками"
+    ],
+    [
+      "V2",
+      "3 732",
+      "Исправили источники 16 фактов,\nговорящих и две даты",
+      "Более точные примеры"
+    ],
+    [
+      "V3",
+      "3 732",
+      "Взяли официальный Gold 2.1;\nобновили веса и проверили сборку JSON",
+      "Учли правки организаторов"
+    ],
+    [
+      "V4",
+      "4 048",
+      "Добавили 316 диалогов\nсо сменой состояния",
+      "Учить историю объекта"
+    ],
+    [
+      "V5",
+      "4 237",
+      "Добавили 189 ASR-вариантов; исправили 41 факт;\nвернули 4 пропущенных состояния",
+      "Разбирать шумную речь"
+    ]
+  ],
+  "partial_training": {
+    "label": "Partial: 3 эпохи V4 → 1 эпоха V5",
+    "schedule": "3_epochs_v4_then_1_epoch_v5",
+    "performance_status": "excluded_after_comparison",
+    "decision": "Выбрано Full FT V4 3 эпохи; +1 V4 и +1 V5 не включены",
+    "v4_focus": "Переходы состояний",
+    "v5_focus": "Шумная речь",
+    "metrics_source": null
+  }
+}
