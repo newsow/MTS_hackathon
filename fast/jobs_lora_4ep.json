@@ -1,0 +1,9 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_lora_4ep",
+  "slots": {"0": 1},
+  "min_free_mib": 26000,
+  "jobs": [
+    {"name": "LoRA_converter_V4_4ep", "gpu": "0", "args": ["--data", "v4", "--format", "lines", "--method", "lora", "--init-adapter", "/srv/mlteam/artifacts/LoRA_converter_V4_3ep/model_best", "--lr", "5e-5", "--steps", "253", "--warmup-steps", "13", "--eval-steps", "127,253", "--seed", "45", "--save-eval-checkpoints"]}
+  ]
+}

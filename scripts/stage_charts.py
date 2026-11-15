@@ -37,8 +37,12 @@ RUNS = {
     "LoRA_converter_V4_3ep": ("LoRA_converter_V4_3ep", "#e07b24", "LoRA с нуля, 3 прохода V4, строки"),
     "N01_lora_converter_V4": ("N01_lora_converter_V4", "#1f9e8a", "R4 + 300 шагов V4 (доучивание), строки"),
     "N06_FT_converter_V4": ("N06_FT_converter_V4 (короткий)", "#8a94a3", "все веса, 300 шагов V4, остановлен на шаге 215"),
+    "FT_converter_V4_4ep": ("FT_converter_V4_4ep", "#132a8c", "FT_converter_V4_3ep + 1 проход V4 (lr 1e-5)"),
+    "LoRA_converter_V4_4ep": ("LoRA_converter_V4_4ep", "#9c4a0c", "LoRA_converter_V4_3ep + 1 проход V4 (lr 5e-5)"),
 }
-LOG_DIRS = ["queue_full_v4", "queue_lines_v4", "queue_lines_v4_n06"]
+LOG_DIRS = ["queue_full_v4", "queue_lines_v4", "queue_lines_v4_n06", "queue_ft_4ep", "queue_lora_4ep"]
+# continuation runs: drawn from the parent's selected version on, epochs shifted by the parent's epoch
+CONT = {"FT_converter_V4_4ep": "FT_converter_V4_3ep", "LoRA_converter_V4_4ep": "LoRA_converter_V4_3ep"}
 
 # (key in metrics["official"] or "fact_f1" in metrics["additional"], title, GLM-5.3 on val, task threshold)
 METRICS = [
@@ -169,8 +173,10 @@ def draw(data):
         for name, d in data.items():
             label, colour, _ = RUNS[name]
             pts = [(ep, p[key]) for ep, p in d["dev"].values() if p.get(key) is not None and not math.isnan(ep)]
+            start = d.get("parent_point")
             if pts:
-                xs, ys = zip(*pts)
+                line = ([(start[0], start[1][key])] if start and start[1].get(key) is not None else []) + pts
+                xs, ys = zip(*line)
                 ax.plot(xs, ys, "-o", color=colour, lw=2.2 if big else 1.8, ms=7 if big else 5, label=label, zorder=3)
                 for x, y in pts:
                     ax.annotate(f"{y:.2f}", (x, y), textcoords="offset points", xytext=(0, 8), ha="center",
@@ -207,7 +213,7 @@ def draw(data):
         pad = max(2.0, (hi - lo) * 0.18)
         ax.set_ylim(lo - pad, hi + pad)
         ax.set_title(title, fontsize=fs + 2, loc="left", fontweight="bold")
-        ax.set_xlabel("эпоха (проход по V4 в этом прогоне)", fontsize=fs)
+        ax.set_xlabel("эпоха (проходов по V4; 4ep продолжает 3ep)", fontsize=fs)
         ax.set_ylabel("%", fontsize=fs)
         ax.grid(alpha=.25)
         ax.spines[["top", "right"]].set_visible(False)
@@ -250,7 +256,7 @@ def draw(data):
         ax.axvline(e, color="#ccc", lw=1)
     ax.set_ylim(0, None)
     ax.set_title("Loss при обучении (ниже — модель лучше запомнила обучающие звонки)", loc="left", fontweight="bold")
-    ax.set_xlabel("эпоха (проход по V4 в этом прогоне)")
+    ax.set_xlabel("эпоха (проходов по V4; 4ep продолжает 3ep)")
     ax.set_ylabel("взвешенный loss")
     ax.grid(alpha=.25)
     ax.spines[["top", "right"]].set_visible(False)
@@ -284,7 +290,8 @@ def summary(data):
                          f"F1 {rel('fact_f1', 35.62)}. Требование задачи: {'проходит' if ok else 'НЕ проходит'}.")
         else:
             lines += ["", "Итога на val ещё нет (прогон не закончился)."]
-        lines += ["", f"**Дообучилась ли:** {verdict(d['dev'])}", ""]
+        chain = d["dev"] if not d.get("parent_point") else {0: d["parent_point"], **d["dev"]}
+        lines += ["", f"**Дообучилась ли:** {verdict(chain)}", ""]
     return "\n".join(lines)
 
 
@@ -305,6 +312,16 @@ def main():
             print(f"{name}: nothing found, skipped")
     if not data:
         sys.exit(f"STOP: no metrics found in {TRACES}")
+    for child, parent in CONT.items():
+        if child in data and parent in data and data[parent]["dev"]:
+            pd = data[parent]
+            sel = pd["best"] if pd["best"] in pd["dev"] else list(pd["dev"])[-1]
+            off = pd["dev"][sel][0]
+            d = data[child]
+            d["dev"] = {s: (ep + off, pt) for s, (ep, pt) in d["dev"].items()}
+            d["loss"] = [(ep + off, v) for ep, v in d["loss"]]
+            d["parent_point"] = pd["dev"][sel]
+            print(f"{child}: continues {parent} from its step {sel} (epoch {off:.2f})")
     files = draw(data)
     text = summary(data)
     (OUT / "summary.md").write_text(text, encoding="utf-8")
