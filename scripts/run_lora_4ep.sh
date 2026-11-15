@@ -6,7 +6,9 @@
 #            warmup 13, cosine to 0, seed 45 = the shuffle the 3ep run would have used for its 4th pass,
 #            dev checks at steps 127 (pass 3.5) and 253 (pass 4), adapter saved at each, val on the best one.
 #   Same scheme as FT_converter_V4_4ep, so the two continuations compare directly.
-#   GPU 0, tmux session "lora_4ep", logs in /srv/mlteam/logs/queue_lora_4ep/. LoRA_converter_V4_3ep is only read.
+#   GPU: the first FREE one (>= 30 GB free memory, GPU 1 checked first, it runs cooler); if both are busy the job
+#   waits and starts as soon as one frees up. tmux session "lora_4ep", logs in /srv/mlteam/logs/queue_lora_4ep/.
+#   LoRA_converter_V4_3ep is only read.
 # Run it yourself on the server from /srv/mlteam/git/MTS_hachathon_lines_v4 after `git pull`,
 # once LoRA_converter_V4_3ep has FINISHED (its val is written; until then model_best may still change):
 #   bash scripts/run_lora_4ep.sh
@@ -54,8 +56,11 @@ say "Data and tests"
 echo "$V4_SHA  data_v4/train_fit.jsonl" | sha256sum -c --quiet || fail "data_v4 checksum mismatch"
 python -m unittest discover -s fast/tests -t . 2>&1 | tail -3
 
-say "GPUs (the job waits until GPU 0 has 26 GB free)"
+say "GPUs (the job takes the first one with >= 30 GB free; GPU 1 is checked first)"
 nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv
+free_list=$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | awk -F', ' '$2 >= 30000 {print $1}' | tr '
+' ' ')
+if [ -n "$free_list" ]; then echo "free now: GPU $free_list-> the job starts within 30 s"; else echo "no GPU is free now -> the job waits in the queue and starts when one frees up"; fi
 tmux has-session -t "$SESSION" 2>/dev/null && fail "tmux session $SESSION already exists (tmux attach -t $SESSION)"
 
 say "Start"
