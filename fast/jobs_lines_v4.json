@@ -4,7 +4,7 @@
   "slots": {"0": 1, "1": 1},
   "min_free_mib": 26000,
   "jobs": [
-    {"name": "N06L_full_lines_v4", "gpu": "1", "args": ["--data", "v4", "--format", "lines", "--method", "full", "--lr", "2e-5", "--steps", "300", "--warmup-steps", "15", "--eval-steps", "150,300", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]},
-    {"name": "N01L_lora_R4init_lines_v4", "gpu": "0", "args": ["--data", "v4", "--format", "lines", "--method", "lora", "--lr", "5e-5", "--init-adapter", "/srv/mlteam/artifacts/R4_lora_v3_lines_kaggle/model_best", "--steps", "300", "--warmup-steps", "15", "--eval-steps", "150,300", "--save-eval-checkpoints"]}
+    {"name": "N06_FT_converter_V4", "gpu": "1", "args": ["--data", "v4", "--format", "lines", "--method", "full", "--lr", "2e-5", "--steps", "300", "--warmup-steps", "15", "--eval-steps", "150,300", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]},
+    {"name": "N01_lora_converter_V4", "gpu": "0", "args": ["--data", "v4", "--format", "lines", "--method", "lora", "--lr", "5e-5", "--init-adapter", "/srv/mlteam/artifacts/R4_lora_v3_lines_kaggle/model_best", "--steps", "300", "--warmup-steps", "15", "--eval-steps", "150,300", "--save-eval-checkpoints"]}
   ]
 }

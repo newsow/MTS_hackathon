@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch N01L / N06L (N01 and N06 recipes + lines converter + data V4, official v2.1 gold) on the GPU server.
+# Launch N01_lora_converter_V4 / N06_FT_converter_V4 (N01 and N06 recipes + lines converter + data V4, official v2.1 gold) on the GPU server.
 # Run it yourself on the server from the clone of branch lines-v4-n01-n06:
 #   bash scripts/run_lines_v4.sh
 # It only checks, then starts the queue in a detached tmux session "lines_v4". Nothing else is changed.
@@ -33,7 +33,7 @@ say "Data checksums (official package v2.1 + V4)"
 echo "$V4_SHA  data_v4/train_fit.jsonl" | sha256sum -c --quiet || fail "data_v4 checksum mismatch"
 echo "official package and V4: OK"
 
-say "R4 adapter (start point of N01L)"
+say "R4 adapter (start point of N01_lora_converter_V4)"
 [ -f "$R4/adapter_model.safetensors" ] || fail "R4 adapter not found in $R4 (upload it first, see fast/LINES_V4_RUNS.md)"
 echo "$R4_SHA  $R4/adapter_model.safetensors" | sha256sum -c --quiet || fail "R4 adapter checksum mismatch"
 echo "R4: OK"
@@ -43,7 +43,7 @@ python -m unittest discover -s fast/tests -t . 2>&1 | tail -3
 
 say "Free GPUs (each job waits for 26 GB free on its GPU)"
 nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv
-for d in N06L_full_lines_v4 N01L_lora_R4init_lines_v4; do
+for d in N06_FT_converter_V4 N01_lora_converter_V4; do
   [ ! -e "/srv/mlteam/artifacts/$d" ] || echo "NOTE: /srv/mlteam/artifacts/$d already exists, the queue will SKIP this job"
 done
 
@@ -58,8 +58,8 @@ cat <<EOF
 Live view of everything (read-only):  bash scripts/watch_lines_v4.sh
 Or single commands (Ctrl+C in these only closes the view):
   cat $LOGS/queue_status.json
-  tail -f $LOGS/N06L_full_lines_v4.log
-  tail -f $LOGS/N01L_lora_R4init_lines_v4.log
+  tail -f $LOGS/N06_FT_converter_V4.log
+  tail -f $LOGS/N01_lora_converter_V4.log
   grep -h "\[METRICS\]\|\[BEST\]" $LOGS/*.log
 Do NOT press Ctrl+C inside 'tmux attach -t $SESSION' (that stops the queue). Detach: Ctrl+B, then D.
 EOF
