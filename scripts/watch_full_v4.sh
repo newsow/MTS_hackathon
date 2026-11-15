@@ -22,7 +22,7 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
 fi
 mkdir -p "$LOGS" 2>/dev/null || true
 
-metrics_cmd="watch -n 30 -t 'echo \"== queue (updated \$(date +%H:%M:%S))\"; for s in $LOGS/queue_status.json; do echo \"-- \$s\"; grep -A3 \"running\|finished\" \$s 2>/dev/null | cut -c1-160 || echo \"not started yet\"; done; echo; echo \"== dev/val metrics and best checkpoints\"; grep -h \"\\[METRICS\\]\\|\\[BEST\\]\\|Training done\\|Traceback\\|Error\" $LOGS/*.log $OLD/N01_lora_converter_V4.log ${OLD}_n06/N06_FT_converter_V4.log 2>/dev/null | cut -c1-230 | tail -n 25'"
+metrics_cmd="watch -n 30 -t 'echo \"== queue (updated \$(date +%H:%M:%S))\"; for s in $LOGS/queue_status.json; do echo \"-- \$s\"; grep -A3 \"running\|finished\" \$s 2>/dev/null | cut -c1-160 || echo \"not started yet\"; done; echo; echo \"== dev/val metrics and best checkpoints\"; cat $LOGS/*.log $OLD/N01_lora_converter_V4.log ${OLD}_n06/N06_FT_converter_V4.log 2>/dev/null | tr \"\\r\" \"\\n\" | grep \"\\[METRICS\\]\\|\\[BEST\\]\\|Training done\\|Traceback\\|Error\" | cut -c1-230 | tail -n 25'"
 gpu_cmd="watch -n 5 -t 'nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total,temperature.gpu,clocks.sm --format=csv'"
 
 tmux new-session -d -s "$SESSION" "echo '== FT_converter_V4_3ep (GPU 1; waits while GPU 1 is busy)'; tail -n 40 -F $FT 2>/dev/null"
