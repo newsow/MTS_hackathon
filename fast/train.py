@@ -177,7 +177,7 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
     fp16 = args.precision == "fp16" and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=fp16)
     eval_points = {math.ceil(per_epoch * k / args.evals_per_epoch) for k in range(1, args.evals_per_epoch + 1)}
-    global_step, best, skipped, fallbacks = 0, -math.inf, 0, 0
+    global_step, best, skipped, late_skipped, fallbacks = 0, -math.inf, 0, 0, 0
     bar = tqdm(total=min(len(examples) * n_epochs, total_steps * args.effective_batch),
                desc="training", unit="call", dynamic_ncols=True, mininterval=1)
     started = time.perf_counter()
@@ -204,11 +204,17 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
             scaler.update()
             scheduler.step()
             global_step += 1
-            if global_step > 20 and skipped > 0.02 * global_step:
-                raise FloatingPointError(f"{skipped}/{global_step} steps overflowed in fp16; use --precision fp32")
+            # The first steps of fp16 always skip a few updates while GradScaler searches for its scale
+            # (it starts at 65536 and halves on every overflow), so only overflows after step 20 count.
+            if global_step > 20:
+                late_skipped += not finite
+                if late_skipped >= 5 and late_skipped > 0.02 * (global_step - 20):
+                    raise FloatingPointError(f"{late_skipped} of {global_step - 20} steps after step 20 overflowed "
+                                             f"in fp16; use --precision fp32")
             log = {"step": global_step, "epoch": epoch + (offset + len(window)) / len(order),
                    "weighted_loss": step_loss, "grad_norm": float(grad_norm) if finite else None,
-                   "lr": scheduler.get_last_lr()[0], "skipped_steps": skipped, "oom_fallback_steps": fallbacks,
+                   "lr": scheduler.get_last_lr()[0], "skipped_steps": skipped, "late_skipped_steps": late_skipped,
+                   "oom_fallback_steps": fallbacks,
                    "seconds": time.perf_counter() - started,
                    "batch_ids": [examples[i]["call_id"] for i in window],
                    "tokens": sum(len(examples[i]["input_ids"]) for i in window),
@@ -243,7 +249,8 @@ def train(model, tokenizer, examples, dev_rows, gold_dev, calls, args, out, devi
     model.save_pretrained(out / "model_last", safe_serialization=True)
     if not (out / "model_best").exists():  # no dev evaluation happened
         model.save_pretrained(out / "model_best", safe_serialization=True)
-    return {"steps": global_step, "skipped_steps": skipped, "oom_fallback_steps": fallbacks,
+    return {"steps": global_step, "skipped_steps": skipped, "late_skipped_steps": late_skipped,
+                   "oom_fallback_steps": fallbacks,
             "seconds": time.perf_counter() - started}
 
 

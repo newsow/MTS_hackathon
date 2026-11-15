@@ -1,0 +1,9 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_lines_v4_n06",
+  "slots": {"1": 1},
+  "min_free_mib": 26000,
+  "jobs": [
+    {"name": "N06_FT_converter_V4", "gpu": "1", "args": ["--data", "v4", "--format", "lines", "--method", "full", "--lr", "2e-5", "--steps", "300", "--warmup-steps", "15", "--eval-steps", "150,300", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]}
+  ]
+}
