@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch N01L / N06L (lines format, data V4, official v2.1 gold) + R4 evaluation on the GPU server.
+# Launch N01L / N06L (N01 and N06 recipes + lines converter + data V4, official v2.1 gold) on the GPU server.
 # Run it yourself on the server from the clone of branch lines-v4-n01-n06:
 #   bash scripts/run_lines_v4.sh
 # It only checks, then starts the queue in a detached tmux session "lines_v4". Nothing else is changed.
@@ -43,7 +43,7 @@ python -m unittest discover -s fast/tests -t . 2>&1 | tail -3
 
 say "Free GPUs (each job waits for 26 GB free on its GPU)"
 nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv
-for d in R4_eval_official_lines N06L_full_lines_v4 N01L_lora_R4init_lines_v4; do
+for d in N06L_full_lines_v4 N01L_lora_R4init_lines_v4; do
   [ ! -e "/srv/mlteam/artifacts/$d" ] || echo "NOTE: /srv/mlteam/artifacts/$d already exists, the queue will SKIP this job"
 done
 
