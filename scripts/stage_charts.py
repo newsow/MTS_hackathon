@@ -39,10 +39,13 @@ RUNS = {
     "N06_FT_converter_V4": ("N06_FT_converter_V4 (короткий)", "#8a94a3", "все веса, 300 шагов V4, остановлен на шаге 215"),
     "FT_converter_V4_4ep": ("FT_converter_V4_4ep", "#132a8c", "FT_converter_V4_3ep + 1 проход V4 (lr 1e-5)"),
     "LoRA_converter_V4_4ep": ("LoRA_converter_V4_4ep", "#9c4a0c", "LoRA_converter_V4_3ep + 1 проход V4 (lr 5e-5)"),
+    "FT_converter_V4_3ep_plusV5": ("FT_converter_V4_3ep_plusV5", "#7b3fc4", "FT_converter_V4_3ep + 253 шага V5 (lr 1e-5)"),
+    "LoRA_converter_V4_3ep_plusV5": ("LoRA_converter_V4_3ep_plusV5", "#c2185b", "LoRA_converter_V4_3ep + 253 шага V5 (lr 5e-5)"),
 }
-LOG_DIRS = ["queue_full_v4", "queue_lines_v4", "queue_lines_v4_n06", "queue_ft_4ep", "queue_lora_4ep"]
+LOG_DIRS = ["queue_full_v4", "queue_lines_v4", "queue_lines_v4_n06", "queue_ft_4ep", "queue_lora_4ep", "queue_v5_cont"]
 # continuation runs: drawn from the parent's selected version on, epochs shifted by the parent's epoch
-CONT = {"FT_converter_V4_4ep": "FT_converter_V4_3ep", "LoRA_converter_V4_4ep": "LoRA_converter_V4_3ep"}
+CONT = {"FT_converter_V4_4ep": "FT_converter_V4_3ep", "LoRA_converter_V4_4ep": "LoRA_converter_V4_3ep",
+        "FT_converter_V4_3ep_plusV5": "FT_converter_V4_3ep", "LoRA_converter_V4_3ep_plusV5": "LoRA_converter_V4_3ep"}
 
 # (key in metrics["official"] or "fact_f1" in metrics["additional"], title, GLM-5.3 on val, task threshold)
 METRICS = [
@@ -213,7 +216,7 @@ def draw(data):
         pad = max(2.0, (hi - lo) * 0.18)
         ax.set_ylim(lo - pad, hi + pad)
         ax.set_title(title, fontsize=fs + 2, loc="left", fontweight="bold")
-        ax.set_xlabel("эпоха (проходов по V4; 4ep продолжает 3ep)", fontsize=fs)
+        ax.set_xlabel("эпоха (4ep и plusV5 продолжают 3ep; у plusV5 после 3 — проход по V5)", fontsize=fs)
         ax.set_ylabel("%", fontsize=fs)
         ax.grid(alpha=.25)
         ax.spines[["top", "right"]].set_visible(False)
@@ -256,7 +259,7 @@ def draw(data):
         ax.axvline(e, color="#ccc", lw=1)
     ax.set_ylim(0, None)
     ax.set_title("Loss при обучении (ниже — модель лучше запомнила обучающие звонки)", loc="left", fontweight="bold")
-    ax.set_xlabel("эпоха (проходов по V4; 4ep продолжает 3ep)")
+    ax.set_xlabel("эпоха (4ep и plusV5 продолжают 3ep; у plusV5 после 3 — проход по V5)")
     ax.set_ylabel("взвешенный loss")
     ax.grid(alpha=.25)
     ax.spines[["top", "right"]].set_visible(False)

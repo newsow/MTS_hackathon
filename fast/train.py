@@ -297,8 +297,8 @@ def load_model(args, device, trainable):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Fast LoRA / full fine-tuning on Emil's SFT data")
-    p.add_argument("--data", choices=["v1", "v2", "v3", "v4"], default="v2",
-                   help="v3 = data_v3/train_fit.jsonl; v4 = data_v4 + OFFICIAL v2.1 gold (fast/data_official.py)")
+    p.add_argument("--data", choices=["v1", "v2", "v3", "v4", "v5"], default="v2",
+                   help="v3 = data_v3/train_fit.jsonl; v4 = data_v4, v5 = data_v5/train_fit.jsonl; both with OFFICIAL v2.1 gold (fast/data_official.py)")
     p.add_argument("--method", choices=["lora", "full"], default="lora")
     p.add_argument("--format", choices=["json", "lines"], default="json")
     p.add_argument("--init-adapter", help="LoRA only: continue training this saved adapter")
@@ -360,9 +360,11 @@ def main(argv=None):
            args.gen_batch, args.max_new_tokens) < 1:
         p.error("Sizes must be positive")
 
-    if args.data == "v4":
+    if args.data in ("v4", "v5"):
         from fast.data_official import load_official
-        data, manifest = load_official(ROOT)
+        data, manifest = load_official(ROOT, args.data)
+        if manifest.get("v5_composition"):
+            print(f"V5 composition: {manifest['v5_composition']}", flush=True)
     else:
         data, manifest, _ = preflight()
     if args.data == "v3":
