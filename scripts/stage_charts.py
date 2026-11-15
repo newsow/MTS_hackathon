@@ -162,7 +162,7 @@ def draw(data):
 
     max_ep = max([ep for d in data.values() for ep, _ in d["dev"].values() if not math.isnan(ep)] + [1])
     xmax = math.ceil(max_ep)
-    xval = xmax + 0.7  # where the final val result sits
+    xval = xmax + 1.0  # where the final val result sits
 
     def panel(ax, key, title, glm, thr, big=False):
         fs = 11 if big else 9
@@ -181,17 +181,25 @@ def draw(data):
                         label=None if pts else label)
                 ax.annotate(f"{y:.2f}", (xval, y), textcoords="offset points", xytext=(10, -3), fontsize=fs - 1,
                             color=colour)
-        ax.axhline(glm, color="#222", ls="--", lw=1.4, zorder=2)
-        ax.annotate(f"GLM-5.3 (val) {glm:.2f}", (0.02, glm), xycoords=("axes fraction", "data"), textcoords="offset points",
-                    xytext=(0, 4), fontsize=fs - 1, color="#222")
+        # GLM-5.3 exists only on val, so its line and the task threshold are drawn only in the val zone:
+        # dev points (other calls) must not be compared with them.
+        zone = xmax + 0.35
+        ax.axvspan(zone, xval + 0.9, color="#f1f4f8", zorder=0)
+        ax.hlines(glm, zone, xval + 0.9, color="#222", ls="--", lw=1.6, zorder=2)
+        ax.annotate(f"GLM-5.3 {glm:.2f}", (zone, glm), textcoords="offset points", xytext=(4, 4),
+                    fontsize=fs - 1, color="#222")
         if thr is not None:
-            ax.axhline(thr, color="#b7791f", ls=":", lw=1.4, zorder=2)
-            ax.annotate(f"порог задачи {thr:.2f}", (0.02, thr), xycoords=("axes fraction", "data"),
-                        textcoords="offset points", xytext=(0, -11), fontsize=fs - 1, color="#b7791f")
-        ax.axvline(xmax + 0.35, color="#ccc", lw=1)
+            ax.hlines(thr, zone, xval + 0.9, color="#b7791f", ls=":", lw=1.6, zorder=2)
+            ax.annotate(f"порог {thr:.2f}", (zone, thr), textcoords="offset points", xytext=(4, -11),
+                        fontsize=fs - 1, color="#b7791f")
+        ax.axvline(zone, color="#bbb", lw=1)
+        ax.annotate("dev: 194 звонка, проверка после каждого прохода (тренд)", (0.01, 0.98),
+                    xycoords="axes fraction", va="top", fontsize=fs - 1, color="#666")
+        ax.annotate("val: 383 звонка\nсравнение с GLM", (zone, 1), xycoords=("data", "axes fraction"),
+                    textcoords="offset points", xytext=(4, -4), va="top", fontsize=fs - 1, color="#666")
         ticks = [x / 2 for x in range(0, 2 * xmax + 1)]
         ax.set_xticks(ticks + [xval], [f"{t:g}" for t in ticks] + ["итог\nval"], fontsize=fs)
-        ax.set_xlim(0, xval + 0.45)
+        ax.set_xlim(0, xval + 0.9)
         ys = [glm] + ([thr] if thr else []) + [p[key] for d in data.values() for _, p in d["dev"].values()
                                                  if p.get(key) is not None] + \
              [d["val"][key] for d in data.values() if d["val"] and d["val"].get(key) is not None]
