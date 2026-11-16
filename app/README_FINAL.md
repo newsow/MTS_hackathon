@@ -2,6 +2,8 @@
 
 [Quick Start](../README_QUICKSTART.md).
 
+[Скачать модель с Google Drive, разместить файлы и проверить SHA256](MODEL.md).
+
 ## Происхождение и исправления
 
 Исходник: `feature/fastapi-backend@f67358f78b14681ca381a6962d1d1861b9337935`.
