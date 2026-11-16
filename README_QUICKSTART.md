@@ -5,7 +5,7 @@
 ## 1. Получить код и модель
 
 ```powershell
-git clone --branch fix/backend-final-publication https://github.com/DaniilJechev/MTS_hachathon.git
+git clone --branch main https://github.com/DaniilJechev/MTS_hachathon.git
 cd MTS_hachathon
 docker version
 New-Item -ItemType Directory -Force app/models/full
@@ -13,7 +13,7 @@ New-Item -ItemType Directory -Force app/models/full
 
 В выводе Docker должны быть **Client** и **Server**. Запустите Docker Desktop, если Server недоступен.
 
-**Веса не входят в Git.** Запросите у обучающего участника `SELECTEL_FT_converter_V4_3ep_2026-11-16.zip` или папку `FT_converter_V4_3ep_fp16` с её `SHA256SUMS.txt`. В ZIP папка находится в `SELECTEL_FT_converter_V4_3ep/results/export/`. Скопируйте содержимое `FT_converter_V4_3ep_fp16` в **`app/models/full/`** и сверьте SHA256 с полученным манифестом.
+**Скачать модель: [Google Drive команды](https://drive.google.com/drive/folders/10VepMibtl2xMCwdoWTvz_1Q430lkShRi?usp=sharing). Веса не входят в Git и не скачиваются backend автоматически.** Нужен `SELECTEL_FT_converter_V4_3ep_2026-11-16.zip`; если его нет в папке или доступ закрыт, запросите этот export у обучающего участника. В ZIP папка `FT_converter_V4_3ep_fp16` находится в `SELECTEL_FT_converter_V4_3ep/results/export/`. Скопируйте её содержимое в **`app/models/full/`**. [Точная структура и команды проверки SHA256 всех 9 файлов](app/MODEL.md).
 
 В `app/models/full/` должны лежать `config.json`, `generation_config.json`, `model.safetensors`, `tokenizer.json`, `tokenizer_config.json`, `vocab.json`, `merges.txt`, `special_tokens_map.json`, `added_tokens.json`. Это полный Selectel Qwen3-0.6B FT: отдельная база или LoRA не нужны. Не подменяйте его исходной необученной Qwen.
 
