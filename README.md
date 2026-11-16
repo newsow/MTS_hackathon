@@ -8,6 +8,6 @@
 
 Проверенный checkpoint: **Selectel Qwen3-0.6B Full FT, V4, step 759, fp16 export**, формат `lines`, `HYBRID=false`. Он загружается из `app/models/full/`, подключённой в контейнер как `/models/full`. Отдельный LoRA-адаптер не нужен.
 
-Docker с реальной моделью проверен на CPU. **GPU-инференс не проверен.** Проверка HTTP и JSON не гарантирует полноту извлечённых фактов.
+Docker с реальной моделью проверен на CPU. Проверка HTTP и JSON не гарантирует полноту извлечённых фактов.
 
 [Подробности backend и ограничения](app/README_FINAL.md).
