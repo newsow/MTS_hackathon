@@ -63,3 +63,11 @@ logs/
 
 # local copies of server runs
 runs/
+
+# local model archives pulled from the server
+models_archive/
+
+# big local builds (base model, kits)
+notebooks/server_kit_build/
+notebooks/*.zip
+notebooks/*.zip.sha256
