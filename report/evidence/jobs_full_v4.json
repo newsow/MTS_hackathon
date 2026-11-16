@@ -1,0 +1,10 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_full_v4",
+  "slots": {"0": 1, "1": 1},
+  "min_free_mib": 26000,
+  "jobs": [
+    {"name": "FT_converter_V4_3ep", "gpu": "1", "args": ["--data", "v4", "--format", "lines", "--method", "full", "--lr", "2e-5", "--epochs", "3", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]},
+    {"name": "LoRA_converter_V4_3ep", "gpu": "0", "args": ["--data", "v4", "--format", "lines", "--method", "lora", "--lr", "1e-4", "--epochs", "3", "--save-eval-checkpoints"]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "artifacts": "/srv/mlteam/artifacts",
+  "logs": "/srv/mlteam/logs/queue_v5_cont",
+  "slots": {"1": 1, "0": 1},
+  "min_free_mib": 30000,
+  "jobs": [
+    {"name": "FT_converter_V4_3ep_plusV5", "args": ["--data", "v5", "--format", "lines", "--method", "full", "--init-model", "/srv/mlteam/artifacts/FT_converter_V4_3ep/model_best", "--lr", "1e-5", "--steps", "253", "--warmup-steps", "13", "--eval-steps", "127,253", "--seed", "45", "--microbatch-tokens", "6000", "--save-eval-checkpoints"]},
+    {"name": "LoRA_converter_V4_3ep_plusV5", "args": ["--data", "v5", "--format", "lines", "--method", "lora", "--init-adapter", "/srv/mlteam/artifacts/LoRA_converter_V4_3ep/model_best", "--lr", "5e-5", "--steps", "253", "--warmup-steps", "13", "--eval-steps", "127,253", "--seed", "45", "--save-eval-checkpoints"]}
+  ]
+}
