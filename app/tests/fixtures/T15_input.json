@@ -1,0 +1,81 @@
+{
+  "call_id": "synthetic:ticket-date-regression",
+  "started_at": "2026-02-22T15:00:00",
+  "turns": [
+    {
+      "idx": 0,
+      "speaker": "operator",
+      "text": "Здравствуйте. Чем помочь?"
+    },
+    {
+      "idx": 1,
+      "speaker": "client",
+      "text": "Интернет прерывается."
+    },
+    {
+      "idx": 2,
+      "speaker": "operator",
+      "text": "Проверяю обращение."
+    },
+    {
+      "idx": 3,
+      "speaker": "client",
+      "text": "Уточните его статус."
+    },
+    {
+      "idx": 4,
+      "speaker": "operator",
+      "text": "Заявка 1234 — раньше она была принята, но потом статус сменился."
+    },
+    {
+      "idx": 5,
+      "speaker": "client",
+      "text": "Какой сейчас статус?"
+    },
+    {
+      "idx": 6,
+      "speaker": "operator",
+      "text": "Сейчас уточню. Заяфка 1234 в работе, её взяли в работу вчера."
+    },
+    {
+      "idx": 7,
+      "speaker": "client",
+      "text": "Понятно. Когда приедет специалист?"
+    },
+    {
+      "idx": 8,
+      "speaker": "operator",
+      "text": "Могу предложить в среду после двух."
+    },
+    {
+      "idx": 9,
+      "speaker": "client",
+      "text": "В среду удобно."
+    },
+    {
+      "idx": 10,
+      "speaker": "operator",
+      "text": "Записала визит."
+    },
+    {
+      "idx": 11,
+      "speaker": "client",
+      "text": "Спасибо."
+    },
+    {
+      "idx": 12,
+      "speaker": "operator",
+      "text": "Можем предложить дополнительные каналы."
+    },
+    {
+      "idx": 13,
+      "speaker": "client",
+      "text": "Нет, пока не нужно."
+    },
+    {
+      "idx": 14,
+      "speaker": "operator",
+      "text": "Заявка 1234 в работе, специалист приедет в среду после двух."
+    }
+  ]
+}

@@ -59,3 +59,20 @@ data/*
 # --- Logs ---
 *.log
 logs/
+
+# Backend publication: local artifacts, never commit model or corpus payloads
+.venv*/
+models/
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.jsonl
+*gold*.json
+*gold*.csv
+data_*/
+reports/
+app/verification/
+app/test_results/
