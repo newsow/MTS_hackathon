@@ -1,0 +1,11 @@
+{
+  "call_id": "demo:call0001",
+  "started_at": "2026-11-15T12:00:00+03:00",
+  "duration_sec": 90,
+  "turns": [
+    {"idx": 0, "speaker": "operator", "text": "Здравствуйте! Чем могу помочь?"},
+    {"idx": 1, "speaker": "client", "text": "У меня домашний интернет со вчера не работает."},
+    {"idx": 2, "speaker": "client", "text": "Сегодня перезагрузил роутер, не помогло."},
+    {"idx": 3, "speaker": "operator", "text": "Заявка 85231 принята сегодня."}
+  ]
+}

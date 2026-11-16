@@ -1,0 +1,7 @@
+# docker compose -f compose.yaml -f compose.rules.yaml up --build
+services:
+  api:
+    build:
+      target: rules
+    environment:
+      BACKEND: rules
